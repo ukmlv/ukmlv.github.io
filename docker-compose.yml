@@ -4,6 +4,8 @@ services:
     # image: amirpourmand/al-folio:latest
     image: amirpourmand/al-folio:ruby3.3
     build: .
+    # Use bin/bundle-install.sh instead of bundle install/update directly
+    # to keep all four platforms in Gemfile.lock
     command: /srv/jekyll/bin/entry_point.sh
     ports:
       - 8080:8080

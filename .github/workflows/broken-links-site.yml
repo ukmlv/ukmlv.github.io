@@ -19,6 +19,13 @@ jobs:
         with:
           ruby-version: "3.3"
           bundler-cache: true
+      - name: Cache Jekyll build cache
+        uses: actions/cache@v4
+        with:
+          path: .jekyll-cache
+          key: jekyll-cache-${{ runner.os }}-${{ hashFiles('_config.yml', 'Gemfile.lock') }}
+          restore-keys: |
+            jekyll-cache-${{ runner.os }}-
       - name: Install ImageMagick 🖼️
         # jekyll-imagemagick needs it to generate the responsive WebP images (imagemagick: in _config.yml)
         run: |

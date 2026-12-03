@@ -19,6 +19,14 @@ jobs:
         uses: actions/checkout@v4
       - name: Setup Node.js ⚙️
         uses: actions/setup-node@v4
+      # Cache npm's download cache, not node_modules: npm ci deletes node_modules before installing
+      - name: Cache node modules
+        uses: actions/cache@v4
+        with:
+          path: ~/.npm
+          key: npm-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+          restore-keys: |
+            npm-${{ runner.os }}-
       - name: Install Prettier 💾
         run: npm ci
       - name: Prettier Check 🔎

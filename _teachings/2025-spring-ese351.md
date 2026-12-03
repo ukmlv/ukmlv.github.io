@@ -12,7 +12,7 @@ description: Undergraduate course on signals and systems.
 
 ## Course Information
 
-**Instructor:** Ulugbek S. Kamilov  
+**Instructor:** Ulugbek S. Kamilov
 
 ## Course Description
 

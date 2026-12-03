@@ -4,6 +4,7 @@ services:
     # image: amirpourmand/al-folio:latest
     image: amirpourmand/al-folio:ruby3.3
     build: .
+    command: /srv/jekyll/bin/entry_point.sh
     ports:
       - 8080:8080
       - 35729:35729

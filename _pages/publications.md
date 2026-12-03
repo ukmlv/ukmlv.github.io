@@ -27,12 +27,16 @@ A complete list is available on [Google Scholar](https://scholar.google.com/cita
 <section class="pub-section" id="published">
 <h2 class="pub-section-title">Published</h2>
 
-{% bibliography --query @*[abbr!=arXiv] %}
+{% bibliography --query @article[abbr!=arXiv], @inproceedings %}
 
 </section>
 
 <section class="pub-section" id="theses">
-<!-- Add theses here when ready -->
+<h2 class="pub-section-title">Theses</h2>
+
+{% bibliography --query @phdthesis --group_by none %}
+{% bibliography --query @mastersthesis --group_by none %}
+
 </section>
 
 </div>

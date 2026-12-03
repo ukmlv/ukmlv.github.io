@@ -1,7 +1,7 @@
 ---
 layout: page
 title: Signals and Systems
-year: 2026
+year: 2025
 semester: Spring
 semester_id: "Spring 2025"
 semester_sort: "2025-1"
@@ -13,8 +13,6 @@ description: Undergraduate course on signals and systems.
 ## Course Information
 
 **Instructor:** Ulugbek S. Kamilov  
-**Institution:** Washington University in St. Louis  
-**Term:** Spring 2025
 
 ## Course Description
 

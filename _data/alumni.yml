@@ -11,13 +11,6 @@
 # website: [optional]
 # current_role: [optional] (override the default “PhD Student, Institution” line)
 
-- name: Shirin Shoushtari
-  type: phd
-  current: true
-  institution: WashU
-  photo: shirin-shoushtari.jpg
-  website: https://shirinsg.github.io/aboutme/
-
 - name: Edward Chandler
   type: phd
   current: true
@@ -124,6 +117,15 @@
   thesis: Inference-Time Scaling in Computational Imaging
   current_role: Research Scientist, Google
   website: https://hu-yuyang.github.io
+
+- name: Shirin Shoushtari
+  type: phd
+  photo: shirin-shoushtari.jpg
+  year: 2026
+  thesis: Robust Deep Learning Models for Imaging Inverse Problems
+  current_role: Postdoctoral Fellow, MIT
+  website: https://shirinsg.github.io/aboutme/
+
 #-----------------------
 # Postdoc alumnus
 #-----------------------

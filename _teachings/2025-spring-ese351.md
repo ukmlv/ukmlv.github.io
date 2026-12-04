@@ -12,7 +12,9 @@ description: Undergraduate course on signals and systems.
 
 ## Course Information
 
-**Instructor:** Ulugbek S. Kamilov
+**Instructor:** [Ulugbek S. Kamilov](https://kamilov.io/)  
+**Teaching Assistants:** Evan Sharafuddin, [Flora Sun](https://flora-sun-zhixin.github.io), [Shirin Shoushtari](https://shirinsg.github.io/aboutme/), [Eddie Chandler](https://edchandler00.github.io/)  
+**Location:** Tuesday and Thursday, 1–2:20pm, Lopata 101
 
 ## Course Description
 

@@ -17,7 +17,7 @@ Requires Node 22 or later. Run `npm install` once, then:
 | Name, description, profile links | `src/data/site.yml` |
 | Home page tagline, bio, number of news items | `src/content/about.md` |
 | News (al-folio format) | `src/content/news/*.md` |
-| Publications (al-folio BibTeX) | `src/data/papers.bib`, venue badges in `src/data/venues.yml` |
+| Publications (al-folio BibTeX) | `src/data/papers.bib`, venue links and selective flags in `src/data/venues.yml` |
 | Courses (al-folio format) | `src/content/teaching/*.md` |
 | Team | `src/data/team.yml`, `students.yml`, `visitors.yml`; photos in `public/images/team/` |
 | PDFs and images at their old URLs | `public/assets/pdf/`, `public/assets/img/` |

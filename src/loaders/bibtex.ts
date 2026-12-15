@@ -116,9 +116,9 @@ export function bibtexLoader({ file, venuesFile }: { file: string; venuesFile: s
 					// Theses get their badge from the entry type, so they need no venue.
 					if (!thesis) {
 						if (!f.abbr) {
-							logger.warn(`${entry.key}: no "abbr" field, so no venue badge is shown`);
+							logger.warn(`${entry.key}: no "abbr" field, so no venue tab is shown`);
 						} else if (!venues.has(f.abbr)) {
-							logger.warn(`${entry.key}: abbr "${f.abbr}" is not in ${venuesFile}; using a gray badge`);
+							logger.warn(`${entry.key}: abbr "${f.abbr}" is not in ${venuesFile}; its venue tab has no link`);
 						}
 					}
 					const data = await parseData({

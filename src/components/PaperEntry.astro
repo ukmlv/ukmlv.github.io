@@ -1,8 +1,10 @@
 ---
 import type { CollectionEntry } from "astro:content";
+import { typesetText } from "../utils/typography";
 
 interface Props {
 	paper: CollectionEntry<"papers">["data"];
+	// preprint, journal, selective, conference or thesis (see categoryOf in publications.astro).
 	category: string;
 	venue?: CollectionEntry<"venues">["data"];
 }
@@ -16,8 +18,21 @@ const SHOWN_AUTHORS = 3;
 // "A and B", "A, B, and C"
 const separator = (i: number, n: number) => (i === n - 1 ? "" : n === 2 ? " and " : i === n - 2 ? ", and " : ", ");
 
-const known = venue !== undefined;
-const badgeColor = venue?.color ?? (known ? "var(--color-accent)" : "var(--color-muted)");
+// Venue tab colors by family (tokens in global.css), written out in full so Tailwind finds them.
+const TAB_CLASSES: Record<string, string> = {
+	preprint: "bg-tab-preprint text-tab-preprint-ink",
+	journal: "bg-tab-journal text-tab-journal-ink",
+	selective: "bg-tab-selective text-tab-selective-ink",
+	conference: "bg-tab-conference text-tab-conference-ink",
+	thesis: "bg-tab-thesis text-tab-thesis-ink",
+};
+const tabClass = [
+	"inline-block max-w-full rounded-md px-2 text-small font-medium",
+	TAB_CLASSES[category] ?? TAB_CLASSES.conference,
+].join(" ");
+// Theses show their degree instead of a venue.
+const tabLabel = paper.thesis ? `${paper.thesis} thesis` : paper.abbr;
+const tabUrl = paper.thesis ? undefined : venue?.url;
 
 const pages = paper.pages && `${/[–-]/.test(paper.pages) ? "pp." : "p."} ${paper.pages}`;
 const details = paper.thesis
@@ -29,6 +44,7 @@ const details = paper.thesis
 			paper.address,
 			paper.year,
 		].filter(Boolean);
+const venueLine = [paper.venue, ...details].filter(Boolean).join(", ");
 
 const links = [
 	{ label: "arXiv", href: paper.arxiv && `https://arxiv.org/abs/${paper.arxiv}` },
@@ -47,71 +63,63 @@ const searchText = [paper.title, ...paper.authors, paper.venue, paper.abbr, pape
 	.toLowerCase();
 
 const bibId = `bib-${paper.id}`;
-const buttonClass =
-	"rounded border border-line px-2 py-0.5 text-xs hover:border-accent hover:text-accent aria-expanded:border-accent aria-expanded:text-accent";
+const linkClass = "text-accent hover:text-accent-hover hover:underline";
 ---
 
-<li data-paper data-category={category} data-award={paper.award !== undefined} data-search={searchText} class="grid gap-x-5 gap-y-2 sm:grid-cols-[6.5rem_1fr]">
+<li
+	data-paper
+	data-category={category}
+	data-award={paper.award !== undefined}
+	data-search={searchText}
+	class="grid items-baseline gap-x-4 gap-y-1 leading-normal sm:grid-cols-[var(--spacing-label)_1fr]"
+>
 	<div>
 		{
-			// Theses show their degree instead of a venue.
-			paper.thesis ? (
-				<span class="inline-block rounded bg-accent px-2 py-0.5 text-center text-xs font-medium text-white sm:w-full">
-					{paper.thesis} Thesis
-				</span>
-			) : (
-				paper.abbr &&
-				(venue?.url ? (
-					<a
-						href={venue.url}
-						class="inline-block rounded px-2 py-0.5 text-center text-xs font-medium text-white hover:opacity-85 sm:w-full"
-						style={`background-color: ${badgeColor}`}
-					>
-						{paper.abbr}
+			tabLabel &&
+				(tabUrl ? (
+					<a href={tabUrl} class:list={[tabClass, "hover:underline"]}>
+						{tabLabel}
 					</a>
 				) : (
-					<span
-						class="inline-block rounded px-2 py-0.5 text-center text-xs font-medium text-white sm:w-full"
-						style={`background-color: ${badgeColor}`}
-					>
-						{paper.abbr}
-					</span>
+					<span class={tabClass}>{tabLabel}</span>
 				))
-			)
 		}
 	</div>
 
 	<div class="min-w-0">
-		<p class="leading-snug font-medium">
-			{paper.title}
+		<p class="font-medium text-pretty">
+			<span set:html={typesetText(paper.title)} />
 			{
 				paper.award && (
-					<span role="img" aria-label="Award" title="Award" class="ml-1 font-normal text-gold">
-						★
-					</span>
+					<>
+						{" "}
+						<span role="img" aria-label="Award" title="Award" class="font-normal text-gold">
+							★
+						</span>
+					</>
 				)
 			}
 		</p>
 
-		<p class="mt-1 text-sm">
+		<p class="text-muted">
 			{
 				paper.authors.length > MAX_AUTHORS ? (
 					<>
 						<span data-authors-short>
 							{paper.authors.slice(0, SHOWN_AUTHORS).map((name) => (
 								<>
-									{name === HIGHLIGHT ? <strong>{name}</strong> : name}
+									{name === HIGHLIGHT ? <strong class="text-ink">{name}</strong> : name}
 									{", "}
 								</>
 							))}
-							<button type="button" data-more-authors class="text-accent hover:underline">
+							<button type="button" data-more-authors class={linkClass}>
 								and {paper.authors.length - SHOWN_AUTHORS} more authors
 							</button>
 						</span>
 						<span data-authors-full hidden>
 							{paper.authors.map((name, i, all) => (
 								<>
-									{name === HIGHLIGHT ? <strong>{name}</strong> : name}
+									{name === HIGHLIGHT ? <strong class="text-ink">{name}</strong> : name}
 									{separator(i, all.length)}
 								</>
 							))}
@@ -120,7 +128,7 @@ const buttonClass =
 				) : (
 					paper.authors.map((name, i, all) => (
 						<>
-							{name === HIGHLIGHT ? <strong>{name}</strong> : name}
+							{name === HIGHLIGHT ? <strong class="text-ink">{name}</strong> : name}
 							{separator(i, all.length)}
 						</>
 					))
@@ -128,15 +136,11 @@ const buttonClass =
 			}
 		</p>
 
-		<p class="mt-1 text-sm text-muted">
-			{paper.venue && <em>{paper.venue}</em>}
-			{paper.venue && details.length > 0 && ", "}
-			{details.join(", ")}
-		</p>
+		{venueLine && <p class="text-muted italic" set:html={typesetText(venueLine)} />}
 
 		{
 			paper.advisors && (
-				<p class="mt-1 text-sm text-muted">
+				<p class="text-muted">
 					{paper.advisors.length > 1 ? "Advisors" : "Advisor"}:{" "}
 					{paper.advisors.map((name, i, all) => `${name}${separator(i, all.length)}`).join("")}
 				</p>
@@ -145,34 +149,28 @@ const buttonClass =
 
 		{
 			paper.award && (
-				<p class="mt-1 text-sm font-medium text-gold">
+				<p class="text-gold">
 					<span aria-hidden="true">★</span> {paper.award}
 				</p>
 			)
 		}
 
-		<div class="mt-2 flex flex-wrap gap-2">
+		<div class="mt-0.5 flex flex-wrap gap-x-4">
 			{
 				links.map(({ label, href }) => (
-					<a href={href} class={buttonClass}>
+					<a href={href} class={linkClass}>
 						{label}
 					</a>
 				))
 			}
-			<button type="button" data-bib-toggle aria-expanded="false" aria-controls={bibId} class={buttonClass}>
+			<button type="button" data-bib-toggle aria-expanded="false" aria-controls={bibId} class:list={[linkClass, "aria-expanded:underline"]}>
 				Bib
 			</button>
 		</div>
 
-		<div id={bibId} hidden class="relative mt-3">
-			<pre class="overflow-x-auto rounded border border-line bg-surface p-3 pr-16 text-xs"><code>{paper.bibtex}</code></pre>
-			<button
-				type="button"
-				data-bib-copy
-				class="absolute top-2 right-2 rounded border border-line bg-background px-2 py-0.5 text-xs hover:border-accent hover:text-accent"
-			>
-				Copy
-			</button>
+		<div id={bibId} hidden class="relative mt-2">
+			<pre class="overflow-x-auto rounded-md border border-line bg-surface p-3 pr-16 text-xs leading-relaxed"><code>{paper.bibtex}</code></pre>
+			<button type="button" data-bib-copy class:list={[linkClass, "absolute top-2 right-3 text-small"]}>Copy</button>
 		</div>
 	</div>
 </li>

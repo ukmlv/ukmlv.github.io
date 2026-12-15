@@ -1,5 +1,6 @@
 ---
 import { getCollection } from "astro:content";
+import { Icon } from "astro-icon/components";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import PaperEntry from "../components/PaperEntry.astro";
 import { site } from "../utils/site";
@@ -29,7 +30,7 @@ const filters = [
 	{ type: "all", label: "All", count: entries.length },
 	{ type: "preprint", label: "Preprints" },
 	{ type: "journal", label: "Journal" },
-	{ type: "selective", label: "Selective Conference" },
+	{ type: "selective", label: "Selective conference" },
 	{ type: "conference", label: "Conference" },
 	{ type: "thesis", label: "Theses" },
 	{ type: "award", label: "Awards", count: entries.filter((e) => e.paper.award).length },
@@ -42,30 +43,44 @@ const venueOf = (p: Paper) => (p.abbr ? venues.get(p.abbr) : undefined);
 	title="Publications"
 	description="Journal articles, conference papers, preprints, and theses by Ulugbek S. Kamilov, searchable by title, author, venue, and year."
 >
-	<h1 class="mb-4 text-3xl font-medium">Publications</h1>
-	<p>
-		For a complete list, see <a href={site.google_scholar} class="text-accent hover:underline">Google Scholar</a>.
+	<h1 class="text-title font-medium">Publications</h1>
+	<p class="mt-2 text-muted">
+		For a complete list, see <a href={site.google_scholar} class="text-accent hover:text-accent-hover hover:underline">Google Scholar</a>.
 	</p>
 
-	<div class="mt-8 space-y-3">
+	<div class="mt-6 space-y-3">
 		<div class="relative">
-			<label for="pub-search" class="sr-only">Search publications</label>
+			<Icon
+				name="lucide:search"
+				aria-hidden="true"
+				class="pointer-events-none absolute top-1/2 left-3 size-[18px] -translate-y-1/2 text-muted"
+			/>
 			<input
 				id="pub-search"
 				type="search"
 				autocomplete="off"
-				placeholder="Search by title, author, venue, or year"
-				class="w-full rounded border border-line bg-background px-3 py-2 pr-10 focus:border-accent focus:outline-none [&::-webkit-search-cancel-button]:appearance-none"
+				placeholder="Search publications"
+				aria-label="Search publications by title, author, venue, or year"
+				class="w-full rounded-md border border-line bg-background py-2 pr-12 pl-10 sm:pr-28 placeholder:text-muted focus:border-accent focus:outline-none [&::-webkit-search-cancel-button]:appearance-none"
 			/>
-			<button
-				id="pub-clear"
-				type="button"
-				hidden
-				aria-label="Clear search and filter"
-				class="absolute top-1/2 right-2 -translate-y-1/2 px-2 text-xl leading-none text-muted hover:text-accent"
-			>
-				×
-			</button>
+			<div class="absolute inset-y-0 right-2 flex items-center gap-1">
+				<button
+					id="pub-clear"
+					type="button"
+					hidden
+					aria-label="Clear search and filter"
+					class="inline-flex size-9 items-center justify-center rounded-full text-muted hover:text-ink"
+				>
+					<Icon name="lucide:x" aria-hidden="true" class="size-4" />
+				</button>
+				<!-- Filled in by the script: "⌘K" on Mac, "Ctrl K" elsewhere. Hidden on phones and while typing. -->
+				<kbd
+					id="pub-kbd"
+					hidden
+					aria-hidden="true"
+					class="pointer-events-none hidden rounded border border-line px-1.5 font-[inherit] text-small text-muted sm:inline-block"
+				></kbd>
+			</div>
 		</div>
 
 		<div role="group" aria-label="Filter by type" class="flex flex-wrap gap-2">
@@ -75,26 +90,26 @@ const venueOf = (p: Paper) => (p.abbr ? venues.get(p.abbr) : undefined);
 						type="button"
 						data-filter={type}
 						aria-pressed={type === "all" ? "true" : "false"}
-						class="rounded-full border border-line px-3 py-1 text-sm hover:border-accent hover:text-accent aria-pressed:border-accent aria-pressed:bg-accent aria-pressed:text-white"
+						class="group rounded-full border border-line px-3 py-0.5 hover:border-ink aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-background"
 					>
-						{label} <span data-count class="opacity-75">({count})</span>
+						{label} <span data-count class="text-muted group-aria-pressed:text-background">({count})</span>
 					</button>
 				))
 			}
 		</div>
 
-		<p id="pub-status" class="text-sm text-muted" aria-live="polite">
+		<p id="pub-status" class="text-muted" aria-live="polite">
 			Showing {entries.length} of {entries.length}
 		</p>
 	</div>
 
-	<p id="pub-empty" hidden class="mt-10 text-muted">No publications match your search.</p>
+	<p id="pub-empty" hidden class="mt-8 text-muted">No publications match your search.</p>
 
 	{
 		preprints.length > 0 && (
 			<section data-pub-group class="mt-10">
-				<h2 class="mb-6 border-b border-line pb-2 text-xl font-medium">Preprints</h2>
-				<ul class="space-y-7">
+				<h2 class="mb-4 text-heading font-medium">Preprints</h2>
+				<ul class="space-y-5">
 					{preprints.map(({ paper, category }) => (
 						<PaperEntry paper={paper} category={category} venue={venueOf(paper)} />
 					))}
@@ -105,12 +120,12 @@ const venueOf = (p: Paper) => (p.abbr ? venues.get(p.abbr) : undefined);
 
 	{
 		published.length > 0 && (
-			<section data-pub-group class="mt-12">
-				<h2 class="mb-6 border-b border-line pb-2 text-xl font-medium">Published</h2>
+			<section data-pub-group class="mt-10">
+				<h2 class="mb-4 text-heading font-medium">Published</h2>
 				{years.map((year) => (
-					<div data-pub-group class="mt-8 first-of-type:mt-0">
-						<h3 class="mb-5 text-lg font-medium">{year}</h3>
-						<ul class="space-y-7">
+					<div data-pub-group class="mt-7 first-of-type:mt-0">
+						<h3 class="mb-3 font-medium text-muted">{year}</h3>
+						<ul class="space-y-5">
 							{published
 								.filter((e) => e.paper.year === year)
 								.map(({ paper, category }) => (
@@ -125,9 +140,9 @@ const venueOf = (p: Paper) => (p.abbr ? venues.get(p.abbr) : undefined);
 
 	{
 		theses.length > 0 && (
-			<section data-pub-group class="mt-12">
-				<h2 class="mb-6 border-b border-line pb-2 text-xl font-medium">Theses</h2>
-				<ul class="space-y-7">
+			<section data-pub-group class="mt-10">
+				<h2 class="mb-4 text-heading font-medium">Theses</h2>
+				<ul class="space-y-5">
 					{theses.map(({ paper, category }) => (
 						<PaperEntry paper={paper} category={category} venue={venueOf(paper)} />
 					))}
@@ -140,6 +155,7 @@ const venueOf = (p: Paper) => (p.abbr ? venues.get(p.abbr) : undefined);
 <script>
 	const search = document.getElementById("pub-search") as HTMLInputElement;
 	const clear = document.getElementById("pub-clear")!;
+	const kbd = document.getElementById("pub-kbd")!;
 	const status = document.getElementById("pub-status")!;
 	const empty = document.getElementById("pub-empty")!;
 	const filterButtons = [...document.querySelectorAll<HTMLButtonElement>("[data-filter]")];
@@ -197,6 +213,7 @@ const venueOf = (p: Paper) => (p.abbr ? venues.get(p.abbr) : undefined);
 		status.textContent = `Showing ${shown} of ${papers.length}`;
 		empty.hidden = shown > 0;
 		clear.hidden = !search.value.trim() && type === "all";
+		kbd.hidden = !clear.hidden;
 
 		const url = new URL(location.href);
 		if (search.value.trim()) url.searchParams.set("q", search.value.trim());
@@ -205,6 +222,20 @@ const venueOf = (p: Paper) => (p.abbr ? venues.get(p.abbr) : undefined);
 		else url.searchParams.delete("type");
 		history.replaceState(null, "", url);
 	}
+
+	// Cmd+K (Mac) or Ctrl+K (elsewhere) focuses and selects the search field.
+	const platform =
+		(navigator as Navigator & { userAgentData?: { platform: string } }).userAgentData?.platform ?? navigator.platform;
+	const isMac = /mac|iphone|ipad/i.test(platform);
+	kbd.textContent = isMac ? "⌘K" : "Ctrl K";
+	search.setAttribute("aria-keyshortcuts", isMac ? "Meta+K" : "Control+K");
+	document.addEventListener("keydown", (event) => {
+		if (event.key.toLowerCase() !== "k" || event.altKey || event.shiftKey) return;
+		if (!(isMac ? event.metaKey && !event.ctrlKey : event.ctrlKey && !event.metaKey)) return;
+		event.preventDefault();
+		search.focus();
+		search.select();
+	});
 
 	search.addEventListener("input", update);
 	for (const b of filterButtons) {

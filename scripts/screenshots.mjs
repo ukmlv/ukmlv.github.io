@@ -1,5 +1,6 @@
-// Full-page screenshots of the home and publications pages, in day and night mode,
-// at 1280 and 390 px wide, saved to .screenshots/ (git-ignored). Also reports
+// Screenshots of the home and publications pages (plus a filtered publications view),
+// in day and night mode, at 1280 and 390 px wide, saved to .screenshots/ (git-ignored).
+// Long pages are captured down to MAX_HEIGHT only. Also reports
 // requests to other hosts, text heavier than weight 500, horizontal overflow, and
 // whether Newsreader loaded.
 // Start a server first (npm run dev, or npm run build && npm run preview), then:
@@ -12,7 +13,10 @@ const base = process.argv[2] ?? "http://localhost:4321";
 const pages = [
 	{ name: "home", path: "/" },
 	{ name: "publications", path: "/publications/" },
+	{ name: "publications-journal-diffusion", path: "/publications/?type=journal&q=diffusion" },
 ];
+// CSS pixels from the top of the page; full-page captures of /publications/ are ~9 MB.
+const MAX_HEIGHT = 2000;
 const widths = [1280, 390];
 const modes = ["day", "night"];
 const origin = new URL(base).origin;
@@ -49,7 +53,8 @@ try {
 					};
 				});
 				const file = `.screenshots/${name}-${mode}-${width}.png`;
-				await page.screenshot({ path: file, fullPage: true });
+				const height = Math.min(MAX_HEIGHT, await page.evaluate(() => document.documentElement.scrollHeight));
+				await page.screenshot({ path: file, fullPage: true, clip: { x: 0, y: 0, width, height } });
 				const notes = [
 					report.mode !== mode && `mode is ${report.mode}`,
 					!report.font && "Newsreader not loaded",

@@ -1,19 +1,23 @@
 #=======================================================================
 # Publication venues, keyed by the `abbr` field of entries in
-# src/data/papers.bib. Each key is shown as the venue badge on
+# src/data/papers.bib. Each key is shown as the venue tab on
 # /publications/. Validated by src/content.config.ts.
 #
 # Fields:
-#   url:        URL; the badge links to it                  [optional]
-#   color:      badge background, e.g. "#1F257F" (quoted)   [optional,
-#               default: the site accent color]
+#   url:        URL; the tab links to it                    [optional]
+#   color:      no longer read: venue tabs are colored by family
+#               (preprint, journal, selective conference,
+#               conference, thesis) with tokens in
+#               src/styles/global.css. Existing values are kept
+#               and still validated as hex colors.        [ignored]
 #   selective:  true for selective conferences (ICML, ICLR, NeurIPS,
 #               CVPR, ICCV, ECCV); their @inproceedings entries are
 #               listed as "Selective Conference" rather than
 #               "Conference"                                [optional,
 #               default false]
 #
-# An `abbr` missing from this file gets a gray badge and a build warning.
+# An `abbr` missing from this file gets a tab without a link and a
+# build warning.
 #=======================================================================
 
 "arXiv":

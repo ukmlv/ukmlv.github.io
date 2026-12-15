@@ -5,6 +5,8 @@ import { courseUrl, getCourses } from "../utils/teaching";
 import { typesetText } from "../utils/typography";
 
 // Newest term first; the term is shown once, in the label column, for each group.
+// Terms and "code · institution" lines stay out of search excerpts (each course page
+// keeps its code and institution searchable).
 const courses = await getCourses();
 const terms = [...new Set(courses.map((course) => course.data.term))];
 ---
@@ -20,7 +22,9 @@ const terms = [...new Set(courses.map((course) => course.data.term))];
 	<ul class="mt-8 space-y-6">
 		{terms.map((term) => (
 			<li class="label-row">
-				<h2 class="text-muted">{term}</h2>
+				<h2 class="text-muted" data-pagefind-ignore>
+					{term}
+				</h2>
 				<ul class="space-y-4">
 					{courses
 						.filter((course) => course.data.term === term)
@@ -29,7 +33,7 @@ const terms = [...new Set(courses.map((course) => course.data.term))];
 								<h3 class="font-medium text-pretty">
 									<a href={courseUrl(course)} class="link" set:html={typesetText(course.data.title)} />
 								</h3>
-								<p class="text-muted">
+								<p class="text-muted" data-pagefind-ignore>
 									{course.data.course} · {course.data.institution}
 								</p>
 								<p class="text-pretty" set:html={typesetText(course.data.description)} />

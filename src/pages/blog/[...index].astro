@@ -27,7 +27,8 @@ const { posts } = Astro.props;
 	<ul class="mt-8 space-y-4">
 		{posts.map((post) => (
 			<li class="label-row">
-				<time datetime={isoDate(post.data.date)} class="text-muted">
+				{/* Dates stay out of search excerpts. */}
+				<time datetime={isoDate(post.data.date)} class="text-muted" data-pagefind-ignore>
 					{formatNewsDate(post.data.date)}
 				</time>
 				<div class="leading-normal">

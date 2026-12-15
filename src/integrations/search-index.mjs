@@ -8,6 +8,7 @@
 //   (Page, News, Course, Team, Blog) is stored as `kind` metadata.
 // - Papers: one record each, from dist/pagefind-papers.json
 //   (src/pages/pagefind-papers.json.ts), linking to /publications/?q=<title>.
+//   `details` metadata (authors, venue, year) is shown instead of Pagefind's excerpt.
 //   That file is deleted again.
 // - Output: dist/pagefind/ (pagefind.js, its WebAssembly and the index), loaded by
 //   the browser only when search is opened. Pagefind's own UI files are deleted.
@@ -45,7 +46,7 @@ export function searchIndex() {
 							url: paper.url,
 							content: paper.content,
 							language: "en",
-							meta: { title: paper.title, kind: "Paper" },
+							meta: { title: paper.title, kind: "Paper", details: paper.details },
 						});
 						if (added.errors.length) fail(`adding "${paper.title}"`, added.errors);
 					}

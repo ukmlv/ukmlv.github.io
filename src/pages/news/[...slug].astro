@@ -14,19 +14,20 @@ interface Props {
 }
 
 const { item } = Astro.props;
+// data-pagefind-ignore: the date and the back link stay out of search excerpts.
 ---
 
 <BaseLayout searchKind="News" title={item.data.title!} description={newsSummary(item)} type="article">
 	<article>
 		<h1 class="page-title text-pretty">{item.data.title}</h1>
-		<time datetime={isoDate(item.data.date)} class="mt-2 block text-muted">
+		<time datetime={isoDate(item.data.date)} class="mt-2 block text-muted" data-pagefind-ignore>
 			{formatNewsDate(item.data.date)}
 		</time>
 
 		<Prose html={item.rendered?.html ?? ""} class="mt-6" />
 	</article>
 
-	<p class="mt-10">
+	<p class="mt-10" data-pagefind-ignore>
 		<a href="/news/" class="link">
 			← All news
 		</a>

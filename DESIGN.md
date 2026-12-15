@@ -182,13 +182,19 @@ Use it at 32px in the top bar and as the favicon.
 
 - A search icon button in the top bar, before the day/night toggle (same 44px round
   button, muted, ink on hover). Hidden without JavaScript.
-- It opens a dialog over a blurred, faded page (background at 80%): background color,
+- It opens a dialog over a plain dim (`scrim` token: ink at 40% in day; in night, where ink is
+  light, a dark navy at 60%), no blur: background color,
   line-strong outline, 6px radius, at most 576px wide, 10vh from the top; full width minus
   the gutters on phones. A search field like the publications one, with a close button.
-- Status line (muted): "N results, showing the first 10." or "No results for “…”".
+- Status line (muted): "N results, showing 10.", "N results." once all are shown, or
+  "No results for “…”".
 - Each result: title (ink, weight 500), the kind label at the right (monospace label,
   muted), then a short excerpt (muted) with the matched words in ink at weight 500. The
-  selected result (arrow keys) and the hovered one get the surface background.
+  selected result (arrow keys) and the hovered one get the surface background. Papers show
+  authors, venue and year instead of an excerpt (never the title twice). Dates and course
+  code lines are kept out of excerpts so they read as sentences.
+- Under the results, while more remain: an outlined mono "Show more" button that adds the
+  next 10.
 
 ## Accessibility
 

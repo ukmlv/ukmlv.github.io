@@ -29,6 +29,8 @@
 	   the lightest value on the line→muted scale with 3:1 against the background. */
 	--color-line-strong: #9095a1;
 	--color-surface: #f6f7f9;
+	/* The dim behind the search dialog (bg-scrim on ::backdrop): ink, semi-transparent. */
+	--color-scrim: rgb(26 34 51 / 0.4);
 	/* Award text on /publications/ (PaperEntry). */
 	--color-gold: #8b6508;
 
@@ -88,6 +90,8 @@
 		--color-line: #262e45;
 		--color-line-strong: #5c6477;
 		--color-surface: #0b1120;
+		/* Night ink is light and would brighten the page, so the dim is a dark navy. */
+		--color-scrim: rgb(4 7 15 / 0.6);
 		--color-gold: #e9b95a;
 		--color-tab-preprint: #262e45;
 		--color-tab-preprint-ink: #c5cad6;

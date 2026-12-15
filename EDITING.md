@@ -715,9 +715,13 @@ finished pages, and the build prints `[search-index] indexed … HTML files and 
   course, News and every news post, and, when the blog is on, the blog and its published posts (never drafts).
   Results are labeled Page, Team, Course, News or Blog.
 - **Papers:** each entry of `papers.bib` is its own result (labeled Paper), found by its title, authors, venue or year.
-  Opening it shows /publications/ filtered to that paper (`/publications/?q="…title…"`). The publications page itself
-  is not a result.
-- **Not searchable:** the header, menu and footer; the 404 page; the CV and other PDFs; math formulas in blog posts.
+  Opening it shows /publications/ filtered to that paper (`/publications/?q="…title…"`). Under the title it shows the
+  authors, venue and year. The publications page itself is not a result.
+- **Results** come 10 at a time; **Show more** under the list adds the next 10.
+- **Not searchable:** the header, menu and footer; the 404 page; the CV and other PDFs; math formulas in blog posts;
+  dates, and the "code · institution · term" line of courses, so that excerpts read as sentences. A course's code and
+  institution can still be found (searching "ECE 532" finds the course). To keep another part of a page out of search,
+  add `data-pagefind-ignore` to its tag.
 - **In `npm run dev` there is no index**: the search box says so. To try search, run `npm run build` and then
   `npm run preview`, and open the address it prints.
 - The search files load only when someone opens the search, so they don't slow down the pages.

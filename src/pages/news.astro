@@ -5,6 +5,7 @@ import NewsItem from "../components/NewsItem.astro";
 import { getNews } from "../utils/news";
 
 // Grouped by year, newest first; rows are the same NewsItem as on the home page.
+// Year headings (and the dates in NewsItem) stay out of search excerpts.
 const items = await getNews();
 const years = [...new Set(items.map((item) => item.data.date.getUTCFullYear()))];
 ---
@@ -18,7 +19,9 @@ const years = [...new Set(items.map((item) => item.data.date.getUTCFullYear()))]
 
 	{years.map((year) => (
 		<section class="mt-8">
-			<h2 class="mb-3 font-medium text-muted">{year}</h2>
+			<h2 class="mb-3 font-medium text-muted" data-pagefind-ignore>
+				{year}
+			</h2>
 			<ul class="space-y-2.5">
 				{items
 					.filter((item) => item.data.date.getUTCFullYear() === year)

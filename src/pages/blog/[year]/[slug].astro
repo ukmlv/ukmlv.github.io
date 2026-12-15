@@ -2,7 +2,8 @@
 // One page per blog post: /blog/<year>/<slug>/ (src/utils/blog.ts). Title, date
 // (and "Updated" date), then the post through Prose, with src/styles/blog.css.
 // KaTeX's stylesheet (and the fonts it names) is linked only when the post contains
-// math; src/integrations/blog-assets.mjs serves it.
+// math; src/integrations/blog-assets.mjs serves it. The dates and the back link are
+// data-pagefind-ignore, so search excerpts read as sentences.
 import "../../../styles/blog.css";
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import Prose from "../../../components/Prose.astro";
@@ -38,7 +39,7 @@ const hasMath = html.includes('class="katex');
 >
 	<article>
 		<h1 class="page-title text-pretty">{title}</h1>
-		<p class="mt-2 text-muted">
+		<p class="mt-2 text-muted" data-pagefind-ignore>
 			<time datetime={isoDate(date)}>{formatNewsDate(date)}</time>
 			{updated && (
 				<>
@@ -50,7 +51,7 @@ const hasMath = html.includes('class="katex');
 		<Prose {html} class="mt-6" />
 	</article>
 
-	<p class="mt-10">
+	<p class="mt-10" data-pagefind-ignore>
 		<a href="/blog/" class="link">
 			← All posts
 		</a>

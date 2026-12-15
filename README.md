@@ -1,8 +1,12 @@
-# kamilov-site
+# kamilov.io
 
-Personal academic site of Ulugbek S. Kamilov, to be served at <https://kamilov.io>. Built with Astro and Tailwind CSS.
-This repository is private and nothing publishes from it. The deploy workflow (`.github/workflows/deploy.yml`) runs
-only in the public repository ukmlv/ukmlv.github.io; [LAUNCH.md](LAUNCH.md) is the checklist for the switch.
+Personal academic site of Ulugbek S. Kamilov, served at <https://kamilov.io>. Built with Astro and Tailwind CSS.
+
+This is the public repository for kamilov.io. Work on the `master` branch: **every push to `master` rebuilds and
+publishes the site** in a few minutes (`.github/workflows/deploy.yml`, GitHub Pages). Run `npm run check` and
+`npm run build` before you push. The **Actions** tab on GitHub shows each deploy's status; if one fails, the live site
+keeps its previous version (see [After you push](EDITING.md#after-you-push)). [LAUNCH.md](LAUNCH.md) records the
+switch from the old al-folio site on 2026-12-15 and how to roll back.
 
 - **New computer?** Follow [Setting up on a new computer](EDITING.md#setting-up-on-a-new-computer).
 - **Changing content or design?** [EDITING.md](EDITING.md) has step-by-step instructions and templates for every

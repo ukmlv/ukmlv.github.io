@@ -1,9 +1,26 @@
 # Launch checklist: switching kamilov.io to this site
 
-kamilov.io is currently served from the al-folio site in the public repository
-[ukmlv/ukmlv.github.io](https://github.com/ukmlv/ukmlv.github.io). This checklist moves it to the Astro site in this
-private repository. Follow it by hand, top to bottom. Nothing here happens automatically: the deploy workflow in this
-repository runs only once the code is in ukmlv/ukmlv.github.io.
+> **Done on 2026-12-15.** kamilov.io is served from the `master` branch of this repository,
+> [ukmlv/ukmlv.github.io](https://github.com/ukmlv/ukmlv.github.io), through the **Deploy to GitHub Pages** workflow
+> (Pages source "GitHub Actions"); the launch commit is 4fca4b9. This file is kept as a record of how the switch was
+> made and of how to undo it. For everyday work, see [EDITING.md](EDITING.md).
+>
+> **Backups of the old al-folio site** (all in this repository, keep them until you are sure you won't roll back):
+>
+> - branch `al-folio-master` (848c85e): the al-folio source, the old `master`;
+> - tag `al-folio-gh-pages` (626ede9): the built al-folio site, the old `gh-pages`;
+> - branch `gh-pages` (626ede9): unchanged since 2026-12-04.
+>
+> To go back to the al-folio site, see [7. Rollback](#7-rollback-back-to-the-al-folio-site).
+
+The checklist below is as it was followed, written before the switch: "this repository" there means the private
+working copy ukmlv/kamilov-site (now retired), and "today" means before the launch. Corrections from the launch are
+marked **At launch**.
+
+Before the launch, kamilov.io was served from the al-folio site in the public repository
+[ukmlv/ukmlv.github.io](https://github.com/ukmlv/ukmlv.github.io). This checklist moved it to the Astro site from the
+private repository ukmlv/kamilov-site. It was followed by hand, top to bottom: the deploy workflow runs only once the
+code is in ukmlv/ukmlv.github.io.
 
 The plan in one paragraph: back up the current `master` branch, push this code to a new branch, replace `master` with
 it, switch GitHub Pages from "deploy from the gh-pages branch" to "GitHub Actions", and check the live site. The
@@ -100,12 +117,17 @@ git push --force-with-lease=master:848c85e public main:master
 
 What happens:
 
-- The old al-folio workflows are gone from `master`, so `gh-pages` is no longer rebuilt. The live site does not change
-  yet: Pages still serves `gh-pages`.
-- The new **Deploy to GitHub Pages** workflow starts (Actions tab). Its **build** job should pass. Its **deploy** job
-  is expected to **fail** at this point, because Pages is not yet set to GitHub Actions.
+- The old al-folio workflows are gone from `master`, so `gh-pages` is no longer rebuilt.
+- The new **Deploy to GitHub Pages** workflow starts (Actions tab). Its **build** job should pass, and its **deploy**
+  job can succeed as soon as `master` is replaced, before the source switch in step 5. Be ready for the new site to go
+  live at this step.
+
+**At launch:** the push of 4fca4b9 to `master` ran both jobs green within a minute (run 49548430917:
+build 13:14:14–13:14:42 UTC, deploy done 13:14:56). The checklist had expected the deploy job to fail
+here; it did not. Step 5's re-run (run 49548932001, 13:16 UTC) was then green too.
 
 - [ ] The **build** job is green. If it is red, stop and read its log; the live site is unaffected.
+- [ ] If the **deploy** job is green too, go straight on to step 5 to check the settings, then step 6.
 
 ## 5. Switch Pages to GitHub Actions
 
@@ -187,11 +209,14 @@ Do these in order. Step 1 alone already brings the old site back, because `gh-pa
 1. ukmlv/ukmlv.github.io → **Settings** → **Pages** → **Source**: **Deploy from a branch**, branch `gh-pages`, folder
    `/ (root)`, **Save**. Check that **Custom domain** is `kamilov.io` and **Enforce HTTPS** is ticked. Within a few
    minutes kamilov.io shows the al-folio site again.
-2. Put the al-folio code back on `master`:
+2. Put the al-folio code back on `master`. This replaces the Astro site on `master`, including every commit made
+   since the launch, so save it to the `astro` branch first (`astro` holds the launch commit, and `master` builds on
+   it, so this is a plain update):
 
    ```sh
    cd ~/Documents/GitHub/ukmlv.github.io
    git fetch origin
+   git push origin origin/master:refs/heads/astro
    git push --force origin al-folio-master:master
    ```
 
@@ -200,9 +225,14 @@ Do these in order. Step 1 alone already brings the old site back, because `gh-pa
 3. If `gh-pages` was changed by mistake, restore it from the tag:
    `git push --force origin al-folio-gh-pages:gh-pages`.
 
-The `astro` branch stays in ukmlv/ukmlv.github.io for a later attempt; this private repository is unaffected.
+The `astro` branch stays in ukmlv/ukmlv.github.io for a later attempt; the archived ukmlv/kamilov-site is unaffected.
 
 ## 8. After the switch
+
+**At launch:** done on 2026-12-15, except archiving kamilov-site (step 3), which is done by hand on GitHub. This
+folder (`~/Documents/GitHub/ukmlv.github.io`) is the working copy, on `master`. Step 2 was checked on GitHub: the
+only branch of kamilov-site, `main`, is at 4fca4b9, the launch commit, which is on `master` here; it has no tags. The
+docs (step 4) were updated in the commit "Post-launch: docs for the public repository". Nothing was deleted (step 5).
 
 Once the live site checks out, the public repository ukmlv/ukmlv.github.io becomes the **single working copy**, on
 branch `master`. Every push to `master` there rebuilds kamilov.io within a few minutes (the **Actions** tab shows
@@ -242,6 +272,10 @@ progress and errors). This private repository, kamilov-site, is archived.
    **github-pages**.
 
 ## What could not be checked in advance
+
+**At launch:** the workflow ran green on its first push; the deploy job did not fail in step 4 but succeeded straight
+away (see step 4); the custom domain `kamilov.io` and **Enforce HTTPS** were kept with the "GitHub Actions" source.
+The notes below are as written before the launch.
 
 - The workflow has never run on GitHub: it only runs in ukmlv/ukmlv.github.io. A fresh clone of this repository
   installs and builds locally with Node 24 (the version the workflow uses), and the lockfile includes the Linux

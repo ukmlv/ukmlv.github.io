@@ -1,6 +1,14 @@
 # Project guide
 
-Personal academic site of Ulugbek S. Kamilov (https://kamilov.io), built with Astro and Tailwind v4 (`@tailwindcss/vite`, plus `@tailwindcss/typography`). It started from the codebase of the Computational Imaging Group's site (https://cig.ece.wisc.edu); its content comes from the earlier al-folio site (ukmlv.github.io). This is a private repository and nothing publishes from it: `.github/workflows/deploy.yml` (Astro's `withastro/action` plus `actions/deploy-pages`) runs only when the repository is `ukmlv/ukmlv.github.io`, on pushes to `master`; `public/CNAME` holds `kamilov.io`. `LAUNCH.md` is the hand-run checklist for switching kamilov.io over (and back). Keep the repository guard and the trigger branch when editing the workflow.
+Personal academic site of Ulugbek S. Kamilov (https://kamilov.io), built with Astro and Tailwind v4 (`@tailwindcss/vite`, plus `@tailwindcss/typography`). It started from the codebase of the Computational Imaging Group's site (https://cig.ece.wisc.edu); its content comes from the earlier al-folio site, which this repository held until the launch on 2026-12-15.
+
+> **Pushing to `master` publishes kamilov.io.** Run `npm run format`, `npm run check` (0 errors, warnings and hints) and `npm run build` and make sure they pass before every push, and push only when asked.
+
+This is the public repository ukmlv/ukmlv.github.io, the single working copy of the live site; work on `master`. Every push to `master` runs `.github/workflows/deploy.yml` (Astro's `withastro/action` plus `actions/deploy-pages`; GitHub Pages source "GitHub Actions"), which builds the site and publishes it at kamilov.io in a few minutes; `public/CNAME` holds `kamilov.io`. The workflow runs only when the repository is `ukmlv/ukmlv.github.io`, so forks and other copies build nothing. Keep that repository guard and the trigger branch when editing the workflow.
+
+- **Deploy status:** the Actions tab on GitHub (workflow "Deploy to GitHub Pages"), or `gh run list --workflow deploy.yml` and `gh run watch <id> --exit-status`. A deploy is done when both jobs (build, deploy) are green.
+- **If a deploy fails,** the live site keeps the last version that deployed. Read the failed job's log (`gh run view <id> --log-failed`). A build failure is the same error `npm run build` shows locally: fix it on `master` and push again. If the deploy job failed on GitHub's side (timeout, a Pages outage), re-run the failed jobs (`gh run rerun <id> --failed`).
+- **History:** `LAUNCH.md` records the switch from al-folio and how to roll back. The al-folio code is kept as branch `al-folio-master` and its built site as tag `al-folio-gh-pages` (and the `gh-pages` branch). The former private working copy, ukmlv/kamilov-site, is retired; its last commit (4fca4b9) is on `master`. Don't delete these branches or tags unless asked.
 
 **Follow `DESIGN.md` for all visual work** (layout, colors, typography, components). If a request conflicts with it, ask before deviating.
 

@@ -4,6 +4,11 @@ How to make everyday changes to kamilov.io by hand. Each task has numbered steps
 `templates/` folder has the same templates with every field explained; they are never part of the site.
 
 Every change follows the same loop: **edit a file → preview it → check that the site builds → commit and push.**
+
+> **Pushing publishes.** This repository is the live site: every push to the `master` branch rebuilds kamilov.io and
+> publishes it within a few minutes. Always run `npm run check` and `npm run build` and make sure both pass before you
+> push.
+
 For a new computer, start with [Setting up on a new computer](#setting-up-on-a-new-computer). Previewing is
 described in [Preview your changes](#preview-your-changes), and committing in [The everyday loop](#5-the-everyday-loop).
 
@@ -76,8 +81,9 @@ drag **Visual Studio Code** into Applications. _Windows:_ run the installer.
 
 ### 2. Get access and download the repository
 
-The repository is private, so the computer has to sign in to GitHub as an account that has access (`ukmlv`). The
-simplest way is the GitHub command-line tool.
+The site lives in the public repository [ukmlv/ukmlv.github.io](https://github.com/ukmlv/ukmlv.github.io). Anyone can
+download it, but to push changes (and so publish them) the computer has to sign in to GitHub as `ukmlv`. The simplest
+way is the GitHub command-line tool.
 
 1. Install it. On a Mac with [Homebrew](https://brew.sh): `brew install gh`. Otherwise download it from
    <https://cli.github.com>. _Windows:_ `winget install --id GitHub.cli`, then open a new PowerShell.
@@ -92,10 +98,11 @@ simplest way is the GitHub command-line tool.
    ```sh
    mkdir -p ~/Documents/GitHub
    cd ~/Documents/GitHub
-   gh repo clone ukmlv/kamilov-site
-   cd kamilov-site
+   gh repo clone ukmlv/ukmlv.github.io
+   cd ukmlv.github.io
    ```
-   You should see `Cloning into 'kamilov-site'...` and then a new `kamilov-site` folder. _Windows:_ skip the
+   You should see `Cloning into 'ukmlv.github.io'...` and then a new `ukmlv.github.io` folder, on the `master`
+   branch. _Windows:_ skip the
    `mkdir` line if the folder already exists.
 4. Tell Git who you are (once per computer; this name and email appear in the history):
    ```sh
@@ -119,7 +126,7 @@ simplest way is the GitHub command-line tool.
    You should see `astro  v7.4.2 ready in … ms` (the version may be newer) and `Local    http://localhost:4321/`.
    The preview keeps running until you stop it, so the terminal doesn't return to the prompt.
 3. Open <http://localhost:4321> in the browser. You should see the home page with the name, portrait and news.
-4. Open the folder in VS Code: **File → Open Folder…** → `Documents/GitHub/kamilov-site`. When VS Code asks "Do you
+4. Open the folder in VS Code: **File → Open Folder…** → `Documents/GitHub/ukmlv.github.io`. When VS Code asks "Do you
    want to install the recommended extensions?", click **Install**. They add Astro support, Prettier (tidies files on
    save) and Tailwind CSS class suggestions. If you missed the prompt: Extensions panel → type `@recommended`.
 5. Stop the preview with **Ctrl+C** in Terminal. From now on, you can run everything in VS Code's own terminal
@@ -144,7 +151,7 @@ npm run build
    You should see `Already up to date.` or a list of changed files.
 2. **Edit** files in VS Code. The tasks below say which file to change.
 3. **Preview** with `npm run dev` and check the page in the browser.
-4. **Check** with `npm run check` and `npm run build` (see step 4).
+4. **Check** with `npm run check` and `npm run build` (see step 4). Don't skip this: the push in step 6 publishes.
 5. **Commit** (save a named snapshot of your changes):
    ```sh
    git status
@@ -153,19 +160,33 @@ npm run build
    ```
    `git status` lists the files you changed, so check it shows only what you meant to change. The commit message is a
    short description of the change.
-6. **Push** (send the commits to GitHub):
+6. **Push** (send the commits to GitHub, which publishes them):
    ```sh
    git push
    ```
-   You should see a line ending in `main -> main`.
+   You should see a line ending in `master -> master`.
+7. **Watch the deploy** (see below) until it is green, then reload https://kamilov.io to see the change.
 
 VS Code can do steps 5 and 6 without typing: open the **Source Control** panel (the branch icon on the left), write the
 message, click **Commit**, then **Sync Changes**.
 
-**What happens after a push:** pushing to this private repository only stores your changes on GitHub; nothing is
-published from it. After the switch described in [LAUNCH.md](LAUNCH.md), the site is published from the `master`
-branch of ukmlv/ukmlv.github.io: LAUNCH.md ("After the switch") says how to send your changes there. Each push to that
-branch rebuilds and publishes kamilov.io within a few minutes; the **Actions** tab on GitHub shows progress and errors.
+#### After you push
+
+Each push to `master` starts the **Deploy to GitHub Pages** workflow, which builds the site on GitHub and publishes it
+at kamilov.io, usually within two or three minutes.
+
+- **See its status:** on GitHub, open the repository's **Actions** tab. The newest run is at the top, named after your
+  commit message: a yellow dot means running, a green check means published, a red cross means failed. From the
+  terminal, `gh run list --workflow deploy.yml --limit 3` lists the latest runs, and `gh run watch` follows one until
+  it ends. If the page still shows the old version after a green run, reload it (a private window avoids the cache).
+- **If it fails:** nothing is lost, and the live site keeps its previous version. Open the failed run, click the red
+  job (**build** or **deploy**) and read the step that failed.
+  - A **build** failure shows the same message `npm run build` would show on your computer (see
+    [When the build fails](#when-the-build-fails)). Fix the file, check and build again, then commit and push: the new
+    push starts a new deploy.
+  - A **deploy** failure with a timeout or a GitHub error, when the build was green, is usually on GitHub's side:
+    click **Re-run jobs → Re-run failed jobs**. GitHub's status page is <https://www.githubstatus.com>.
+  - To take a change back off the site, undo its commit and push again: `git revert HEAD`, then `git push`.
 
 ### 6. Troubleshooting the first day
 
@@ -180,7 +201,7 @@ Open that address, or stop the other preview (Ctrl+C in its terminal) and start 
 
 **`npm install` fails.**
 
-- `EACCES` or "permission denied": never use `sudo npm install`. Make sure you're inside the `kamilov-site` folder
+- `EACCES` or "permission denied": never use `sudo npm install`. Make sure you're inside the `ukmlv.github.io` folder
   you cloned (`pwd` shows the folder; `ls` should list `package.json`).
 - Network errors (`ETIMEDOUT`, `ENOTFOUND`): check the internet connection, or the VPN, and run it again.
 - Anything else: delete the installed packages and try once more:
@@ -190,7 +211,7 @@ Open that address, or stop the other preview (Ctrl+C in its terminal) and start 
   ```
   _Windows:_ `Remove-Item -Recurse -Force node_modules`.
 
-**Permission denied on push.** Messages such as `Permission to ukmlv/kamilov-site.git denied`, `403`, or
+**Permission denied on push.** Messages such as `Permission to ukmlv/ukmlv.github.io.git denied`, `403`, or
 `Authentication failed` mean that Git isn't signed in as an account with access. Run `gh auth status`. If it doesn't
 show `Logged in to github.com account ukmlv`, run `gh auth login` again (step 2), then `gh auth setup-git`, and push
 again.

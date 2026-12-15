@@ -2,9 +2,10 @@
 # (withastro/action: installs with npm, runs `npm run build`, uploads dist/).
 #
 # It runs only in the public repository ukmlv/ukmlv.github.io, on pushes to `master`
-# (or when started by hand from the Actions tab). In any other copy of this code, such
-# as the private kamilov-site repository, both jobs are skipped, so nothing is built or
-# published. The switch-over is described in LAUNCH.md.
+# (or when started by hand from the Actions tab), so every push to `master` publishes
+# kamilov.io. In any other copy of this code, such as a fork or the retired
+# kamilov-site repository, both jobs are skipped, so nothing is built or published.
+# LAUNCH.md records the switch from al-folio (2026-12-15) and how to roll back.
 #
 # Pages must be set to "GitHub Actions" (Settings → Pages → Build and deployment →
 # Source) in ukmlv/ukmlv.github.io for the deploy job to succeed.

@@ -125,12 +125,17 @@ const linkIcons: Record<string, string> = {
 				<ul class="flex flex-wrap gap-x-5">
 					{
 						navLinks.map(({ href, label }) => {
-							const isCurrent = stripSlash(href) === currentPath;
+							// Exact match is the current page; a page below a nav item (a course
+							// under /teaching/) marks that item as the current section.
+							const base = stripSlash(href);
+							const isPage = base === currentPath;
+							const isSection = !isPage && base !== "/" && currentPath.startsWith(`${base}/`);
+							const isCurrent = isPage || isSection;
 							return (
 								<li>
 									<a
 										href={href}
-										aria-current={isCurrent ? "page" : undefined}
+										aria-current={isPage ? "page" : isSection ? "true" : undefined}
 										class:list={[
 											"inline-flex min-h-11 items-center",
 											isCurrent

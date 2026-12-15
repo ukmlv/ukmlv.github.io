@@ -209,8 +209,9 @@ The mark appears in exactly three places, and nowhere else (not in the footer):
 ## Migration constraints (do not break)
 
 - URLs stay as on the current site: `/`, `/publications/`, `/team/`, `/teaching/`, `/cv/`,
-  `/news/`, always with a trailing slash. Files under `/assets/pdf/` and `/assets/img/`
-  keep their paths.
+  `/news/`, always with a trailing slash. The PDFs under `/assets/pdf/` (CV and theses)
+  and the portrait `/assets/img/kamilov.jpg` keep their paths. Other old image files
+  (alumni photos, resized portrait copies, the old favicon) are not carried over.
 - Google Analytics ID `G-JRCPT6HKBW` and the Search Console verification from the
   al-folio `_config.yml` are set in `src/data/site.yml` and emitted only in production
   builds, never by `npm run dev`; Analytics loads only at the real address (kamilov.io).

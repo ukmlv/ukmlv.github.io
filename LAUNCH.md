@@ -129,7 +129,10 @@ Use a private window so nothing is cached. If a page still looks like al-folio, 
 - [ ] /cv/ opens the CV PDF
 - [ ] https://kamilov.io/no-such-page/ shows the site's own 404 page
 - [ ] http://kamilov.io/ goes to https://, and https://www.kamilov.io/ goes to https://kamilov.io/
-- [ ] The tab icon and the link preview (paste https://kamilov.io/ into a chat) are the new ones
+- [ ] The tab icon is the rosette (a red scalloped edge around a dark ring with blue petals; at tab size the petals
+      merge into a blue disc), and the link preview (paste https://kamilov.io/ into a chat) shows the rosette above
+      your name and "University of Wisconsin–Madison". Browsers keep old icons for a while; a private window helps.
+- [ ] https://kamilov.io/sitemap.xml and https://kamilov.io/sitemap-index.xml both open (the same sitemap index)
 
 **Old addresses (redirects)**
 
@@ -172,8 +175,9 @@ Use a private window so nothing is cached. If a page still looks like al-folio, 
 
 - [ ] The property is still verified. (The site has the same `google-site-verification` tag as before; **View page
       source** on the home page and search for it.)
-- [ ] **Sitemaps**: the old site's sitemap was `https://kamilov.io/sitemap.xml`, which no longer exists. Remove it,
-      then add `sitemap-index.xml` and check that its status becomes "Success".
+- [ ] **Sitemaps**: keep the existing `https://kamilov.io/sitemap.xml` entry; the new site serves its sitemap index
+      at that address too. Open the entry (or submit `sitemap.xml` again) and check that its status is "Success"
+      and that the discovered pages are the new ones (17 pages). No need to add `sitemap-index.xml` separately.
 - [ ] **URL inspection** of `https://kamilov.io/`: **Test live URL** works; **Request indexing**.
 
 ## 7. Rollback (back to the al-folio site)
@@ -200,11 +204,42 @@ The `astro` branch stays in ukmlv/ukmlv.github.io for a later attempt; this priv
 
 ## 8. After the switch
 
-- Day to day, keep working in this repository and publish with `git push public main:master` (in addition to
-  `git push` for this repository). Each push to `master` there rebuilds kamilov.io within a few minutes; the Actions
-  tab shows progress and errors.
-- Keep `al-folio-master`, the `al-folio-gh-pages` tag and the `gh-pages` branch until you are sure you won't roll back.
-- Update `EDITING.md` ("What happens after a push") if you change how you publish.
+Once the live site checks out, the public repository ukmlv/ukmlv.github.io becomes the **single working copy**, on
+branch `master`. Every push to `master` there rebuilds kamilov.io within a few minutes (the **Actions** tab shows
+progress and errors). This private repository, kamilov-site, is archived.
+
+1. **Make a fresh clone of the public repository** and work there from now on:
+
+   ```sh
+   cd ~/Documents/GitHub
+   mv ukmlv.github.io ukmlv.github.io-al-folio   # the old al-folio clone, kept for reference
+   git clone https://github.com/ukmlv/ukmlv.github.io.git
+   cd ukmlv.github.io
+   npm ci
+   npm run build
+   ```
+
+   Open this folder in VS Code instead of `kamilov-site`.
+
+2. **Check nothing is left only in the private repository**: in `kamilov-site`, `git status` is clean and
+   `git log public/master..main` prints nothing (every commit is on the public `master`).
+3. **Archive kamilov-site**: on GitHub, ukmlv/kamilov-site → **Settings** → **General** → **Danger Zone** →
+   **Archive this repository**. It becomes read-only and stays available for reference. Keep the local folder or
+   delete it once you are used to the new one.
+4. **Post-launch task: update the docs for the new working copy.** In ukmlv/ukmlv.github.io, update:
+   - `EDITING.md`, "Setting up on a new computer": clone `https://github.com/ukmlv/ukmlv.github.io.git` into
+     `ukmlv.github.io` instead of kamilov-site, and open that folder;
+   - `EDITING.md`, the everyday loop (edit, preview, commit, push): the branch is `master`, so a push ends in
+     `master -> master`, and "What happens after a push" becomes "the site is rebuilt and published in a few
+     minutes";
+   - `README.md` and `AGENTS.md`: the repository is public and publishes kamilov.io from `master`; drop "private"
+     and "nothing publishes from it". The repository guard in `.github/workflows/deploy.yml` stays as it is.
+
+   Commit and push to `master`; the site rebuilds, and the docs change nothing visible.
+
+5. Keep `al-folio-master`, the `al-folio-gh-pages` tag and the `gh-pages` branch until you are sure you won't roll
+   back. After that they can be deleted, and Pages no longer needs the `gh-pages` entry under **Environments** →
+   **github-pages**.
 
 ## What could not be checked in advance
 

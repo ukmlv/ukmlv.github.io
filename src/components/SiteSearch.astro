@@ -65,7 +65,9 @@ const PAGE_SIZE = 10;
 		</button>
 	</div>
 
-	<p id="search-status" role="status" class="px-4 pt-3 text-muted empty:hidden"></p>
+	{/* With no results below it (the dev-server note, "No results"), the status line gets
+	    the results area's bottom padding instead of touching the panel's edge. */}
+	<p id="search-status" role="status" class="px-4 pt-3 text-muted empty:hidden [&:has(+ul:empty)]:pb-4"></p>
 	<ul
 		id="search-results"
 		role="listbox"

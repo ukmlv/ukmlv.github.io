@@ -18,6 +18,7 @@ import { figureCaptions, katexMath } from "./src/markdown/plugins.mjs";
 import { blogAssets } from "./src/integrations/blog-assets.mjs";
 import { searchIndex } from "./src/integrations/search-index.mjs";
 import { oldSiteRedirects } from "./src/redirects.mjs";
+import { sitemapAlias } from "./src/integrations/sitemap-alias.mjs";
 
 // The CV file name comes from src/data/site.yml (`cv`), which src/utils/site.ts
 // checks in full; this only makes sure the redirect below has a target.
@@ -50,6 +51,8 @@ export default defineConfig({
 	integrations: [
 		// The temporary paper list for the search index isn't a page.
 		sitemap({ filter: (page) => !page.endsWith("/pagefind-papers.json") }),
+		// A copy of sitemap-index.xml at /sitemap.xml, the old site's address.
+		sitemapAlias(),
 		icon(),
 		blogAssets(),
 		searchIndex(),

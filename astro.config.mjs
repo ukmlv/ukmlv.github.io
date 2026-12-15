@@ -1,5 +1,6 @@
 // @ts-check
-// Astro settings: the site address, the /cv/ redirect, the build plugins (sitemap,
+// Astro settings: the site address, the /cv/ redirect and redirects from old
+// al-folio addresses (src/redirects.mjs), the build plugins (sitemap,
 // icons, blog files, search index), and how Markdown is rendered (math, image
 // captions, code highlighting).
 // Most things a maintainer changes live in src/data/site.yml instead.
@@ -16,6 +17,7 @@ import githubDark from "@shikijs/themes/github-dark-default";
 import { figureCaptions, katexMath } from "./src/markdown/plugins.mjs";
 import { blogAssets } from "./src/integrations/blog-assets.mjs";
 import { searchIndex } from "./src/integrations/search-index.mjs";
+import { oldSiteRedirects } from "./src/redirects.mjs";
 
 // The CV file name comes from src/data/site.yml (`cv`), which src/utils/site.ts
 // checks in full; this only makes sure the redirect below has a target.
@@ -35,10 +37,13 @@ export default defineConfig({
 	// If the domain changes, update public/robots.txt too.
 	site: "https://kamilov.io",
 
-	// /cv/ keeps working as on the al-folio site. A static build writes cv/index.html
-	// with a meta refresh to the PDF (GitHub Pages has no server-side redirects).
+	// /cv/ keeps working as on the al-folio site, and old al-folio addresses with no page
+	// here (one-line news items, renamed news files, /alumni/) go to their new home. A
+	// static build writes each as an HTML page with a meta refresh (GitHub Pages has no
+	// server-side redirects); the sitemap leaves them out.
 	redirects: {
 		"/cv/": `/assets/pdf/${cv}`,
+		...oldSiteRedirects(),
 	},
 
 	// astro-icon inlines SVGs from the installed @iconify-json sets at build time (no CDN).

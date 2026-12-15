@@ -2,7 +2,9 @@
 // One row of a news list, on the home page and /news/: the date, then the title
 // linking to the post (full posts) or the whole text (one-line items). Two columns
 // from the sm breakpoint (label-row in global.css); stacked on phones. The date is
-// data-pagefind-ignore, so search excerpts of /news/ read as sentences.
+// data-pagefind-ignore, so search excerpts of /news/ read as sentences. The row's id
+// is the news id: old al-folio addresses of one-line items redirect to /news/#<id>
+// (src/redirects.mjs).
 import { formatNewsDate, isFullPost, isoDate, newsUrl, type NewsItem } from "../utils/news";
 import { typeset, typesetText } from "../utils/typography";
 
@@ -15,7 +17,7 @@ const full = isFullPost(item);
 const body = full ? undefined : typeset(item.rendered?.html ?? "");
 ---
 
-<li class="label-row">
+<li id={item.id} class="label-row">
 	<time datetime={isoDate(item.data.date)} class="text-muted" data-pagefind-ignore>
 		{formatNewsDate(item.data.date)}
 	</time>

@@ -205,7 +205,7 @@ repository changed on GitHub (for example from another computer). Run `git pull`
 - **Put text in quotes if it contains a colon followed by a space**, e.g. `title: "Topics: Data Science"`. Otherwise
   the colon is read as the start of a new field.
 - **File names:** lowercase, no spaces; use `-` or `_` between words. For news posts, blog posts and courses the file name becomes
-  the page address, so don't rename a file once the page is public.
+  the page address, so don't rename a file once the page is public. If you must, see "Old addresses" below.
 
 ---
 
@@ -702,6 +702,19 @@ In `src/styles/global.css`, in the `@theme { … }` block:
 Change the number, save, and check the pages at full width and in a narrow window. Update `DESIGN.md` to match.
 The column is 890px so that the seven filter pills on /publications/ fit on one row in a 1280px-wide window; a
 narrower column makes them wrap onto two rows.
+
+## Old addresses (redirects)
+
+The old al-folio site gave every news item a page at `/news/<file name>/`. Here only full posts have one, so
+`src/redirects.mjs` sends each old address to the item's row on /news/ (`/news/#<file name>`). That happens
+automatically for every news file, including ones you add or copy from al-folio later. `/cv/` and `/alumni/` are
+redirects too.
+
+- **If you rename a news file** after its page is public, add a line to `RENAMED_NEWS` in `src/redirects.mjs`: old
+  name, then new name, both without `.md`. The build stops with a message if the new name doesn't exist.
+- **To redirect another old address**, add it to `OTHER` in the same file, e.g. `"/old/": "/new/"`.
+- Redirects are small pages that forward the browser (GitHub Pages can't do real redirects). They are left out of the
+  sitemap and of search.
 
 ---
 

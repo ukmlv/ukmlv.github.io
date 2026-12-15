@@ -14,9 +14,10 @@ const current = (type: Member["type"]) => members.filter((m) => m.current && m.t
 const alumni = members.filter((m) => !m.current).sort((a, b) => (b.year ?? 0) - (a.year ?? 0) || byName(a, b));
 
 const sections = [
-	{ title: "PhD students", people: current("phd") },
-	{ title: "Postdocs", people: current("postdoc") },
-	{ title: "Alumni", people: alumni },
+	{ id: "phd-students", title: "PhD students", people: current("phd") },
+	{ id: "postdocs", title: "Postdocs", people: current("postdoc") },
+	// /team/#alumni is where the old /alumni/ address redirects (src/redirects.mjs).
+	{ id: "alumni", title: "Alumni", people: alumni },
 ].filter((s) => s.people.length > 0);
 ---
 
@@ -28,8 +29,8 @@ const sections = [
 	<h1 class="page-title">Team</h1>
 	<p class="mt-2 text-muted">My current and former research team.</p>
 
-	{sections.map(({ title, people }) => (
-		<section class="mt-10">
+	{sections.map(({ id, title, people }) => (
+		<section id={id} class="mt-10">
 			<h2 class="section-heading mb-5">{title}</h2>
 			<ul class="grid gap-x-8 gap-y-6 sm:grid-cols-2">
 				{people.map((member) => (

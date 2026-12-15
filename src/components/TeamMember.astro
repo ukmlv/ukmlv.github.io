@@ -21,6 +21,10 @@ const roleLines = member.current
 	: [`${alumniLabels[member.type]}, ${member.year}`];
 const nowLines = member.current ? [] : (member.current_role ?? []);
 const linkClass = "text-accent hover:text-accent-hover hover:underline";
+// Thesis titles are quieter than names (DESIGN.md exception): ink italics,
+// turning accent with an underline on hover or keyboard focus when linked.
+const thesisClass = "text-ink italic";
+const thesisLinkClass = `${thesisClass} hover:text-accent hover:underline focus-visible:text-accent focus-visible:underline`;
 
 // The photo links to the same page as the name, but is hidden from keyboard
 // and screen readers since the name link already covers it.
@@ -59,9 +63,9 @@ const photoLinkProps = member.website
 				<p class="text-pretty text-muted">
 					Thesis:{" "}
 					{member.thesis_url ? (
-						<a href={member.thesis_url} class:list={[linkClass, "italic"]} set:html={typesetText(member.thesis)} />
+						<a href={member.thesis_url} class={thesisLinkClass} set:html={typesetText(member.thesis)} />
 					) : (
-						<span class="italic" set:html={typesetText(member.thesis)} />
+						<span class={thesisClass} set:html={typesetText(member.thesis)} />
 					)}
 				</p>
 			)

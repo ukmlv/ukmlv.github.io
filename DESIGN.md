@@ -41,6 +41,8 @@ Follow it for every visual change. If a request conflicts with it, ask before de
 - Night mode is a full theme, switched by `data-mode="night"` on `<html>`.
   Default to the system preference; the toggle overrides it and the choice is remembered.
 - Links: accent color, no underline; underline on hover.
+  Exception: thesis titles on the Team page are in ink italics (linked or not), and
+  turn accent with an underline on hover or focus when they are links. Names stay in accent.
 - Body text and link text must keep a contrast ratio of at least 4.5:1 in both modes.
 
 ## Typography

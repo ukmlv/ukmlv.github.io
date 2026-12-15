@@ -6,7 +6,8 @@ Follow it for every visual change. If a request conflicts with it, ask before de
 ## Principles
 
 - Compact, single column, with generous whitespace. Everything on a page in one scroll.
-- One typeface, one accent color. The only decoration is the ikat diamond logo.
+- One text typeface, plus a monospace for buttons and tags; one accent color.
+  The only decoration is the ikat diamond logo.
 - No decorative pattern bands, hero sections, call-to-action buttons, or cards.
 - Easy to edit: every color, font, and size is a named token in one place
   (`src/styles/global.css`). Content lives in Markdown, YAML, and BibTeX, never in page code.
@@ -44,7 +45,7 @@ Follow it for every visual change. If a request conflicts with it, ask before de
 
 ## Typography
 
-- Typeface: Newsreader for everything (weights 400 and 500), self-hosted
+- Typeface: Newsreader for all text (weights 400 and 500), self-hosted
   (Fontsource, variable font with its optical-size axis), no requests to Google.
   Fallback: `Georgia, serif`.
   Keep the family in a single token so switching is a one-line change
@@ -55,6 +56,19 @@ Follow it for every visual change. If a request conflicts with it, ask before de
 - Emphasis within text (paper titles, the name next to the logo): weight 500.
   Do not use weights above 500.
 - Tagline under the name: body size, muted.
+- Monospace: IBM Plex Mono (weights 400 and 500), self-hosted (Fontsource), in the
+  `--font-mono` token, for buttons and tags only. Labels are 12.5px (monospace looks
+  larger than the serif), normal letter spacing; weight 500 for venue tabs and the
+  selected filter pill, 400 otherwise. Used for:
+  - venue tabs on Publications (including the thesis tabs);
+  - filter pills and their counts;
+  - per-paper link labels (arXiv, PDF, HTML, Code, Website, Bib) and the Bib panel's Copy;
+  - the keyboard hint in the search box;
+  - award labels;
+  - link buttons on course pages (e.g. Canvas) and the 404 page's Search button;
+  - BibTeX code (`pre`/`code`).
+  Not for prose, headings, nav links, links inside sentences, the search field's
+  text and placeholder, the "Showing X of Y" line, or "and N more authors".
 
 ## Home page
 

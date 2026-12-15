@@ -78,7 +78,7 @@ const venueOf = (p: Paper) => (p.abbr ? venues.get(p.abbr) : undefined);
 					id="pub-kbd"
 					hidden
 					aria-hidden="true"
-					class="pointer-events-none hidden rounded border border-line px-1.5 font-[inherit] text-small text-muted sm:inline-block"
+					class="pointer-events-none hidden rounded border border-line px-1.5 font-mono text-label text-muted sm:inline-block"
 				></kbd>
 			</div>
 		</div>
@@ -90,7 +90,7 @@ const venueOf = (p: Paper) => (p.abbr ? venues.get(p.abbr) : undefined);
 						type="button"
 						data-filter={type}
 						aria-pressed={type === "all" ? "true" : "false"}
-						class="group rounded-full border border-line-strong px-3 py-0.5 hover:border-ink aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-background"
+						class="group rounded-full border border-line-strong px-3 py-1 font-mono text-label hover:border-ink aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:font-medium aria-pressed:text-background"
 					>
 						{label} <span data-count class="text-muted group-aria-pressed:text-background">({count})</span>
 					</button>

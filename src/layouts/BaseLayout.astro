@@ -5,6 +5,7 @@
 import { Icon } from "astro-icon/components";
 import "../styles/global.css";
 import Logo from "../components/Logo.astro";
+import SiteSearch from "../components/SiteSearch.astro";
 import { blogIsVisible } from "../utils/blog";
 import { site } from "../utils/site";
 
@@ -19,6 +20,10 @@ interface Props {
 	type?: "website" | "article";
 	// Extra stylesheet URLs for this page only (KaTeX's CSS on blog posts with math).
 	stylesheets?: string[];
+	// Site search (src/integrations/search-index.mjs): whether this page's main
+	// content is indexed (default: unless noindex), and the label its results get.
+	searchable?: boolean;
+	searchKind?: "Page" | "News" | "Course" | "Team" | "Blog";
 	// Keeps the page out of search results (e.g. the 404 page).
 	noindex?: boolean;
 }
@@ -31,6 +36,8 @@ const {
 	type = "website",
 	noindex = false,
 	stylesheets = [],
+	searchable = !noindex,
+	searchKind = "Page",
 } = Astro.props;
 
 if (!Astro.site) throw new Error("astro.config.mjs: `site` must be set for canonical and link-preview URLs");
@@ -168,20 +175,28 @@ const linkIcons: Record<string, string> = {
 				</ul>
 			</nav>
 
-			<button
-				id="mode-toggle"
-				type="button"
-				aria-label="Night mode"
-				aria-pressed="false"
-				hidden
-				class="order-2 -mr-2.5 ml-auto inline-flex size-11 items-center justify-center rounded-full text-muted hover:text-ink sm:order-3 sm:ml-0"
-			>
-				<Icon name="lucide:moon" class="mode-day-icon size-[18px]" aria-hidden="true" />
-				<Icon name="lucide:sun" class="mode-night-icon size-[18px]" aria-hidden="true" />
-			</button>
+			<!-- Search and day/night: next to the logo on phones, after the nav from sm up. -->
+			<div class="order-2 -mr-2.5 ml-auto flex items-center sm:order-3 sm:ml-0">
+				<SiteSearch />
+				<button
+					id="mode-toggle"
+					type="button"
+					aria-label="Night mode"
+					aria-pressed="false"
+					hidden
+					class="inline-flex size-11 items-center justify-center rounded-full text-muted hover:text-ink"
+				>
+					<Icon name="lucide:moon" class="mode-day-icon size-[18px]" aria-hidden="true" />
+					<Icon name="lucide:sun" class="mode-night-icon size-[18px]" aria-hidden="true" />
+				</button>
+			</div>
 		</header>
 
-		<main class="mx-auto w-full max-w-column flex-1 px-gutter pt-10 pb-16">
+		<main
+			class="mx-auto w-full max-w-column flex-1 px-gutter pt-10 pb-16"
+			data-pagefind-body={searchable ? "" : undefined}
+			data-pagefind-meta={searchable ? `kind:${searchKind}` : undefined}
+		>
 			<slot />
 		</main>
 

@@ -51,6 +51,7 @@ const venueOf = (p: Paper) => (p.abbr ? venues.get(p.abbr) : undefined);
 ---
 
 <BaseLayout
+	searchable={false}
 	title="Publications"
 	description="Journal articles, conference papers, preprints, and theses by Ulugbek S. Kamilov, searchable by title, author, venue, and year."
 >
@@ -88,13 +89,15 @@ const venueOf = (p: Paper) => (p.abbr ? venues.get(p.abbr) : undefined);
 				>
 					<Icon name="lucide:x" aria-hidden="true" class="size-4" />
 				</button>
-				<!-- Filled in by the script: "⌘K" on Mac, "Ctrl K" elsewhere. Hidden on phones and while typing. -->
+				<!-- The "/" key focuses the box (Cmd/Ctrl+K opens the site search). Shown by the script; hidden on phones and while typing. -->
 				<kbd
 					id="pub-kbd"
 					hidden
 					aria-hidden="true"
 					class="pointer-events-none hidden rounded border border-line px-1.5 font-mono text-label text-muted sm:inline-block"
-				></kbd>
+				>
+					/
+				</kbd>
 			</div>
 		</div>
 
@@ -239,15 +242,14 @@ const venueOf = (p: Paper) => (p.abbr ? venues.get(p.abbr) : undefined);
 		history.replaceState(null, "", url);
 	}
 
-	// Cmd+K (Mac) or Ctrl+K (elsewhere) focuses and selects the search field.
-	const platform =
-		(navigator as Navigator & { userAgentData?: { platform: string } }).userAgentData?.platform ?? navigator.platform;
-	const isMac = /mac|iphone|ipad/i.test(platform);
-	kbd.textContent = isMac ? "⌘K" : "Ctrl K";
-	search.setAttribute("aria-keyshortcuts", isMac ? "Meta+K" : "Control+K");
+	// "/" focuses and selects the search field, unless the visitor is typing somewhere.
+	// (Cmd/Ctrl+K is the site search, SiteSearch.astro.)
+	search.setAttribute("aria-keyshortcuts", "/");
+	const isTyping = (target: EventTarget | null) =>
+		target instanceof HTMLElement && (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName));
 	document.addEventListener("keydown", (event) => {
-		if (event.key.toLowerCase() !== "k" || event.altKey || event.shiftKey) return;
-		if (!(isMac ? event.metaKey && !event.ctrlKey : event.ctrlKey && !event.metaKey)) return;
+		if (event.key !== "/" || event.metaKey || event.ctrlKey || event.altKey) return;
+		if (isTyping(event.target) || document.querySelector("dialog[open]")) return;
 		event.preventDefault();
 		search.focus();
 		search.select();

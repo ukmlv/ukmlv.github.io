@@ -49,7 +49,8 @@ const news = await getRecentNews(news_count);
 
 	<section class="bio inline-links mt-8 space-y-4 text-left text-pretty" aria-label="Biography" set:html={bio} />
 
-	<section class="mt-12">
+	<!-- Left out of the site search: the same items are on /news/. -->
+	<section class="mt-12" data-pagefind-ignore>
 		<h2 class="section-heading mb-4">News</h2>
 		<ul class="space-y-2.5">
 			{news.map((item) => (

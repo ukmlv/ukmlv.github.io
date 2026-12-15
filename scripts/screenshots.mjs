@@ -9,6 +9,10 @@
 //   npm run screenshots
 // or, for another address: npm run screenshots -- http://localhost:4322
 // Uses the locally installed Google Chrome (set CHROME_PATH to use another).
+// "search" is the home page with the site search open on a query that finds several
+// kinds of result; it shows real results only in the built site (npm run build &&
+// npm run preview, then npm run screenshots -- http://localhost:4321); in
+// "npm run dev" the dialog says so instead.
 // The course and news-post pages below are examples: if those files are removed,
 // point them at another course or post. The blog pages are skipped when the site has
 // none (blog switched off); the draft post shows only in "npm run dev".
@@ -39,6 +43,7 @@ const pages = [
 	{ name: "blog", path: "/blog/", optional: true },
 	{ name: "blog-post", path: "/blog/2026/formatting-test/", optional: true },
 	{ name: "404", path: "/this-page-does-not-exist/" },
+	{ name: "search", path: "/", search: "computational" },
 ];
 // Leave out optional pages the site doesn't have.
 for (const page of pages.filter((p) => p.optional)) {
@@ -72,7 +77,7 @@ try {
 					console.log(`  external request: ${url}`);
 				}
 			});
-			for (const { name, path } of pages) {
+			for (const { name, path, search } of pages) {
 				await page.goto(new URL(path, base).href, { waitUntil: "networkidle" });
 				// The dev server's toolbar is not part of the site.
 				await page.addStyleTag({ content: "astro-dev-toolbar { display: none !important; }" });
@@ -92,8 +97,16 @@ try {
 					};
 				}, fontBody);
 				const file = `.screenshots/${name}-${mode}-${width}.png`;
-				const height = Math.min(MAX_HEIGHT, await page.evaluate(() => document.documentElement.scrollHeight));
-				await page.screenshot({ path: file, fullPage: true, clip: { x: 0, y: 0, width, height } });
+				if (search) {
+					await page.click("#search-open");
+					await page.fill("#search-input", search);
+					await page.waitForTimeout(800);
+				}
+				// The open search dialog is drawn over the window, so only the window is captured.
+				const height = search
+					? 900
+					: Math.min(MAX_HEIGHT, await page.evaluate(() => document.documentElement.scrollHeight));
+				await page.screenshot({ path: file, fullPage: !search, clip: { x: 0, y: 0, width, height } });
 				const notes = [
 					report.mode !== mode && `mode is ${report.mode}`,
 					!report.font && `${fontBody} not loaded`,

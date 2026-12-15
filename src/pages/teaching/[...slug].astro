@@ -20,7 +20,7 @@ const { data } = course;
 const body = courseBodyHtml(course);
 ---
 
-<BaseLayout title={data.title} description={data.description}>
+<BaseLayout searchKind="Course" title={data.title} description={data.description}>
 	<article>
 		<h1 class="page-title text-pretty">{data.title}</h1>
 		<p class="mt-2 text-muted">

@@ -80,7 +80,7 @@ function withProtectedBlocks(html: string, typesetHtml: (html: string) => string
 	const kept: string[] = [];
 	let out = "";
 	let i = 0;
-	for (const m of html.matchAll(/<pre[\s>]|<span class="katex(?:-display)?">/g)) {
+	for (const m of html.matchAll(/<pre[\s>]|<span class="katex(?:-display)?"[\s>]/g)) {
 		if (m.index < i) continue;
 		const tag = m[0].startsWith("<pre") ? "pre" : "span";
 		const end = elementEnd(html, m.index, tag);

@@ -1,6 +1,7 @@
 // @ts-check
-// Astro settings: the site address, the /cv/ redirect, the build plugins, and
-// how Markdown is rendered (math, image captions, code highlighting).
+// Astro settings: the site address, the /cv/ redirect, the build plugins (sitemap,
+// icons, blog files, search index), and how Markdown is rendered (math, image
+// captions, code highlighting).
 // Most things a maintainer changes live in src/data/site.yml instead.
 import { readFileSync } from "node:fs";
 import { defineConfig } from "astro/config";
@@ -14,6 +15,7 @@ import githubLight from "@shikijs/themes/github-light-default";
 import githubDark from "@shikijs/themes/github-dark-default";
 import { figureCaptions, katexMath } from "./src/markdown/plugins.mjs";
 import { blogAssets } from "./src/integrations/blog-assets.mjs";
+import { searchIndex } from "./src/integrations/search-index.mjs";
 
 // The CV file name comes from src/data/site.yml (`cv`), which src/utils/site.ts
 // checks in full; this only makes sure the redirect below has a target.
@@ -40,7 +42,13 @@ export default defineConfig({
 	},
 
 	// astro-icon inlines SVGs from the installed @iconify-json sets at build time (no CDN).
-	integrations: [sitemap(), icon(), blogAssets()],
+	integrations: [
+		// The temporary paper list for the search index isn't a page.
+		sitemap({ filter: (page) => !page.endsWith("/pagefind-papers.json") }),
+		icon(),
+		blogAssets(),
+		searchIndex(),
+	],
 	markdown: {
 		// Sätteri is Astro's Markdown renderer; `math` parses $...$ and $$...$$,
 		// which src/markdown/plugins.mjs turns into KaTeX HTML. Tables and

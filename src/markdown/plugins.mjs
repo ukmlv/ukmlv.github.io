@@ -78,7 +78,7 @@ function lineInFile(ctx, formula) {
  */
 function renderMath(node, ctx, displayMode) {
 	try {
-		return katex.renderToString(node.value, {
+		const html = katex.renderToString(node.value, {
 			displayMode,
 			throwOnError: true,
 			// MathML is kept next to the visible HTML so screen readers can read the math.
@@ -90,6 +90,9 @@ function renderMath(node, ctx, displayMode) {
 			// object it is given (\gdef), and one post must not change another.
 			macros: { ...macros },
 		});
+		// Left out of the site search: its index would hold KaTeX's hidden copies of
+		// the formula, which make unreadable excerpts.
+		return html.replace(/^<span class="(katex(?:-display)?)">/, '<span class="$1" data-pagefind-ignore>');
 	} catch (error) {
 		const line = lineInFile(ctx, node.value);
 		const where = line ? `${fileName(ctx)}, line ${line}` : fileName(ctx);

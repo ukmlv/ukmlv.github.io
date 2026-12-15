@@ -28,6 +28,7 @@ described in [Preview your changes](#preview-your-changes), and committing in [T
 - [Change a color](#change-a-color)
 - [Change the font](#change-the-font)
 - [Change the column width](#change-the-column-width)
+- [How search works](#how-search-works)
 - [Keep files tidy (formatting)](#keep-files-tidy-formatting)
 - [When the build fails](#when-the-build-fails)
 - [All commands](#all-commands)
@@ -704,6 +705,26 @@ narrower column makes them wrap onto two rows.
 
 ---
 
+## How search works
+
+The search button (magnifier) in the top bar, or Cmd+K (Mac) / Ctrl+K, searches the whole site. There is nothing to
+maintain: `npm run build` rebuilds the search index (with [Pagefind](https://pagefind.app)) every time, from the
+finished pages, and the build prints `[search-index] indexed … HTML files and … papers`.
+
+- **What is searchable:** the main text of the home page (the bio, not the news list there), Team, Teaching and every
+  course, News and every news post, and, when the blog is on, the blog and its published posts (never drafts).
+  Results are labeled Page, Team, Course, News or Blog.
+- **Papers:** each entry of `papers.bib` is its own result (labeled Paper), found by its title, authors, venue or year.
+  Opening it shows /publications/ filtered to that paper (`/publications/?q="…title…"`). The publications page itself
+  is not a result.
+- **Not searchable:** the header, menu and footer; the 404 page; the CV and other PDFs; math formulas in blog posts.
+- **In `npm run dev` there is no index**: the search box says so. To try search, run `npm run build` and then
+  `npm run preview`, and open the address it prints.
+- The search files load only when someone opens the search, so they don't slow down the pages.
+- On /publications/ the **/** key jumps to the publications filter.
+
+---
+
 ## Keep files tidy (formatting)
 
 The repository uses [Prettier](https://prettier.io) for consistent indentation and line breaks.
@@ -765,7 +786,7 @@ Run these in the VS Code terminal, in the repository folder.
 | ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `npm run dev`          | Preview the site at <http://localhost:4321>, reloading on every save. Stop with Ctrl+C.                                                          |
 | `npm run check`        | Check the code and data for mistakes. Must end with `0 errors`.                                                                                  |
-| `npm run build`        | Build the finished site into `dist/`. Must end with `Complete!`.                                                                                 |
+| `npm run build`        | Build the finished site, with its search index, into `dist/`. Must end with `Complete!`.                                                         |
 | `npm run preview`      | Serve the built site from `dist/` (run `npm run build` first).                                                                                   |
 | `npm run format`       | Tidy the formatting of all files (Prettier).                                                                                                     |
 | `npm run format:check` | List files whose formatting needs tidying, without changing them.                                                                                |

@@ -80,7 +80,8 @@ Palette "Cobalt with pomegranate".
   - venue tabs on Publications (including the thesis tabs);
   - filter pills and their counts;
   - per-paper link labels (arXiv, PDF, HTML, Code, Website, Bib) and the Bib panel's Copy;
-  - the keyboard hint in the search box;
+  - the keyboard hint in the publications search box;
+  - the kind label (Paper, News, Course, Team, Blog, Page) on site search results;
   - award labels;
   - link buttons on course pages (e.g. Canvas) and the 404 page's Search button;
   - BibTeX code (`pre`/`code`);
@@ -104,7 +105,8 @@ Palette "Cobalt with pomegranate".
 ## Publications page
 
 - Title, then a one-line muted intro with the Google Scholar link.
-- Search box ("Search publications") with a search icon and a ⌘K hint; Cmd/Ctrl+K focuses it.
+- Search box ("Search publications") with a search icon and a "/" hint; the "/" key focuses it
+  (Cmd/Ctrl+K is the site search).
   Keep the existing behavior: matches title, authors, venue, year; syncs `?q=` and `?type=`.
 - Type filters as pill buttons with counts, then "Showing X of Y". The selected pill is
   filled with ink (background = ink, text = background). Pills have 8px
@@ -175,6 +177,18 @@ Use it at 32px in the top bar and as the favicon.
   </g>
 </svg>
 ```
+
+## Site search
+
+- A search icon button in the top bar, before the day/night toggle (same 44px round
+  button, muted, ink on hover). Hidden without JavaScript.
+- It opens a dialog over a blurred, faded page (background at 80%): background color,
+  line-strong outline, 6px radius, at most 576px wide, 10vh from the top; full width minus
+  the gutters on phones. A search field like the publications one, with a close button.
+- Status line (muted): "N results, showing the first 10." or "No results for “…”".
+- Each result: title (ink, weight 500), the kind label at the right (monospace label,
+  muted), then a short excerpt (muted) with the matched words in ink at weight 500. The
+  selected result (arrow keys) and the hovered one get the surface background.
 
 ## Accessibility
 

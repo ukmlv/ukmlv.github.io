@@ -1,0 +1,233 @@
+---
+// Site-wide search: the search button in the top bar (BaseLayout.astro) and the
+// dialog it opens. Results come from the Pagefind index that
+// src/integrations/search-index.mjs builds into /pagefind/ after `npm run build`.
+// The index and Pagefind's script are loaded only when the dialog is first opened;
+// before that, this component adds only the button, the closed dialog and the
+// small script below. Without JavaScript the button stays hidden.
+//
+// Keyboard: Cmd+K (Mac) or Ctrl+K anywhere opens it; arrow keys move through the
+// results, Enter opens one, Escape closes and returns focus to the button.
+import { Icon } from "astro-icon/components";
+
+// The most results shown; Pagefind loads each result's excerpt separately.
+const MAX_RESULTS = 10;
+---
+
+<button
+	id="search-open"
+	type="button"
+	aria-label="Search the site"
+	aria-haspopup="dialog"
+	hidden
+	class="inline-flex size-11 items-center justify-center rounded-full text-muted hover:text-ink"
+>
+	<Icon name="lucide:search" class="size-[18px]" aria-hidden="true" />
+</button>
+
+<dialog
+	id="search-dialog"
+	aria-label="Search the site"
+	data-max-results={MAX_RESULTS}
+	class="mx-auto mt-[10vh] w-[calc(100%-2*var(--spacing-gutter))] max-w-xl rounded-md border border-line-strong bg-background p-0 text-ink backdrop:bg-background/80 backdrop:backdrop-blur-sm"
+>
+	<div class="relative border-b border-line p-3">
+		<Icon
+			name="lucide:search"
+			aria-hidden="true"
+			class="pointer-events-none absolute top-1/2 left-6 size-[18px] -translate-y-1/2 text-muted"
+		/>
+		<input
+			id="search-input"
+			type="search"
+			autocomplete="off"
+			spellcheck="false"
+			placeholder="Search the site"
+			aria-label="Search the site"
+			role="combobox"
+			aria-autocomplete="list"
+			aria-controls="search-results"
+			aria-expanded="false"
+			class="text-field w-full py-2 pr-12 pl-10 [&::-webkit-search-cancel-button]:appearance-none"
+		/>
+		<button
+			id="search-close"
+			type="button"
+			aria-label="Close search"
+			class="absolute top-1/2 right-4 inline-flex size-9 -translate-y-1/2 items-center justify-center rounded-full text-muted hover:text-ink"
+		>
+			<Icon name="lucide:x" aria-hidden="true" class="size-4" />
+		</button>
+	</div>
+
+	<p id="search-status" role="status" class="px-4 pt-3 text-muted empty:hidden"></p>
+	<ul
+		id="search-results"
+		role="listbox"
+		aria-label="Results"
+		class="max-h-[60vh] overflow-y-auto p-2 empty:hidden"
+	></ul>
+</dialog>
+
+<script>
+	// The parts of Pagefind's browser API used here.
+	interface PagefindResultData {
+		url: string;
+		excerpt: string;
+		meta: { title?: string; kind?: string };
+	}
+	interface Pagefind {
+		options(options: Record<string, unknown>): Promise<void>;
+		debouncedSearch(
+			query: string,
+			options?: Record<string, unknown>,
+			delay?: number,
+		): Promise<{ results: { data(): Promise<PagefindResultData> }[] } | null>;
+	}
+
+	// A variable, so that Vite leaves the import alone: the file only exists in the built site.
+	const PAGEFIND_URL = "/pagefind/pagefind.js";
+
+	const openButton = document.getElementById("search-open") as HTMLButtonElement;
+	const dialog = document.getElementById("search-dialog") as HTMLDialogElement;
+	const input = document.getElementById("search-input") as HTMLInputElement;
+	const closeButton = document.getElementById("search-close") as HTMLButtonElement;
+	const status = document.getElementById("search-status")!;
+	const list = document.getElementById("search-results")!;
+	const maxResults = Number(dialog.dataset.maxResults);
+
+	let pagefind: Promise<Pagefind> | undefined;
+	let results: PagefindResultData[] = [];
+	let active = -1;
+
+	// Loaded on first use only, so nothing of Pagefind is part of the first page load.
+	function loadPagefind() {
+		pagefind ??= import(/* @vite-ignore */ PAGEFIND_URL).then(async (module: Pagefind) => {
+			await module.options({ excerptLength: 24 });
+			return module;
+		});
+		return pagefind;
+	}
+
+	const setStatus = (text: string) => (status.textContent = text);
+
+	function render() {
+		list.replaceChildren(
+			...results.map((result, i) => {
+				const item = document.createElement("li");
+				item.id = `search-result-${i}`;
+				item.setAttribute("role", "option");
+				item.setAttribute("aria-selected", String(i === active));
+
+				const link = document.createElement("a");
+				link.href = result.url;
+				link.tabIndex = -1;
+				link.className = "block rounded-md px-2 py-2 hover:bg-surface in-aria-selected:bg-surface";
+
+				const heading = document.createElement("span");
+				heading.className = "flex items-baseline justify-between gap-3";
+				const title = document.createElement("span");
+				title.className = "font-medium text-pretty";
+				title.textContent = result.meta.title ?? result.url;
+				const kind = document.createElement("span");
+				kind.className = "shrink-0 font-mono text-label text-muted";
+				kind.textContent = result.meta.kind ?? "Page";
+				heading.append(title, kind);
+
+				// Pagefind's excerpt is escaped text with the matches in <mark>.
+				const excerpt = document.createElement("span");
+				// The matched words: ink at weight 500 instead of the browser's yellow highlight.
+				excerpt.className = "mt-0.5 block text-muted [&_mark]:bg-transparent [&_mark]:font-medium [&_mark]:text-ink";
+				excerpt.innerHTML = result.excerpt;
+
+				link.append(heading, excerpt);
+				item.append(link);
+				return item;
+			}),
+		);
+		input.setAttribute("aria-expanded", String(results.length > 0));
+		if (active >= 0) {
+			input.setAttribute("aria-activedescendant", `search-result-${active}`);
+			document.getElementById(`search-result-${active}`)?.scrollIntoView({ block: "nearest" });
+		} else {
+			input.removeAttribute("aria-activedescendant");
+		}
+	}
+
+	async function search() {
+		const query = input.value.trim();
+		if (import.meta.env.DEV) {
+			setStatus("Search works in the built site: run npm run build && npm run preview.");
+			return;
+		}
+		if (!query) {
+			results = [];
+			active = -1;
+			setStatus("");
+			render();
+			return;
+		}
+		let found;
+		try {
+			found = await (await loadPagefind()).debouncedSearch(query, {}, 150);
+		} catch {
+			setStatus("Search isn't available right now.");
+			return;
+		}
+		// null: a newer search started while this one waited.
+		if (!found || input.value.trim() !== query) return;
+		results = await Promise.all(found.results.slice(0, maxResults).map((r) => r.data()));
+		active = results.length > 0 ? 0 : -1;
+		const more = found.results.length > maxResults ? `, showing the first ${maxResults}` : "";
+		setStatus(
+			results.length === 0
+				? `No results for “${query}”.`
+				: `${found.results.length} result${found.results.length === 1 ? "" : "s"}${more}.`,
+		);
+		render();
+	}
+
+	function open() {
+		if (!dialog.open) dialog.showModal();
+		input.focus();
+		input.select();
+		if (import.meta.env.DEV) search();
+		else loadPagefind().catch(() => setStatus("Search isn't available right now."));
+	}
+
+	openButton.hidden = false;
+	openButton.addEventListener("click", open);
+	closeButton.addEventListener("click", () => dialog.close());
+	// A click on the dimmed page around the dialog closes it.
+	dialog.addEventListener("click", (event) => {
+		if (event.target === dialog) dialog.close();
+	});
+	dialog.addEventListener("close", () => openButton.focus());
+	input.addEventListener("input", search);
+
+	input.addEventListener("keydown", (event) => {
+		if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+			if (results.length === 0) return;
+			event.preventDefault();
+			const step = event.key === "ArrowDown" ? 1 : -1;
+			active = (active + step + results.length) % results.length;
+			render();
+		} else if (event.key === "Enter" && active >= 0) {
+			event.preventDefault();
+			location.href = results[active].url;
+		}
+	});
+
+	// Cmd+K (Mac) or Ctrl+K (elsewhere), on every page.
+	const platform =
+		(navigator as Navigator & { userAgentData?: { platform: string } }).userAgentData?.platform ?? navigator.platform;
+	const isMac = /mac|iphone|ipad/i.test(platform);
+	openButton.setAttribute("aria-keyshortcuts", isMac ? "Meta+K" : "Control+K");
+	openButton.title = isMac ? "Search (⌘K)" : "Search (Ctrl+K)";
+	document.addEventListener("keydown", (event) => {
+		if (event.key.toLowerCase() !== "k" || event.altKey || event.shiftKey) return;
+		if (!(isMac ? event.metaKey && !event.ctrlKey : event.ctrlKey && !event.metaKey)) return;
+		event.preventDefault();
+		open();
+	});
+</script>

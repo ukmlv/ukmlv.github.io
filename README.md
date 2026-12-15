@@ -12,7 +12,8 @@ This repository is private and has no deployment yet.
 Requires Node 22.23.4 or later (tested with Node 24, see `.nvmrc`). Run `npm install` once, then:
 
 - `npm run dev`: local preview at <http://localhost:4321> that reloads on every save.
-- `npm run build`: builds the site into `dist/`; stops with a message naming the file if any content is invalid.
+- `npm run build`: builds the site into `dist/`, including the search index (Pagefind); stops with a message naming the
+  file if any content is invalid.
 - `npm run check`: type-checks the code and data (`astro check`); must report 0 errors, warnings and hints.
 - `npm run preview`: serves the built `dist/` folder locally.
 - `npm run format`: formats all files with Prettier (`papers.bib` and `public/` are left alone).

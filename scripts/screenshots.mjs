@@ -3,14 +3,28 @@
 // in day and night mode, at 1280 and 390 px wide, saved to .screenshots/ (git-ignored).
 // Long pages are captured down to MAX_HEIGHT only. Also reports
 // requests to other hosts, text heavier than weight 500, horizontal overflow, and
-// whether Newsreader loaded.
-// Start a server first (npm run dev, or npm run build && npm run preview), then:
-//   node scripts/screenshots.mjs [base URL, default http://localhost:4321]
+// whether the body font (--font-body in src/styles/global.css) loaded.
+// Start the site first (npm run dev in another terminal), then:
+//   npm run screenshots
+// or, for another address: npm run screenshots -- http://localhost:4322
 // Uses the locally installed Google Chrome (set CHROME_PATH to use another).
-import { mkdirSync } from "node:fs";
+// The course and news-post pages below are examples: if those files are removed,
+// point them at another course or post.
+import { mkdirSync, readFileSync } from "node:fs";
 import { chromium } from "playwright-core";
 
 const base = process.argv[2] ?? "http://localhost:4321";
+
+// The first family named in --font-body, e.g. "Newsreader Variable".
+const fontBody = readFileSync("src/styles/global.css", "utf8").match(/--font-body:\s*"([^"]+)"/)?.[1];
+if (!fontBody) throw new Error("src/styles/global.css: --font-body must start with a quoted family name");
+
+try {
+	await fetch(base);
+} catch {
+	console.error(`No site at ${base}. Start it first with "npm run dev" in another terminal.`);
+	process.exit(1);
+}
 const pages = [
 	{ name: "home", path: "/" },
 	{ name: "publications", path: "/publications/" },
@@ -51,26 +65,26 @@ try {
 				// The dev server's toolbar is not part of the site.
 				await page.addStyleTag({ content: "astro-dev-toolbar { display: none !important; }" });
 				await page.evaluate(() => document.fonts.ready);
-				const report = await page.evaluate(() => {
+				const report = await page.evaluate((family) => {
 					const heavy = [...document.querySelectorAll("body *")]
 						.filter((el) => el.textContent?.trim() && Number(getComputedStyle(el).fontWeight) > 500)
 						.map((el) => `${el.tagName.toLowerCase()} "${el.textContent.trim().slice(0, 40)}"`);
 					return {
 						mode: document.documentElement.dataset.mode,
 						font:
-							document.fonts.check('16px "Newsreader Variable"') &&
-							[...document.fonts].some((f) => f.family.includes("Newsreader") && f.status === "loaded"),
+							document.fonts.check(`16px "${family}"`) &&
+							[...document.fonts].some((f) => f.family.includes(family) && f.status === "loaded"),
 						overflow: document.documentElement.scrollWidth > window.innerWidth,
 						heavy: heavy.slice(0, 5),
 						heavyCount: heavy.length,
 					};
-				});
+				}, fontBody);
 				const file = `.screenshots/${name}-${mode}-${width}.png`;
 				const height = Math.min(MAX_HEIGHT, await page.evaluate(() => document.documentElement.scrollHeight));
 				await page.screenshot({ path: file, fullPage: true, clip: { x: 0, y: 0, width, height } });
 				const notes = [
 					report.mode !== mode && `mode is ${report.mode}`,
-					!report.font && "Newsreader not loaded",
+					!report.font && `${fontBody} not loaded`,
 					report.overflow && "horizontal overflow",
 					report.heavyCount && `${report.heavyCount} elements above weight 500: ${report.heavy.join(", ")}`,
 				].filter(Boolean);

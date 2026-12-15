@@ -1,4 +1,7 @@
 ---
+// The frame of every page: <head> (title, description, link previews, search-engine
+// data), the top bar (logo, menu, day/night toggle) and the footer (profile icons).
+// Pages pass their title and one-sentence description as props.
 import { Icon } from "astro-icon/components";
 import "../styles/global.css";
 import Logo from "../components/Logo.astro";
@@ -38,12 +41,13 @@ const person = {
 	"@type": "Person",
 	name: site.name,
 	url: Astro.site.href,
-	image: new URL("/assets/img/kamilov.jpg", Astro.site).href,
+	image: new URL(site.portraitUrl, Astro.site).href,
 	description: site.description,
 	affiliation: { "@type": "CollegeOrUniversity", name: site.affiliation },
 	sameAs: site.links.map((l) => l.url),
 };
 
+// The top-bar menu, in order. The 404 page has its own copy of this list (plus News).
 const navLinks = [
 	{ href: "/", label: "About" },
 	{ href: "/publications/", label: "Publications" },

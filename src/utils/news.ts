@@ -1,3 +1,5 @@
+// News items (src/content/news/*.md): sorting, URLs, dates and summaries. Used by the
+// home page, /news/, the news post pages and NewsItem.astro.
 import { getCollection, type CollectionEntry } from "astro:content";
 
 export type NewsItem = CollectionEntry<"news">;
@@ -8,6 +10,9 @@ export const isFullPost = (item: NewsItem) => item.data.title !== undefined && i
 export const newsUrl = (item: NewsItem) => `/news/${item.id}/`;
 
 // Dates are stored as UTC holding the date written in the file, so format them in UTC.
+// "2027-01-04", for the datetime attribute of <time>.
+export const isoDate = (date: Date) => date.toISOString().slice(0, 10);
+
 export const formatNewsDate = (date: Date) =>
 	date.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
 

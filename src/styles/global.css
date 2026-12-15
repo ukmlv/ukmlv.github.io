@@ -133,3 +133,54 @@
 .bio a :where(b, strong) {
 	font-weight: inherit;
 }
+
+/* ---------------------------------------------------------------------
+   Named classes for patterns used on several pages. Change a pattern
+   here and every place that uses it follows. Each works like any other
+   Tailwind class, so it can be combined with others in a class list.
+   --------------------------------------------------------------------- */
+
+/* Page title (the one h1 of each page). */
+@utility page-title {
+	@apply text-title font-medium;
+}
+
+/* Section heading (h2) such as "News", "Preprints" or "Alumni". */
+@utility section-heading {
+	@apply text-heading font-medium;
+}
+
+/* A text link: accent color, darker with an underline on hover. */
+@utility link {
+	@apply text-accent hover:text-accent-hover hover:underline;
+}
+
+/* The same for links inside HTML made from Markdown or front matter
+   (bio, tagline, one-line news items), where the <a> tags can't get a class. */
+@utility inline-links {
+	& a {
+		color: var(--color-accent);
+	}
+	& a:hover {
+		color: var(--color-accent-hover);
+		text-decoration-line: underline;
+	}
+}
+
+/* Two-column row: a 104px label column (date, term or venue tab), then the
+   content. Stacks into one column on phones. News, Teaching, Publications. */
+@utility label-row {
+	@apply grid items-baseline gap-x-4 sm:grid-cols-[var(--spacing-label)_1fr];
+}
+
+/* Outlined monospace button: course links (e.g. Canvas) and the 404 page's
+   Search button. Padding is set where it is used. */
+@utility button-outline {
+	@apply rounded-md border border-line-strong font-mono text-label text-accent hover:border-accent hover:text-accent-hover;
+}
+
+/* Text input: the publications search box and the 404 page's search box.
+   Padding is set where it is used. */
+@utility text-field {
+	@apply rounded-md border border-line-strong bg-background placeholder:text-muted focus:border-accent focus:outline-none;
+}

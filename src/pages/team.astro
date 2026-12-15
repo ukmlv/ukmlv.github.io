@@ -1,4 +1,6 @@
 ---
+// /team/: PhD students, postdocs (only when there are any) and alumni, from
+// src/data/team.yml. Each person is drawn by TeamMember.astro.
 import { getCollection } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import TeamMember from "../components/TeamMember.astro";
@@ -22,12 +24,12 @@ const sections = [
 	title="Team"
 	description="PhD students and postdocs advised by Ulugbek S. Kamilov, current and former, with their research, theses, and current positions."
 >
-	<h1 class="text-title font-medium">Team</h1>
+	<h1 class="page-title">Team</h1>
 	<p class="mt-2 text-muted">My current and former research team.</p>
 
 	{sections.map(({ title, people }) => (
 		<section class="mt-10">
-			<h2 class="mb-5 text-heading font-medium">{title}</h2>
+			<h2 class="section-heading mb-5">{title}</h2>
 			<ul class="grid gap-x-8 gap-y-6 sm:grid-cols-2">
 				{people.map((member) => (
 					<TeamMember member={member} />

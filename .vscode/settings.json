@@ -1,0 +1,14 @@
+{
+  // Format with Prettier (settings in .prettierrc) every time a file is saved.
+  "editor.formatOnSave": true,
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "prettier.requireConfig": true,
+  "[astro]": { "editor.defaultFormatter": "esbenp.prettier-vscode" },
+
+  // papers.bib is kept exactly as written: don't let a BibTeX extension reformat it.
+  "[bibtex]": { "editor.formatOnSave": false },
+
+  // Tailwind class suggestions, and no warnings on @theme, @utility and @apply.
+  "files.associations": { "*.css": "tailwindcss" },
+  "editor.quickSuggestions": { "strings": "on" }
+}

@@ -1,7 +1,13 @@
-// "No hanging words" (DESIGN.md): bind the last two words of a paragraph with a
-// non-breaking space so a line never holds a single word. Used with text-wrap: pretty.
+// Build-time typography for text shown on the site (DESIGN.md "no hanging words"):
+// typeset() for rendered Markdown (bio, news, course pages, via Prose.astro),
+// typesetInline() for one-line HTML (the tagline), typesetText() for plain text
+// from data files (titles, venue lines, team role lines).
+import { escapeHtml } from "./html";
 
-const NBSP = " ";
+// Bind the last two words of a paragraph with a non-breaking space so a line never
+// holds a single word. Works together with the CSS text-wrap: pretty (text-pretty).
+// Written as an escape because the character itself looks like an ordinary space.
+const NBSP = "\u00a0";
 
 // Rendered HTML: does the same inside every <p> and <li>, looking only at text
 // (never inside tags or attributes), so a link at the end is handled too.
@@ -53,8 +59,6 @@ export const typeset = (html: string) => bindLastWordsHtml(keepDashCompounds(htm
 
 // The same for a one-line HTML fragment, such as the tagline or a news title.
 export const typesetInline = (html: string) => typeset(`<p>${html}</p>`).slice(3, -4);
-
-const escapeHtml = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
 // Plain text (e.g. a title from front matter) as typeset HTML.
 export const typesetText = (text: string) => typesetInline(escapeHtml(text));

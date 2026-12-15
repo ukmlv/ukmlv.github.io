@@ -1,4 +1,5 @@
 ---
+// /news/: every news item (src/content/news/*.md), grouped by year, newest first.
 import BaseLayout from "../layouts/BaseLayout.astro";
 import NewsItem from "../components/NewsItem.astro";
 import { getNews } from "../utils/news";
@@ -12,7 +13,7 @@ const years = [...new Set(items.map((item) => item.data.date.getUTCFullYear()))]
 	title="News"
 	description="News from Ulugbek S. Kamilov: accepted papers, awards, talks, grants, and other milestones."
 >
-	<h1 class="text-title font-medium">News</h1>
+	<h1 class="page-title">News</h1>
 
 	{years.map((year) => (
 		<section class="mt-8">

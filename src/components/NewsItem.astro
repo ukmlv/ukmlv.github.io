@@ -1,32 +1,26 @@
 ---
-import { formatNewsDate, isFullPost, newsUrl, type NewsItem } from "../utils/news";
+// One row of a news list, on the home page and /news/: the date, then the title
+// linking to the post (full posts) or the whole text (one-line items). Two columns
+// from the sm breakpoint (label-row in global.css); stacked on phones.
+import { formatNewsDate, isFullPost, isoDate, newsUrl, type NewsItem } from "../utils/news";
 import { typeset, typesetText } from "../utils/typography";
 
 interface Props {
 	item: NewsItem;
 }
 
-// One row of a news list: the date, then the title link (full posts) or the body (one-line items).
-// Two columns (date 104px, baseline-aligned) from the sm breakpoint; stacked on phones.
 const { item } = Astro.props;
 const full = isFullPost(item);
 const body = full ? undefined : typeset(item.rendered?.html ?? "");
 ---
 
-<li class="grid items-baseline gap-x-4 sm:grid-cols-[var(--spacing-label)_1fr]">
-	<time datetime={item.data.date.toISOString().slice(0, 10)} class="text-muted">
+<li class="label-row">
+	<time datetime={isoDate(item.data.date)} class="text-muted">
 		{formatNewsDate(item.data.date)}
 	</time>
 	{full ? (
-		<a
-			href={newsUrl(item)}
-			class="text-left text-pretty text-accent hover:text-accent-hover hover:underline"
-			set:html={typesetText(item.data.title!)}
-		/>
+		<a href={newsUrl(item)} class="link text-left text-pretty" set:html={typesetText(item.data.title!)} />
 	) : (
-		<div
-			class="text-left text-pretty [&_a]:text-accent [&_a:hover]:text-accent-hover [&_a:hover]:underline [&_p+p]:mt-2"
-			set:html={body}
-		/>
+		<div class="inline-links text-left text-pretty [&_p+p]:mt-2" set:html={body} />
 	)}
 </li>

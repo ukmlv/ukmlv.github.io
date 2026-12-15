@@ -1,9 +1,13 @@
+// Reads src/data/papers.bib into the `papers` collection (src/content.config.ts) for
+// /publications/. Accepts al-folio fields (abbr, arxiv, pdf, code, award, ...), warns
+// about entries that will show incompletely, and keeps a clean copy of each entry
+// for the "Bib" button.
 import { existsSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { parse, type Creator } from "@retorquere/bibtex-parser";
 import type { Loader } from "astro/loaders";
-import { parse as parseYaml } from "yaml";
+import { parseYaml } from "./yaml-file";
 
 // Fields used only by the website; left out of the BibTeX shown to visitors.
 const SITE_ONLY_FIELDS = new Set([
@@ -79,7 +83,9 @@ export function bibtexLoader({ file, venuesFile }: { file: string; venuesFile: s
 
 			const sync = async () => {
 				const text = await readFile(path, "utf8");
-				const venues = new Set(Object.keys(parseYaml(await readFile(resolve(venuesFile), "utf8")) ?? {}));
+				const venues = new Set(
+					Object.keys((parseYaml(await readFile(resolve(venuesFile), "utf8"), venuesFile) as object | null) ?? {}),
+				);
 				const pdfLink = (key: string, pdf: string | undefined) => {
 					if (pdf === undefined || !isBareFilename(pdf)) return pdf;
 					if (!existsSync(resolve(PDF_DIR, pdf))) logger.warn(`${key}: pdf "${pdf}" is not in ${PDF_DIR}/`);

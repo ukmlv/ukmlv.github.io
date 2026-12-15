@@ -1,13 +1,22 @@
 ---
-# Home page text. Read by src/pages/index.astro; validated in
-# src/content.config.ts (the `about` collection).
+# Home page text, shown by src/pages/index.astro. Checked when the site
+# builds (the `about` collection in src/content.config.ts).
 #
-#   tagline:     one line under the name; Markdown links and **bold**
-#                are allowed                                 [mandatory]
-#   news_count:  how many of the latest news items the home page shows
-#                (positive whole number, default 10)          [optional]
+# Fields:
 #
-# The bio is the Markdown below the closing "---".
+#   tagline     [required]
+#     One line under your name. Plain text, plus [links](https://...)
+#     and **bold**; nothing else is turned into formatting.
+#     Example: tagline: Professor of Computational Imaging at [**UW–Madison**](https://www.wisc.edu).
+#
+#   news_count  [optional, default 10]
+#     How many of the latest news items the home page shows (a whole
+#     number, 1 or more). /news/ always shows all of them.
+#     Example: news_count: 10
+#
+# The bio is the Markdown text below the closing "---". Separate
+# paragraphs with a blank line; links are written [text](https://...).
+
 tagline: Professor of Computational Imaging at [**UW–Madison**](https://www.wisc.edu).
 news_count: 10
 ---

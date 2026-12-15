@@ -1,7 +1,9 @@
 ---
+// One page per full news post (a file in src/content/news/ with a title):
+// /news/<file name>/. One-line items have no page of their own.
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import Prose from "../../components/Prose.astro";
-import { formatNewsDate, getNews, isFullPost, newsSummary, type NewsItem } from "../../utils/news";
+import { formatNewsDate, getNews, isFullPost, isoDate, newsSummary, type NewsItem } from "../../utils/news";
 
 export async function getStaticPaths() {
 	return (await getNews()).filter(isFullPost).map((item) => ({ params: { slug: item.id }, props: { item } }));
@@ -16,8 +18,8 @@ const { item } = Astro.props;
 
 <BaseLayout title={item.data.title!} description={newsSummary(item)} type="article">
 	<article>
-		<h1 class="text-title font-medium text-pretty">{item.data.title}</h1>
-		<time datetime={item.data.date.toISOString().slice(0, 10)} class="mt-2 block text-muted">
+		<h1 class="page-title text-pretty">{item.data.title}</h1>
+		<time datetime={isoDate(item.data.date)} class="mt-2 block text-muted">
 			{formatNewsDate(item.data.date)}
 		</time>
 
@@ -25,7 +27,7 @@ const { item } = Astro.props;
 	</article>
 
 	<p class="mt-10">
-		<a href="/news/" class="text-accent hover:text-accent-hover hover:underline">
+		<a href="/news/" class="link">
 			← All news
 		</a>
 	</p>

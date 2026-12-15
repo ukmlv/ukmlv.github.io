@@ -1,5 +1,5 @@
-const escapeHtml = (s: string) =>
-	s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+// The home page tagline (src/content/about.md) as HTML. Used by src/pages/index.astro.
+import { escapeHtml } from "./html";
 
 // One line of Markdown with only [links](https://…) and **bold**, as HTML.
 // Everything else is escaped, so the result is safe for set:html.

@@ -1,4 +1,8 @@
 ---
+// Long-form Markdown (course pages and full news posts), styled with
+// @tailwindcss/typography ("prose") and the site's tokens: left-aligned, body
+// line-height, 22px/500 section headings, accent links at normal weight.
+// Paragraph ends are typeset at build time (no single-word last lines).
 import { typeset } from "../utils/typography";
 
 interface Props {
@@ -7,15 +11,13 @@ interface Props {
 	class?: string;
 }
 
-// Long-form Markdown (course pages, full news posts): @tailwindcss/typography with the
-// site tokens, left-aligned, body line-height, 22px/500 section headings, links in accent
-// at normal weight. Paragraph ends are typeset at build time (no single-word last lines).
 const { html, class: className } = Astro.props;
 ---
 
 <div
 	class:list={[
 		"prose max-w-none text-left leading-(--text-body--line-height) text-pretty",
+		// The typography plugin has its own gray palette; point each of its colors at a site token.
 		"[--tw-prose-body:var(--color-ink)] [--tw-prose-bold:var(--color-ink)] [--tw-prose-bullets:var(--color-muted)] [--tw-prose-counters:var(--color-muted)] [--tw-prose-headings:var(--color-ink)] [--tw-prose-hr:var(--color-line)] [--tw-prose-links:var(--color-accent)] [--tw-prose-quotes:var(--color-ink)] [--tw-prose-quote-borders:var(--color-line)] [--tw-prose-code:var(--color-ink)]",
 		"prose-h2:mt-8 prose-h2:mb-3 prose-h2:text-heading prose-h2:font-medium prose-h3:mt-6 prose-h3:mb-2 prose-h3:text-base prose-h3:font-medium",
 		"prose-a:font-normal prose-a:no-underline prose-a:hover:text-accent-hover prose-a:hover:underline",

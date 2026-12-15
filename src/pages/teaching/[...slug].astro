@@ -1,4 +1,6 @@
 ---
+// One course page per file in src/content/teaching/ (/teaching/<file name>/):
+// title, course code, institution and term, link buttons, then the course text.
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import Prose from "../../components/Prose.astro";
 import { courseBodyHtml, getCourses, type Course } from "../../utils/teaching";
@@ -20,7 +22,7 @@ const body = courseBodyHtml(course);
 
 <BaseLayout title={data.title} description={data.description}>
 	<article>
-		<h1 class="text-title font-medium text-pretty">{data.title}</h1>
+		<h1 class="page-title text-pretty">{data.title}</h1>
 		<p class="mt-2 text-muted">
 			{data.course} · {data.institution} · {data.term}
 		</p>
@@ -29,10 +31,7 @@ const body = courseBodyHtml(course);
 			<ul class="mt-4 flex flex-wrap gap-2">
 				{data.links.map((link) => (
 					<li>
-						<a
-							href={link.url}
-							class="inline-block rounded-md border border-line-strong px-2.5 py-0.5 font-mono text-label text-accent hover:border-accent hover:text-accent-hover"
-						>
+						<a href={link.url} class="button-outline inline-block px-2.5 py-0.5">
 							{link.label}
 						</a>
 					</li>
@@ -44,7 +43,7 @@ const body = courseBodyHtml(course);
 	</article>
 
 	<p class="mt-10">
-		<a href="/teaching/" class="text-accent hover:text-accent-hover hover:underline">
+		<a href="/teaching/" class="link">
 			← All teaching
 		</a>
 	</p>

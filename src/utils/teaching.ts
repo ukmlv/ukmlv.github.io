@@ -1,3 +1,5 @@
+// Courses (src/content/teaching/*.md): sorting and URLs. Used by /teaching/ and the
+// course pages (src/pages/teaching/[...slug].astro).
 import { getCollection, type CollectionEntry } from "astro:content";
 
 export type Course = CollectionEntry<"teaching">;

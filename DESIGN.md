@@ -69,8 +69,9 @@ Follow it for every visual change. If a request conflicts with it, ask before de
   - award labels;
   - link buttons on course pages (e.g. Canvas) and the 404 page's Search button;
   - BibTeX code (`pre`/`code`).
-    Not for prose, headings, nav links, links inside sentences, the search field's
-    text and placeholder, the "Showing X of Y" line, or "and N more authors".
+
+  Not for prose, headings, nav links, links inside sentences, the search field's
+  text and placeholder, the "Showing X of Y" line, or "and N more authors".
 
 ## Home page
 
@@ -91,7 +92,7 @@ Follow it for every visual change. If a request conflicts with it, ask before de
 - Type filters as pill buttons with counts, then "Showing X of Y". The selected pill is
   filled with ink (background = ink, text = background).
 - Entries: venue tab in the left column (same 104px column as news dates). At the right:
-  title (weight 500), authors (muted, "U. S. Kamilov" in ink, weight 500), venue line
+  title (weight 500), authors (muted, the highlighted author from site.yml, "U. S. Kamilov", in ink, weight 500), venue line
   (muted), then plain text links in accent (arXiv, PDF, HTML, Code, Website, Bib).
 - Venue tabs: soft tinted background with darker text, radius 6px, weight 500, slightly
   smaller than body. Colored by family, not per venue:

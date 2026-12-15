@@ -1,6 +1,9 @@
 ---
-// The ikat diamond (DESIGN.md): outer rows in accent, middle in ink, core in background,
-// so it follows the day/night colors. Decorative: the surrounding link carries the name.
+// The ikat diamond logo (DESIGN.md), used in the top bar (BaseLayout.astro): outer rows
+// in accent, middle in ink, core in background, so it follows the day/night colors.
+// Decorative: the surrounding link carries the name.
+// This file is the only copy of the shape: scripts/logo.mjs reads the <rect>s below to
+// draw the favicons and the link-preview image (npm run icons, npm run og-image).
 interface Props {
 	class?: string;
 }

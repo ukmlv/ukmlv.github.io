@@ -1,9 +1,14 @@
+// The content collections and their rules: what each data and content file may
+// contain. A file that breaks a rule stops the build with a message naming the file,
+// the entry and the field. The fields are documented for editors in the header of
+// each data file and in templates/.
 import { defineCollection } from "astro:content";
-import { file, glob } from "astro/loaders";
+import { glob } from "astro/loaders";
 import { z } from "astro/zod";
-import { parse } from "yaml";
 import { bibtexLoader } from "./loaders/bibtex";
-import { markdownWithLinkCheck } from "./loaders/empty-links";
+import { checkedMarkdown } from "./loaders/checked-markdown";
+import { yamlFileLoader } from "./loaders/yaml-file";
+import { NEWS_DATE_HELP, parseNewsDate } from "./utils/news-date";
 import { SEASONS, termKey } from "./utils/terms";
 
 const slugify = (s: string) =>
@@ -18,14 +23,13 @@ const TEAM_FILE = "src/data/team.yml";
 const PAPERS_FILE = "src/data/papers.bib";
 
 const team = defineCollection({
-	// The file loader skips array items without an `id`, so derive one from the name.
-	loader: file(TEAM_FILE, {
-		parser: (text) =>
-			(parse(text) as Record<string, unknown>[]).map((item, i) => ({
-				id: typeof item?.name === "string" ? slugify(item.name) : `entry-${i + 1}`,
-				...item,
-			})),
-	}),
+	// Astro skips list items without an `id`, so derive one from the name.
+	loader: yamlFileLoader(TEAM_FILE, (data) =>
+		((data ?? []) as Record<string, unknown>[]).map((item, i) => ({
+			id: typeof item?.name === "string" ? slugify(item.name) : `entry-${i + 1}`,
+			...item,
+		})),
+	),
 	schema: z
 		.object({
 			name: z.string().min(1),
@@ -73,7 +77,7 @@ const VENUES_FILE = "src/data/venues.yml";
 
 // Keyed by the `abbr` field of papers.bib entries.
 const venues = defineCollection({
-	loader: file(VENUES_FILE),
+	loader: yamlFileLoader(VENUES_FILE),
 	schema: z.object({
 		url: z.url().optional(),
 		color: z
@@ -121,20 +125,13 @@ const papers = defineCollection({
 	}),
 });
 
-// "2027-01-04" or "2027-01-04 08:00:00-0400". The date and time are kept as
-// written (stored as UTC, offset ignored), so the date shown is the one in the file.
-const NEWS_DATE = /^(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{2}):(\d{2})(?::(\d{2}))?\s*(?:Z|[+-]\d{2}:?\d{2})?)?$/;
-
+// YAML may already have turned a plain date into a Date (UTC); other values are
+// read by parseNewsDate. Impossible days are caught by checkedMarkdown on the raw text.
 const newsDate = z.union([z.date(), z.string()]).transform((value, ctx) => {
-	// YAML may already have turned the value into a Date (always UTC for a bare date).
 	if (value instanceof Date) return value;
-	const m = NEWS_DATE.exec(value.trim());
-	const date = m && new Date(Date.UTC(+m[1], +m[2] - 1, +m[3], +(m[4] ?? 0), +(m[5] ?? 0), +(m[6] ?? 0)));
-	if (!date || date.getUTCDate() !== +m[3]) {
-		ctx.addIssue({
-			code: "custom",
-			message: `"date" must look like 2027-01-04 or 2027-01-04 08:00:00-0400, got "${value}"`,
-		});
+	const date = parseNewsDate(value);
+	if (!date) {
+		ctx.addIssue({ code: "custom", message: `"date" ${NEWS_DATE_HELP}, got "${value}"` });
 		return z.NEVER;
 	}
 	return date;
@@ -142,7 +139,7 @@ const newsDate = z.union([z.date(), z.string()]).transform((value, ctx) => {
 
 // al-folio news files. Other front-matter fields (layout, related_posts, ...) are ignored.
 const news = defineCollection({
-	loader: markdownWithLinkCheck("src/content/news"),
+	loader: checkedMarkdown("src/content/news", { checkDate: true }),
 	schema: z.object({
 		date: newsDate,
 		// With a title the item is a full post with its own page; without one it is a one-line item.
@@ -202,7 +199,7 @@ const teaching = defineCollection({
 
 // Home page tagline, news count and bio (src/content/about.md).
 const about = defineCollection({
-	loader: markdownWithLinkCheck("src/content", "about.md"),
+	loader: checkedMarkdown("src/content", { pattern: "about.md" }),
 	schema: z.object({
 		tagline: z.string().min(1),
 		news_count: z.number().int().positive().default(10),

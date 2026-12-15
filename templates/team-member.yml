@@ -1,0 +1,38 @@
+# Team entries to copy into src/data/team.yml, under the right section
+# heading there. All fields are explained at the top of that file.
+#
+# Before adding someone, put their photo in src/assets/team/: square, at
+# least 216×216 px, named first-last.jpg in lowercase (e.g. jane-doe.jpg).
+#
+# Copy the lines from "- name:" down, keep the two-space indent, and leave
+# one blank line between entries. Leave out any optional line you don't need.
+
+# --- Current PhD student ----------------------------------------------
+- name: Jane Doe
+  type: phd
+  current: true
+  institution: UW–Madison
+  photo: jane-doe.jpg
+  website: https://janedoe.github.io/
+
+# --- Current postdoc --------------------------------------------------
+- name: John Roe
+  type: postdoc
+  current: true
+  institution: UW–Madison
+  photo: john-roe.jpg
+  website: https://johnroe.github.io/
+  focus: diffusion models for MRI
+
+# --- Graduate (PhD alumni section) -------------------------------------
+# To graduate a current student, edit their entry in place: remove
+# "current" and "institution", add "year", and add the thesis and their
+# new position. Then move the entry to the "PhD alumni" section.
+- name: Jane Doe
+  type: phd
+  year: 2027
+  photo: jane-doe.jpg
+  website: https://janedoe.github.io/
+  current_role: Research Scientist, Google
+  thesis: Learning-Based Methods for Computational Imaging
+  thesis_url: https://repository.library.wisc.edu/example

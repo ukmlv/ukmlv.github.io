@@ -9,10 +9,13 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro",
     "check": "astro check",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "screenshots": "node scripts/screenshots.mjs",
+    "icons": "node scripts/make-icons.mjs",
+    "og-image": "node scripts/make-og-image.mjs",
+    "astro": "astro"
   },
   "dependencies": {
     "@astrojs/sitemap": "3.7.4",

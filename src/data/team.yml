@@ -1,47 +1,84 @@
 #=======================================================================
 # PhD students and postdocs, current and former, shown on /team/.
-# Validated by src/content.config.ts; the build fails with an error
-# naming the entry if a rule is broken.
 #
-# Fields:
-#   name:         full name                                   [always mandatory]
-#   type:         phd | postdoc                               [always mandatory]
-#   current:      true for current members; false or omitted for alumni
-#   institution:  e.g. UW–Madison, WashU; shown in the role line of
-#                 current members                             [mandatory for current members]
-#   photo:        filename in src/assets/team/, square, at least
-#                 216×216 px (shown as a 72 px circle); a gray
-#                 placeholder is shown if the file is missing [always mandatory]
-#   website:      URL; the name and photo link to it          [optional]
-#   current_role: current members: replaces the default role line
-#                 (“PhD student, Institution” / “Postdoc, Institution”);
-#                 alumni: shown as “Now: …”                   [optional]
-#                 Either a single string:
-#                   current_role: Research Scientist, Google
-#                 or a list, shown one item per line (for alumni,
-#                 only the first line gets the “Now:” prefix):
-#                   current_role:
-#                     - Assistant Professor, Johns Hopkins University
-#                     - Visiting Researcher, Google
-#   thesis:       thesis title (alumni)                       [optional]
-#   thesis_url:   full URL of the thesis; the title links to it
-#                                                             [optional]
-#   year:         year the person left / graduated; alumni are
-#                 listed newest first                         [mandatory for alumni]
-#   focus:        short research focus                        [optional]
+# Checked when the site builds (src/content.config.ts): a missing or
+# wrong field stops the build with a message naming the person and
+# the field.
+#
+# On the page, current PhD students and current postdocs are each
+# sorted by name; alumni (PhD and postdoc together) by year, newest
+# first. So the order in this file doesn't matter; the sections below
+# only keep it easy to find people.
+#
+# Fields (in the order used in every entry; leave out the ones you
+# don't need):
+#
+#   name          [required]
+#     Full name, as shown.
+#     Example: name: Edward Chandler
+#
+#   type          [required]
+#     phd or postdoc.
+#     Example: type: phd
+#
+#   current       [required for current members]
+#     true for current members. Leave it out (or write false) for
+#     alumni.
+#     Example: current: true
+#
+#   institution   [required for current members]
+#     Shown in the role line: "PhD student, UW–Madison".
+#     Example: institution: UW–Madison
+#
+#   year          [required for alumni]
+#     Year the person graduated or left. Alumni are listed newest
+#     first, and the role line reads "PhD, 2024".
+#     Example: year: 2024
+#
+#   photo         [required]
+#     File name of the photo in src/assets/team/. Square, at least
+#     216×216 px, named like first-last.jpg (lowercase, hyphens).
+#     It is shown as a 72 px circle; the site makes small copies, so
+#     a larger original is fine. A missing file shows a gray circle
+#     and a build warning.
+#     Example: photo: edward-chandler.jpg
+#
+#   website       [optional]
+#     Full URL; the name and the photo link to it.
+#     Example: website: https://edchandler00.github.io/
+#
+#   focus         [optional]
+#     Short research focus, shown as "Focus: ...".
+#     Example: focus: diffusion models for MRI
+#
+#   current_role  [optional]
+#     Current members: replaces the role line ("PhD student,
+#     UW–Madison"). Alumni: shown as "Now: ...". One line:
+#       current_role: Research Scientist, Google
+#     or several, one per line (alumni: only the first gets "Now:"):
+#       current_role:
+#         - Assistant Professor, Johns Hopkins University
+#         - Visiting Researcher, Google
+#
+#   thesis        [optional, alumni]
+#     Thesis title, shown in italics.
+#     Example: thesis: Computational Imaging under Incomplete Information
+#
+#   thesis_url    [optional, alumni; needs thesis]
+#     Full URL of the thesis; the title links to it.
+#     Example: thesis_url: https://repository.library.washu.edu/eng_etds/1284/
+#
+# Ready-made entries to copy (current student, graduate) are in
+# templates/team-member.yml. When someone graduates, move their entry
+# to the alumni section, remove "current" and "institution" (unless
+# you want to keep it), and add "year", "thesis" and "current_role".
+#
+# Leave one blank line between entries.
 #=======================================================================
 
-#-----------------------
+#-----------------------------------------------------------------------
 # Current PhD students
-#-----------------------
-
-# name: [mandatory]
-# type: phd [mandatory]
-# current: true [mandatory]
-# institution: [mandatory]
-# photo: [mandatory] (put in src/assets/team/)
-# website: [optional]
-# current_role: [optional] (string or list of strings; overrides the default “PhD student, Institution” line)
+#-----------------------------------------------------------------------
 
 - name: Edward Chandler
   type: phd
@@ -85,93 +122,71 @@
   photo: junhao-hu.jpg
   website: https://charles-hu.github.io/
 
-#-----------------------
-# Current Postdocs
-#-----------------------
+#-----------------------------------------------------------------------
+# Current postdocs
+#-----------------------------------------------------------------------
 
-# name: [mandatory]
-# type: postdoc [mandatory]
-# current: true [mandatory]
-# institution: [mandatory]
-# photo: [mandatory] (put in src/assets/team/, square, at least 216x216)
-# website: [optional]
-# focus: [optional]
-# current_role: [optional] (string or list of strings; overrides the default “Postdoc, Institution” line)
+# (none at the moment)
 
-#-----------------------
-# PhD alumnus
-#-----------------------
-
-# name: [mandatory]
-# type: phd [mandatory]
-# year: [mandatory]
-# photo: [mandatory] (put in src/assets/team/)
-# website: [optional]
-# current_role: [optional] (string or list of strings; shown as “Now: …”)
-# thesis: [optional]
-# thesis_url: [optional] (full URL; links the thesis title)
+#-----------------------------------------------------------------------
+# PhD alumni
+#-----------------------------------------------------------------------
 
 - name: Yu Sun
-  type: phd # phd or postdoc
-  photo: yu-sun.jpg # put in src/assets/team/
+  type: phd
   year: 2022
+  photo: yu-sun.jpg
+  website: https://sunyumark.github.io/
+  current_role: Assistant Professor, Johns Hopkins University
   thesis: Integrating Physical Models and Deep Priors for Computational Imaging
   thesis_url: https://repository.library.washu.edu/eng_etds/802/
-  current_role: Assistant Professor, Johns Hopkins University
-  website: https://sunyumark.github.io/
 
 - name: Xiaojian Xu
   type: phd
-  photo: xiaojian-xu.jpg
   year: 2022
+  photo: xiaojian-xu.jpg
+  website: https://xuxiaojian.github.io
+  current_role: AI Research Scientist, GE HealthCare
   thesis: Model-based Deep Learning for Computational Imaging
   thesis_url: https://repository.library.washu.edu/eng_etds/921/
-  current_role: AI Research Scientist, GE HealthCare
-  website: https://xuxiaojian.github.io
 
 - name: Jiaming Liu
   type: phd
-  photo: jiaming-liu.jpg
   year: 2024
+  photo: jiaming-liu.jpg
+  website: https://jiamingliu-jeremy.github.io
+  current_role: Research Scientist, Uber
   thesis: Learning-based Artifacts Removal Priors for Computational Imaging
   thesis_url: https://repository.library.washu.edu/eng_etds/1072/
-  current_role: Research Scientist, Uber
-  website: https://jiamingliu-jeremy.github.io
 
 - name: Weijie Gan
   type: phd
-  photo: weijie-gan.jpg
   year: 2025
+  photo: weijie-gan.jpg
+  website: https://wjgancn.github.io/
+  current_role: Research Engineer, Apple
   thesis: Computational Imaging under Incomplete Information
   thesis_url: https://repository.library.washu.edu/eng_etds/1284/
-  current_role: Research Engineer, Apple
-  website: https://wjgancn.github.io/
 
 - name: Yuyang Hu
   type: phd
-  photo: yuyang-hu.jpg
   year: 2026
+  photo: yuyang-hu.jpg
+  website: https://hu-yuyang.github.io
+  current_role: Research Scientist, Google
   thesis: Inference-Time Scaling for Robust and Adaptive Computational Imaging
   thesis_url: https://repository.library.washu.edu/eng_etds/1391/
-  current_role: Research Scientist, Google
-  website: https://hu-yuyang.github.io
 
 - name: Shirin Shoushtari
   type: phd
-  photo: shirin-shoushtari.jpg
-  year: 2026
-  thesis: Robust Deep Learning Models for Imaging Inverse Problems
-  current_role: Postdoctoral Fellow, MIT
   institution: WashU
+  year: 2026
+  photo: shirin-shoushtari.jpg
   website: https://shirinsg.github.io/aboutme/
-#-----------------------
-# Postdoc alumnus
-#-----------------------
+  current_role: Postdoctoral Fellow, MIT
+  thesis: Robust Deep Learning Models for Imaging Inverse Problems
+#-----------------------------------------------------------------------
+# Postdoc alumni
+#-----------------------------------------------------------------------
 
-# name: [mandatory]
-# type: postdoc [mandatory]
-# photo: [mandatory] (put in src/assets/team/, square, at least 216x216)
-# website: [optional]
-# year: [mandatory]
-# current_role: [optional] (string or list of strings; shown as “Now: …”)
-# focus: [optional]
+# (none at the moment)

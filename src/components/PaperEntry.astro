@@ -1,6 +1,11 @@
 ---
+// One publication on /publications/: the venue tab in the label column, then title,
+// authors, venue line, award, and the links (arXiv, PDF, ..., Bib). The data-*
+// attributes on the <li> are read by the search and filter script in publications.astro.
 import type { CollectionEntry } from "astro:content";
+import { escapeHtml } from "../utils/html";
 import { typesetText } from "../utils/typography";
+import { site } from "../utils/site";
 
 interface Props {
 	paper: CollectionEntry<"papers">["data"];
@@ -11,12 +16,24 @@ interface Props {
 
 const { paper, category, venue } = Astro.props;
 
-const HIGHLIGHT = "U. S. Kamilov";
-const MAX_AUTHORS = 5;
-const SHOWN_AUTHORS = 3;
+// Author list settings from src/data/site.yml (`publications`).
+const { highlight_author, authors_max, authors_shown } = site.publications;
 
-// "A and B", "A, B, and C"
+// What follows name i of n: "A and B", "A, B, and C".
 const separator = (i: number, n: number) => (i === n - 1 ? "" : n === 2 ? " and " : i === n - 2 ? ", and " : ", ");
+
+// One author as HTML; the highlighted author is darker and never split across lines.
+const authorHtml = (name: string) =>
+	name === highlight_author
+		? `<strong class="whitespace-nowrap text-ink">${escapeHtml(name)}</strong>`
+		: escapeHtml(name);
+
+// A whole list ("A, B, and C"), or, with `continues`, the start of a list that the
+// "and N more authors" button finishes ("A, B, C, ").
+const authorsHtml = (names: string[], continues = false) =>
+	names.map((name, i) => authorHtml(name) + (continues ? ", " : separator(i, names.length))).join("");
+
+const isLongAuthorList = paper.authors.length > authors_max;
 
 // Venue tab colors by family (tokens in global.css), written out in full so Tailwind finds them.
 const TAB_CLASSES: Record<string, string> = {
@@ -63,9 +80,8 @@ const searchText = [paper.title, ...paper.authors, paper.venue, paper.abbr, pape
 	.toLowerCase();
 
 const bibId = `bib-${paper.id}`;
-const linkClass = "text-accent hover:text-accent-hover hover:underline";
 // Button-like labels (paper links, Bib, Copy) use the monospace label style.
-const labelClass = `${linkClass} font-mono text-label`;
+const labelClass = "link font-mono text-label";
 ---
 
 <li
@@ -73,7 +89,7 @@ const labelClass = `${linkClass} font-mono text-label`;
 	data-category={category}
 	data-award={paper.award !== undefined}
 	data-search={searchText}
-	class="grid items-baseline gap-x-4 gap-y-1 leading-normal sm:grid-cols-[var(--spacing-label)_1fr]"
+	class="label-row gap-y-1 leading-normal"
 >
 	<div>
 		{tabLabel &&
@@ -100,35 +116,18 @@ const labelClass = `${linkClass} font-mono text-label`;
 		</p>
 
 		<p class="text-muted">
-			{paper.authors.length > MAX_AUTHORS ? (
+			{isLongAuthorList ? (
 				<>
 					<span data-authors-short>
-						{paper.authors.slice(0, SHOWN_AUTHORS).map((name) => (
-							<>
-								{name === HIGHLIGHT ? <strong class="whitespace-nowrap text-ink">{name}</strong> : name}
-								{", "}
-							</>
-						))}
-						<button type="button" data-more-authors class={linkClass}>
-							and {paper.authors.length - SHOWN_AUTHORS} more authors
+						<Fragment set:html={authorsHtml(paper.authors.slice(0, authors_shown), true)} />
+						<button type="button" data-more-authors class="link">
+							and {paper.authors.length - authors_shown} more authors
 						</button>
 					</span>
-					<span data-authors-full hidden>
-						{paper.authors.map((name, i, all) => (
-							<>
-								{name === HIGHLIGHT ? <strong class="whitespace-nowrap text-ink">{name}</strong> : name}
-								{separator(i, all.length)}
-							</>
-						))}
-					</span>
+					<span data-authors-full hidden set:html={authorsHtml(paper.authors)} />
 				</>
 			) : (
-				paper.authors.map((name, i, all) => (
-					<>
-						{name === HIGHLIGHT ? <strong class="whitespace-nowrap text-ink">{name}</strong> : name}
-						{separator(i, all.length)}
-					</>
-				))
+				<Fragment set:html={authorsHtml(paper.authors)} />
 			)}
 		</p>
 

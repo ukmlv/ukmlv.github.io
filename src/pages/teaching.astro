@@ -1,4 +1,5 @@
 ---
+// /teaching/: all courses (src/content/teaching/*.md), grouped by term, newest first.
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { courseUrl, getCourses } from "../utils/teaching";
 import { typesetText } from "../utils/typography";
@@ -6,19 +7,18 @@ import { typesetText } from "../utils/typography";
 // Newest term first; the term is shown once, in the label column, for each group.
 const courses = await getCourses();
 const terms = [...new Set(courses.map((course) => course.data.term))];
-const linkClass = "text-accent hover:text-accent-hover hover:underline";
 ---
 
 <BaseLayout
 	title="Teaching"
 	description="Courses taught by Ulugbek S. Kamilov at UW–Madison and Washington University in St. Louis, with course descriptions and materials."
 >
-	<h1 class="text-title font-medium">Teaching</h1>
+	<h1 class="page-title">Teaching</h1>
 	<p class="mt-2 text-muted">Courses I have taught.</p>
 
 	<ul class="mt-8 space-y-6">
 		{terms.map((term) => (
-			<li class="grid items-baseline gap-x-4 sm:grid-cols-[var(--spacing-label)_1fr]">
+			<li class="label-row">
 				<h2 class="text-muted">{term}</h2>
 				<ul class="space-y-4">
 					{courses
@@ -26,7 +26,7 @@ const linkClass = "text-accent hover:text-accent-hover hover:underline";
 						.map((course) => (
 							<li class="leading-normal">
 								<h3 class="font-medium text-pretty">
-									<a href={courseUrl(course)} class={linkClass} set:html={typesetText(course.data.title)} />
+									<a href={courseUrl(course)} class="link" set:html={typesetText(course.data.title)} />
 								</h3>
 								<p class="text-muted">
 									{course.data.course} · {course.data.institution}

@@ -1,23 +1,39 @@
 #=======================================================================
-# Publication venues, keyed by the `abbr` field of entries in
-# src/data/papers.bib. Each key is shown as the venue tab on
-# /publications/. Validated by src/content.config.ts.
+# Publication venues, one entry per `abbr` used in src/data/papers.bib.
+# The abbr is the label of the colored venue tab on /publications/;
+# this file adds the link and says whether the conference is selective.
 #
-# Fields:
-#   url:        URL; the tab links to it                    [optional]
-#   color:      no longer read: venue tabs are colored by family
-#               (preprint, journal, selective conference,
-#               conference, thesis) with tokens in
-#               src/styles/global.css. Existing values are kept
-#               and still validated as hex colors.        [ignored]
-#   selective:  true for selective conferences (ICML, ICLR, NeurIPS,
-#               CVPR, ICCV, ECCV); their @inproceedings entries are
-#               listed as "Selective Conference" rather than
-#               "Conference"                                [optional,
-#               default false]
+# Checked when the site builds (src/content.config.ts). A paper whose
+# abbr is missing here still shows its tab, without a link, and the
+# build prints a warning naming the paper.
 #
-# An `abbr` missing from this file gets a tab without a link and a
-# build warning.
+# Each entry starts with the abbr exactly as written in papers.bib, in
+# quotes, followed by these fields (in this order):
+#
+#   url        [optional]
+#     Venue website; the tab links to it.
+#     Example: url: https://icml.cc
+#
+#   selective  [optional, default false]
+#     true for highly selective conferences (ICML, ICLR, NeurIPS, CVPR,
+#     ICCV, ECCV): their @inproceedings papers are listed under
+#     "Selective conference" instead of "Conference".
+#     Example: selective: true
+#
+#   color      [ignored]
+#     Left over from the old site and no longer used: tabs are colored
+#     by type (preprint, journal, selective conference, conference,
+#     thesis) in src/styles/global.css. Existing values are kept and
+#     must still be a hex color such as "#1F257F"; new entries can
+#     leave it out.
+#
+# Example entry (copy, then change):
+#
+#   "ICML":
+#     url: https://icml.cc
+#     selective: true
+#
+# Leave one blank line between entries.
 #=======================================================================
 
 "arXiv":
@@ -36,33 +52,33 @@
 
 "ICML":
   url: https://icml.cc
-  color: "#323AB8"
   selective: true
+  color: "#323AB8"
 
 "ICLR":
   url: https://iclr.cc
-  color: "#323AB8"
   selective: true
+  color: "#323AB8"
 
 "NeurIPS":
   url: https://neurips.cc
-  color: "#323AB8"
   selective: true
+  color: "#323AB8"
 
 "CVPR":
   url: https://cvpr.thecvf.com/
-  color: "#323AB8"
   selective: true
+  color: "#323AB8"
 
 "ICCV":
   url: https://ieeexplore.ieee.org/xpl/conhome/1000149/all-proceedings
-  color: "#323AB8"
   selective: true
+  color: "#323AB8"
 
 "ECCV":
   url: https://eccv.ecva.net/
-  color: "#323AB8"
   selective: true
+  color: "#323AB8"
 
 "MRM":
   url: https://onlinelibrary.wiley.com/journal/15222594
@@ -185,85 +201,85 @@
   color: "#1F257F"
 
 "ISBI":
-  color: "#6B7280"
   url: https://biomedicalimaging.org
+  color: "#6B7280"
 
 "CAMSAP":
-  color: "#6B7280"
   url: https://ieeexplore.ieee.org/xpl/conhome/1001691/all-proceedings
+  color: "#6B7280"
 
 "ICASSP":
-  color: "#6B7280"
   url: http://ieeeicassp.org
+  color: "#6B7280"
 
 "ICIP":
-  color: "#6B7280"
   url: http://ieeeicip.org
+  color: "#6B7280"
 
 "SSP":
-  color: "#6B7280"
   url: https://2025.ieeessp.org/
+  color: "#6B7280"
 
 "ISIT":
-  color: "#6B7280"
   url: https://ieeexplore.ieee.org/xpl/conhome/1000369/all-proceedings
+  color: "#6B7280"
 
 "CoSeRa":
-  color: "#6B7280"
   url: https://ieeexplore.ieee.org/xpl/conhome/1810005/all-proceedings
+  color: "#6B7280"
 
 "ITW":
-  color: "#6B7280"
   url: https://ieeexplore.ieee.org/xpl/conhome/1000368/all-proceedings
+  color: "#6B7280"
 
 "IGARSS":
-  color: "#6B7280"
   url: https://ieeexplore.ieee.org/xpl/conhome/1000307/all-proceedings
+  color: "#6B7280"
 
 "SampTA":
-  color: "#6B7280"
   url: https://ieeexplore.ieee.org/xpl/conhome/1807964/all-proceedings
+  color: "#6B7280"
 
 "Asilomar":
-  color: "#6B7280"
   url: https://www.asilomarsscconf.org
+  color: "#6B7280"
 
 "ICCVW":
-  color: "#6B7280"
   url: https://ieeexplore.ieee.org/xpl/conhome/1000149/all-proceedings
+  color: "#6B7280"
 
 "CVPRF":
-  color: "#6B7280"
   url: https://openreview.net/group?id=thecvf.com%2FCVPR%2F2026%2FFindings_Track&referrer=%5BHomepage%5D%28%2F%29#tab-recent-activity
+  color: "#6B7280"
 
 "WACV":
-  color: "#6B7280"
   url: https://ieeexplore.ieee.org/servlet/opac?punumber=10483279
+  color: "#6B7280"
 
 "ICMEW":
-  color: "#6B7280"
   url: https://ieeexplore.ieee.org/xpl/conhome/1801805/all-proceedings
+  color: "#6B7280"
 
 "MICCAIW":
-  color: "#6B7280"
   url: https://miccai.org/
+  color: "#6B7280"
 
 "BASP":
-  color: "#6B7280"
   url: https://baspfrontiers.org
+  color: "#6B7280"
 
 "iTWIST":
-  color: "#6B7280"
   url: https://sites.google.com/view/itwist18
+  color: "#6B7280"
 
 "MATH":
-  color: "#6B7280"
   url: https://opg.optica.org/conference.cfm?meetingid=178
+  color: "#6B7280"
 
 "LSC":
-  color: "#6B7280"
   url: https://opg.optica.org/conference.cfm?meetingid=177
+  color: "#6B7280"
 
 "SPARS":
-  color: "#6B7280"
   url: https://www.google.com/search?q=Signal+Processing+with+Adaptive+Sparse+Structured+Representations+%28SPARS%29&sca_esv=41b22d2abb3efe70&sca_upv=1&ei=wYrCZtV86q6m1A-zzsnhDQ&ved=0ahUKEwiV4d7N3_-HAxVql4kEHTNnMtwQ4dUDCA8&uact=5&oq=Signal+Processing+with+Adaptive+Sparse+Structured+Representations+%28SPARS%29&gs_lp=Egxnd3Mtd2l6LXNlcnAiSVNpZ25hbCBQcm9jZXNzaW5nIHdpdGggQWRhcHRpdmUgU3BhcnNlIFN0cnVjdHVyZWQgUmVwcmVzZW50YXRpb25zIChTUEFSUylIujdQizBYgTVwAngAkAEAmAEAoAEAqgEAuAEDyAEA-AEC-AEBmAIAoAIAmAMAiAYBkgcAoAcA&sclient=gws-wiz-serp
+  color: "#6B7280"

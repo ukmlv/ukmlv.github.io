@@ -1,4 +1,8 @@
 ---
+// /publications/: every entry of src/data/papers.bib as Preprints, Published (by year)
+// and Theses, with a search box and type filters. Each entry is drawn by
+// PaperEntry.astro; the script at the bottom does the searching and filtering in the
+// browser (nothing is sent anywhere) and keeps ?q= and ?type= in the address bar.
 import { getCollection } from "astro:content";
 import { Icon } from "astro-icon/components";
 import BaseLayout from "../layouts/BaseLayout.astro";
@@ -43,10 +47,10 @@ const venueOf = (p: Paper) => (p.abbr ? venues.get(p.abbr) : undefined);
 	title="Publications"
 	description="Journal articles, conference papers, preprints, and theses by Ulugbek S. Kamilov, searchable by title, author, venue, and year."
 >
-	<h1 class="text-title font-medium">Publications</h1>
+	<h1 class="page-title">Publications</h1>
 	<p class="mt-2 text-muted">
 		For a complete list, see{" "}
-		<a href={site.google_scholar} class="text-accent hover:text-accent-hover hover:underline">
+		<a href={site.google_scholar} class="link">
 			Google Scholar
 		</a>
 		.
@@ -65,7 +69,7 @@ const venueOf = (p: Paper) => (p.abbr ? venues.get(p.abbr) : undefined);
 				autocomplete="off"
 				placeholder="Search publications"
 				aria-label="Search publications by title, author, venue, or year"
-				class="w-full rounded-md border border-line-strong bg-background py-2 pr-12 pl-10 sm:pr-28 placeholder:text-muted focus:border-accent focus:outline-none [&::-webkit-search-cancel-button]:appearance-none"
+				class="text-field w-full py-2 pr-12 pl-10 sm:pr-28 [&::-webkit-search-cancel-button]:appearance-none"
 			/>
 			<div class="absolute inset-y-0 right-2 flex items-center gap-1">
 				<button
@@ -114,7 +118,7 @@ const venueOf = (p: Paper) => (p.abbr ? venues.get(p.abbr) : undefined);
 
 	{preprints.length > 0 && (
 		<section data-pub-group class="mt-10">
-			<h2 class="mb-4 text-heading font-medium">Preprints</h2>
+			<h2 class="section-heading mb-4">Preprints</h2>
 			<ul class="space-y-5">
 				{preprints.map(({ paper, category }) => (
 					<PaperEntry paper={paper} category={category} venue={venueOf(paper)} />
@@ -125,7 +129,7 @@ const venueOf = (p: Paper) => (p.abbr ? venues.get(p.abbr) : undefined);
 
 	{published.length > 0 && (
 		<section data-pub-group class="mt-10">
-			<h2 class="mb-4 text-heading font-medium">Published</h2>
+			<h2 class="section-heading mb-4">Published</h2>
 			{years.map((year) => (
 				<div data-pub-group class="mt-7 first-of-type:mt-0">
 					<h3 class="mb-3 font-medium text-muted">{year}</h3>
@@ -143,7 +147,7 @@ const venueOf = (p: Paper) => (p.abbr ? venues.get(p.abbr) : undefined);
 
 	{theses.length > 0 && (
 		<section data-pub-group class="mt-10">
-			<h2 class="mb-4 text-heading font-medium">Theses</h2>
+			<h2 class="section-heading mb-4">Theses</h2>
 			<ul class="space-y-5">
 				{theses.map(({ paper, category }) => (
 					<PaperEntry paper={paper} category={category} venue={venueOf(paper)} />

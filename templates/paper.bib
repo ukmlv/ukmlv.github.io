@@ -1,0 +1,111 @@
+% Publication entries to copy into src/data/papers.bib.
+%
+% Where to paste: papers.bib is grouped by section lines such as
+% "--- Preprints" or "--- 2026" (text between entries is ignored, so these
+% lines are only there to help you find your place). On /publications/,
+% papers of the same year appear in the order they have in the file, so
+% paste a new paper at the top of its year.
+%
+% How the site sorts each entry:
+%   abbr={arXiv}                       -> Preprints
+%   article entries                    -> Journal
+%   inproceedings entries at a venue
+%     with selective: true (venues.yml)  -> Selective conference
+%   other inproceedings entries        -> Conference
+%   phdthesis / mastersthesis entries  -> Theses
+%   category={journal|selective|conference} overrides the above.
+%
+% The key (first line, e.g. Doe.etal2027) must be unique in the file. The
+% convention is FirstAuthor.etalYEAR, with a, b, c for several in a year.
+%
+% Lines starting with % are comments; papers.bib itself doesn't need them.
+% Every field below except author, title and year is optional. Fields
+% marked "site only" are hidden from the BibTeX shown by the "Bib" button.
+
+% --- Every supported field (journal article) ----------------------------
+@article{Doe.etal2027,
+  bibtex_show={true},
+  author={Doe, J. and Roe, R. and Kamilov, U. S.},
+  title={A Journal Article Title},
+  journal={IEEE Transactions on Computational Imaging},
+  volume={13},
+  number={2},
+  pages={101--115},
+  year={2027},
+  doi={10.1109/TCI.2027.0000000},
+  abbr={TCI},
+  award={Best Paper Award},
+  arxiv={2701.00000},
+  pdf={doe_2027_tci.pdf},
+  html={https://ieeexplore.ieee.org/document/0000000},
+  code={https://github.com/uw-cig/example},
+  website={https://uw-cig.github.io/example/},
+  category={journal},
+  selected={false}
+}
+% Field by field:
+%   bibtex_show  al-folio flag; keep it as {true}. (site only)
+%   author       "Last, F. M." joined by "and". Shown as "F. M. Last";
+%                the name set as highlight_author in src/data/site.yml is
+%                shown darker. More than authors_max authors are shortened.
+%   title        Paper title.
+%   journal      Journal name (use booktitle for conference papers).
+%   volume       Shown as "vol. 13" (vol={13} also works).
+%   number       Shown as "no. 2" (no={2} also works).
+%   pages        "101--115" is shown as "pp. 101–115"; one page as "p. 7".
+%   address      Conference location, e.g. {Seoul, South Korea} (see the
+%                conference example below).
+%   year         Required. Decides the year heading.
+%   doi          Without https://doi.org/. Makes the "HTML" link when html
+%                is not given.
+%   abbr         Venue tab label. Must match an entry in
+%                src/data/venues.yml for the tab to link anywhere.
+%                (site only)
+%   award        Shown in gold with a star, and found by the "Awards"
+%                filter. (site only)
+%   arxiv        arXiv number; makes the "arXiv" link. (site only)
+%   pdf          A full URL, or the file name of a PDF you put in
+%                public/assets/pdf/ (the build warns if it is missing).
+%   html         Publisher page; makes the "HTML" link. (site only)
+%   code         Code URL; makes the "Code" link. (site only)
+%   website      Project page URL; makes the "Website" link. (site only)
+%   category     Only to override the automatic grouping above: journal,
+%                selective or conference. (site only)
+%   selected     al-folio flag, not used here. (site only)
+
+% --- Conference paper ----------------------------------------------------
+@inproceedings{Doe.etal2027b,
+  bibtex_show={true},
+  author={Doe, J. and Kamilov, U. S.},
+  title={A Conference Paper Title},
+  booktitle={Proc. International Conference on Machine Learning (ICML)},
+  address={Seoul, South Korea},
+  year={2027},
+  abbr={ICML},
+  arxiv={2702.00000},
+  code={https://github.com/uw-cig/example}
+}
+
+% --- Preprint ---------------------------------------------------------------
+@article{Doe.etal2027c,
+  bibtex_show={true},
+  author={Doe, J. and Kamilov, U. S.},
+  journal={arXiv:2703.00000},
+  title={A Preprint Title},
+  year={2027},
+  abbr={arXiv},
+  arxiv={2703.00000}
+}
+
+% --- PhD thesis ---------------------------------------------------------------
+% Theses get a "PhD thesis" or "MS thesis" tab from the entry type, so abbr
+% is not needed. advisor is shown as "Advisor: ...".
+@phdthesis{Doe.phd2027,
+  bibtex_show={true},
+  author={Doe, J.},
+  title={A Thesis Title},
+  school={University of Wisconsin–Madison},
+  advisor={Kamilov, U. S.},
+  year={2027},
+  pdf={doe_phd_thesis.pdf}
+}

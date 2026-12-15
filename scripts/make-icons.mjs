@@ -1,7 +1,7 @@
 // Generates the favicons from the ikat diamond (src/components/Logo.astro) in the day colors
 // (src/styles/global.css): public/favicon.svg, favicon.ico (16, 32, 48 px),
 // apple-touch-icon.png (180 px) and icon-512.png.
-// Run from the project root: node scripts/make-icons.mjs
+// Run: npm run icons (after changing the logo or the colors), then commit the files.
 import { writeFileSync } from "node:fs";
 import sharp from "sharp";
 import { color, diamondSvg } from "./logo.mjs";

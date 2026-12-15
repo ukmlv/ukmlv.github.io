@@ -2,7 +2,9 @@
 // the name and the affiliation (src/data/site.yml) in Newsreader and the day colors.
 // Rendered in the locally installed Google Chrome through playwright-core, so the
 // self-hosted font is used exactly as on the site (set CHROME_PATH to use another
-// Chrome/Chromium). Run from the project root: node scripts/make-og-image.mjs
+// Chrome/Chromium). Run: npm run og-image (after changing the name, affiliation,
+// logo, colors or font), then commit the file. After a font change, also update the
+// font file below and the font-family name in the page.
 import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { chromium } from "playwright-core";

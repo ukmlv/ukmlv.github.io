@@ -16,8 +16,11 @@
 	--color-accent: #b3263a;
 	--color-accent-hover: #8e1d2d;
 	--color-line: #e6e6ea;
+	/* Outlines of interactive controls (inputs, unselected pills, outlined buttons):
+	   the lightest value on the line→muted scale with 3:1 against the background. */
+	--color-line-strong: #94949e;
 	--color-surface: #f7f7f9;
-	/* Not in DESIGN.md: award text on /publications/ (PaperEntry). */
+	/* Award text on /publications/ (PaperEntry). */
 	--color-gold: #8b6508;
 
 	/* Venue tabs on /publications/, by family: tint (background) and text.
@@ -67,6 +70,7 @@
 		--color-accent: #f0768a;
 		--color-accent-hover: #f7a3b1;
 		--color-line: #2b2e47;
+		--color-line-strong: #626278;
 		--color-surface: #0f1122;
 		--color-gold: #e9b95a;
 		--color-tab-preprint: #3a1a28;

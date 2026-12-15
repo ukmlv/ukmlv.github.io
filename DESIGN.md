@@ -32,8 +32,10 @@ Follow it for every visual change. If a request conflicts with it, ask before de
 | muted        | `#666672` | `#A9A6B8` | dates, authors, captions    |
 | accent       | `#B3263A` | `#F0768A` | links, current nav, focus   |
 | accent-hover | `#8E1D2D` | `#F7A3B1` | link hover                  |
-| line         | `#E6E6EA` | `#2B2E47` | hairlines, input borders    |
+| line         | `#E6E6EA` | `#2B2E47` | hairlines, dividers         |
+| line-strong  | `#94949E` | `#626278` | outlines of controls (3:1)  |
 | surface      | `#F7F7F9` | `#0F1122` | rare panel backgrounds      |
+| gold         | `#8B6508` | `#E9B95A` | award text                  |
 
 - Night mode is a full theme, switched by `data-mode="night"` on `<html>`.
   Default to the system preference; the toggle overrides it and the choice is remembered.

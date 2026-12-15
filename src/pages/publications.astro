@@ -61,7 +61,7 @@ const venueOf = (p: Paper) => (p.abbr ? venues.get(p.abbr) : undefined);
 				autocomplete="off"
 				placeholder="Search publications"
 				aria-label="Search publications by title, author, venue, or year"
-				class="w-full rounded-md border border-line bg-background py-2 pr-12 pl-10 sm:pr-28 placeholder:text-muted focus:border-accent focus:outline-none [&::-webkit-search-cancel-button]:appearance-none"
+				class="w-full rounded-md border border-line-strong bg-background py-2 pr-12 pl-10 sm:pr-28 placeholder:text-muted focus:border-accent focus:outline-none [&::-webkit-search-cancel-button]:appearance-none"
 			/>
 			<div class="absolute inset-y-0 right-2 flex items-center gap-1">
 				<button
@@ -90,7 +90,7 @@ const venueOf = (p: Paper) => (p.abbr ? venues.get(p.abbr) : undefined);
 						type="button"
 						data-filter={type}
 						aria-pressed={type === "all" ? "true" : "false"}
-						class="group rounded-full border border-line px-3 py-0.5 hover:border-ink aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-background"
+						class="group rounded-full border border-line-strong px-3 py-0.5 hover:border-ink aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-background"
 					>
 						{label} <span data-count class="text-muted group-aria-pressed:text-background">({count})</span>
 					</button>

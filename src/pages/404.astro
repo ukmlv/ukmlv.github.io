@@ -7,19 +7,20 @@ const links = [
 	{ href: "/team/", label: "Team" },
 	{ href: "/teaching/", label: "Teaching" },
 	{ href: "/news/", label: "News" },
+	{ href: "/cv/", label: "CV" },
 ];
 ---
 
 <BaseLayout title="Page not found" description="This page could not be found." noindex>
-	<h1 class="mb-4 text-3xl font-medium">Page not found</h1>
-	<p>Sorry, we couldn't find that page. It may have moved, or the link may be out of date.</p>
+	<h1 class="text-title font-medium">Page not found</h1>
+	<p class="mt-2 text-muted">This page may have moved, or the link may be out of date.</p>
 
-	<nav aria-label="Site pages" class="mt-8">
-		<ul class="flex flex-wrap gap-x-6 gap-y-2">
+	<nav aria-label="Site pages" class="mt-6">
+		<ul class="flex flex-wrap gap-x-5 gap-y-1">
 			{
 				links.map(({ href, label }) => (
 					<li>
-						<a href={href} class="text-accent hover:underline">
+						<a href={href} class="text-accent hover:text-accent-hover hover:underline">
 							{label}
 						</a>
 					</li>
@@ -28,20 +29,20 @@ const links = [
 		</ul>
 	</nav>
 
-	<form action="/publications/" method="get" role="search" class="mt-10 max-w-md">
-		<label for="notfound-search" class="mb-2 block text-sm text-muted">Looking for a paper? Search publications:</label>
+	<form action="/publications/" method="get" role="search" class="mt-8 max-w-md">
+		<label for="notfound-search" class="mb-2 block text-muted">Looking for a paper?</label>
 		<div class="flex gap-2">
 			<input
 				id="notfound-search"
 				name="q"
 				type="search"
 				autocomplete="off"
-				placeholder="Title, author, venue, or year"
-				class="min-w-0 flex-1 rounded border border-line-strong bg-background px-3 py-2 focus:border-accent focus:outline-none"
+				placeholder="Search publications"
+				class="min-w-0 flex-1 rounded-md border border-line-strong bg-background px-3 py-1.5 placeholder:text-muted focus:border-accent focus:outline-none"
 			/>
 			<button
 				type="submit"
-				class="rounded border border-accent bg-accent px-4 py-2 font-mono text-label text-background hover:opacity-85"
+				class="rounded-md border border-line-strong px-3 font-mono text-label text-accent hover:border-accent hover:text-accent-hover"
 			>
 				Search
 			</button>

@@ -123,8 +123,9 @@
 	}
 }
 
-/* @tailwindcss/typography uses 600–800 for headings and bold text; cap them at 500. */
-.prose :where(h1, h2, h3, h4, h5, h6, strong, b, th, thead th, dt, a, blockquote) {
+/* @tailwindcss/typography uses 600–800 for headings and bold text; cap them at 500.
+   (Links inside prose are set to normal weight in Prose.astro.) */
+.prose :where(h1, h2, h3, h4, h5, h6, strong, b, th, thead th, dt, blockquote) {
 	font-weight: 500;
 }
 

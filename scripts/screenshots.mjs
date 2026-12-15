@@ -1,4 +1,5 @@
-// Screenshots of the home, publications (plus a filtered view) and team pages,
+// Screenshots of the home, publications (plus a filtered view), team, teaching
+// (index and one course), news (index and one full post) and 404 pages,
 // in day and night mode, at 1280 and 390 px wide, saved to .screenshots/ (git-ignored).
 // Long pages are captured down to MAX_HEIGHT only. Also reports
 // requests to other hosts, text heavier than weight 500, horizontal overflow, and
@@ -15,6 +16,11 @@ const pages = [
 	{ name: "publications", path: "/publications/" },
 	{ name: "publications-journal-diffusion", path: "/publications/?type=journal&q=diffusion" },
 	{ name: "team", path: "/team/" },
+	{ name: "teaching", path: "/teaching/" },
+	{ name: "course", path: "/teaching/2026-fall-ece888/" },
+	{ name: "news", path: "/news/" },
+	{ name: "news-post", path: "/news/20241216_announcement_laplace/" },
+	{ name: "404", path: "/this-page-does-not-exist/" },
 ];
 // CSS pixels from the top of the page; full-page captures of /publications/ are ~9 MB.
 const MAX_HEIGHT = 2000;

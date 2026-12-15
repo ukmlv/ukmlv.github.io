@@ -1,5 +1,9 @@
 ---
+import { Picture } from "astro:assets";
 import { getEntry } from "astro:content";
+// The original stays at public/assets/img/kamilov.jpg (that URL must keep working);
+// the page shows resized AVIF/WebP versions of the same file.
+import portrait from "../../public/assets/img/kamilov.jpg";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import NewsItem from "../components/NewsItem.astro";
 import { getRecentNews } from "../utils/news";
@@ -24,11 +28,15 @@ const news = await getRecentNews(news_count);
 				set:html={typesetInline(inlineMarkdown(tagline))}
 			/>
 		</div>
-		<img
-			src="/assets/img/kamilov.jpg"
+		<Picture
+			src={portrait}
 			alt={`Portrait of ${site.name}`}
-			width="250"
-			height="250"
+			width={104}
+			height={104}
+			fit="cover"
+			densities={[1, 2]}
+			formats={["avif", "webp"]}
+			loading="eager"
 			class="size-portrait shrink-0 rounded-full object-cover"
 		/>
 	</header>

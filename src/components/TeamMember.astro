@@ -1,6 +1,6 @@
 ---
-import { existsSync } from "node:fs";
-import { join } from "node:path";
+import type { ImageMetadata } from "astro";
+import { Picture } from "astro:assets";
 import type { CollectionEntry } from "astro:content";
 import { typesetText } from "../utils/typography";
 
@@ -15,7 +15,11 @@ const { member } = Astro.props;
 const roleLabels = { phd: "PhD student", postdoc: "Postdoc" } as const;
 const alumniLabels = { phd: "PhD", postdoc: "Postdoc" } as const;
 
-const hasPhoto = existsSync(join(process.cwd(), "public/images/team", member.photo));
+// Photos are originals in src/assets/team/, served by astro:assets at 72/144/216 px
+// (1x/2x/3x) as AVIF and WebP with a JPEG fallback.
+const photos = import.meta.glob<{ default: ImageMetadata }>("../assets/team/*.{jpg,jpeg,png,webp}", { eager: true });
+const photo = photos[`../assets/team/${member.photo}`]?.default;
+if (!photo) console.warn(`[team] src/data/team.yml: ${member.name}: photo "${member.photo}" is not in src/assets/team/; showing a placeholder.`);
 const roleLines = member.current
 	? (member.current_role ?? [`${roleLabels[member.type]}, ${member.institution}`])
 	: [`${alumniLabels[member.type]}, ${member.year}`];
@@ -24,7 +28,8 @@ const linkClass = "text-accent hover:text-accent-hover hover:underline";
 // Thesis titles are quieter than names (DESIGN.md exception): ink italics,
 // turning accent with an underline on hover or keyboard focus when linked.
 const thesisClass = "text-ink italic";
-const thesisLinkClass = `${thesisClass} hover:text-accent hover:underline focus-visible:text-accent focus-visible:underline`;
+// A thin line-strong underline marks linked titles; it turns accent on hover/focus.
+const thesisLinkClass = `${thesisClass} underline decoration-line-strong decoration-1 underline-offset-[3px] hover:text-accent hover:decoration-accent focus-visible:text-accent focus-visible:decoration-accent`;
 
 // The photo links to the same page as the name, but is hidden from keyboard
 // and screen readers since the name link already covers it.
@@ -37,12 +42,15 @@ const photoLinkProps = member.website
 <li class="flex items-start gap-4">
 	<PhotoLink {...photoLinkProps}>
 		{
-			hasPhoto ? (
-				<img
-					src={`/images/team/${member.photo}`}
+			photo ? (
+				<Picture
+					src={photo}
 					alt=""
-					width="72"
-					height="72"
+					width={72}
+					height={72}
+					fit="cover"
+					densities={[1, 2, 3]}
+					formats={["avif", "webp"]}
 					loading="lazy"
 					class="size-[72px] shrink-0 rounded-full object-cover"
 				/>

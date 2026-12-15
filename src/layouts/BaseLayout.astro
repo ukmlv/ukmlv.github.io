@@ -49,6 +49,8 @@ const navLinks = [
 	{ href: "/publications/", label: "Publications" },
 	{ href: "/team/", label: "Team" },
 	{ href: "/teaching/", label: "Teaching" },
+	// Redirects to the PDF (astro.config.mjs `redirects`), as on the al-folio site.
+	{ href: "/cv/", label: "CV" },
 ];
 
 const stripSlash = (path: string) => path.replace(/\/+$/, "") || "/";

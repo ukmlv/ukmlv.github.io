@@ -9,8 +9,8 @@
 #   current:      true for current members; false or omitted for alumni
 #   institution:  e.g. UW–Madison, WashU; shown in the role line of
 #                 current members                             [mandatory for current members]
-#   photo:        filename in public/images/team/, square, at least
-#                 144×144 px (shown as a 72 px circle); a gray
+#   photo:        filename in src/assets/team/, square, at least
+#                 216×216 px (shown as a 72 px circle); a gray
 #                 placeholder is shown if the file is missing [always mandatory]
 #   website:      URL; the name and photo link to it          [optional]
 #   current_role: current members: replaces the default role line
@@ -39,7 +39,7 @@
 # type: phd [mandatory]
 # current: true [mandatory]
 # institution: [mandatory]
-# photo: [mandatory] (put in public/images/team/)
+# photo: [mandatory] (put in src/assets/team/)
 # website: [optional]
 # current_role: [optional] (string or list of strings; overrides the default “PhD student, Institution” line)
 
@@ -93,7 +93,7 @@
 # type: postdoc [mandatory]
 # current: true [mandatory]
 # institution: [mandatory]
-# photo: [mandatory] (put in public/images/team/, square, at least 144x144)
+# photo: [mandatory] (put in src/assets/team/, square, at least 216x216)
 # website: [optional]
 # focus: [optional]
 # current_role: [optional] (string or list of strings; overrides the default “Postdoc, Institution” line)
@@ -105,7 +105,7 @@
 # name: [mandatory]
 # type: phd [mandatory]
 # year: [mandatory]
-# photo: [mandatory] (put in public/images/team/)
+# photo: [mandatory] (put in src/assets/team/)
 # website: [optional]
 # current_role: [optional] (string or list of strings; shown as “Now: …”)
 # thesis: [optional]
@@ -113,7 +113,7 @@
 
 - name: Yu Sun
   type: phd # phd or postdoc
-  photo: yu-sun.jpg           # put in public/images/team/
+  photo: yu-sun.jpg           # put in src/assets/team/
   year: 2022
   thesis: Integrating Physical Models and Deep Priors for Computational Imaging
   thesis_url: https://repository.library.washu.edu/eng_etds/802/
@@ -171,7 +171,7 @@
 
 # name: [mandatory]
 # type: postdoc [mandatory]
-# photo: [mandatory] (put in public/images/team/, square, at least 144x144)
+# photo: [mandatory] (put in src/assets/team/, square, at least 216x216)
 # website: [optional]
 # year: [mandatory]
 # current_role: [optional] (string or list of strings; shown as “Now: …”)

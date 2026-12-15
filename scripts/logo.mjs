@@ -1,6 +1,11 @@
-// Shared by the icon scripts: the suzani pomegranate from src/components/Logo.astro and
-// the day colors from src/styles/global.css, so both files stay the single source.
+// Shared by the icon scripts: the suzani rosette from src/components/Logo.astro and the
+// day colors from src/styles/global.css, so both files stay the single source.
+// The component draws its repeated shapes with a loop, so instead of reading its source
+// this renders it, with Astro's own Vite setup and the Astro container API.
 import { readFileSync } from "node:fs";
+import { experimental_AstroContainer } from "astro/container";
+import { getViteConfig } from "astro/config";
+import { createServer } from "vite";
 
 const css = readFileSync("src/styles/global.css", "utf8");
 const themeBlock = css.slice(css.indexOf("@theme"), css.indexOf("@layer base"));
@@ -12,25 +17,38 @@ export const color = (name) => {
 	return match[1];
 };
 
-const logo = readFileSync("src/components/Logo.astro", "utf8");
+// Astro's Vite plugins minus the dev server, toolbar and Tailwind, which only a running
+// site needs; they would also log errors when the server closes right away.
+const SKIP_PLUGINS = /^(astro:server|astro:dev|astro:app|astro:chromedevtools|astro:hmr|@tailwindcss)/;
 
-// The drawing's shapes in order, each with how it is painted (fill or stroke) and its
-// color token (accent, highlight, background).
-const shapes = [...logo.matchAll(/<(ellipse|path|circle)\s([^>]*?)\s*class="(fill|stroke)-(\w+)"\s*\/>/g)].map(
-	([, tag, attributes, paint, token]) => ({ tag, attributes, paint, token }),
-);
-if (shapes.length !== 5) {
-	throw new Error(
-		`src/components/Logo.astro: expected 5 shapes (<ellipse>, <path> or <circle> with class="fill-…" or "stroke-…"), found ${shapes.length}`,
-	);
+// Logo.astro rendered to an SVG string, as the site would.
+async function renderLogo() {
+	const config = await getViteConfig({})({ command: "serve", mode: "production" });
+	const server = await createServer({
+		...config,
+		plugins: config.plugins.flat(Infinity).filter((plugin) => plugin && !SKIP_PLUGINS.test(plugin.name)),
+		logLevel: "silent",
+		optimizeDeps: { noDiscovery: true, include: [] },
+		server: { middlewareMode: true, hmr: false, watch: null },
+		appType: "custom",
+	});
+	try {
+		const { default: Logo } = await server.ssrLoadModule("/src/components/Logo.astro");
+		const container = await experimental_AstroContainer.create();
+		return await container.renderToString(Logo);
+	} finally {
+		await server.close();
+	}
 }
 
-// The pomegranate as SVG markup in day colors, in the 80×80 coordinate space of Logo.astro.
-// The same drawing at every size: even at 16 px the curved highlight stays a clean shine.
-const markup = shapes
-	.map(({ tag, attributes, paint, token }) => `<${tag} ${attributes} ${paint}="${color(token)}"/>`)
-	.join("");
+const rendered = await renderLogo();
+const inner = rendered.replace(/\s+data-astro-[\w-]+="[^"]*"/g, "").match(/<svg[^>]*>([\s\S]*)<\/svg>/)?.[1];
+if (!inner) throw new Error("src/components/Logo.astro: did not render an <svg>");
 
-// Standalone SVG cropped to the drawing (it spans about x 6–74, y 7–70) with a small margin.
+// The shapes in day colors: each class="fill-<token>" becomes a fill attribute.
+const markup = inner.replace(/class="fill-(\w+)"/g, (_, token) => `fill="${color(token)}"`);
+if (/class=/.test(markup)) throw new Error('src/components/Logo.astro: every shape needs class="fill-<token>" only');
+
+// Standalone SVG: the rosette spans radius 98 around the origin; a small margin around it.
 export const logoSvg = (size) =>
-	`<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="4 2.5 72 72">${markup}</svg>`;
+	`<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="-101 -101 202 202">${markup}</svg>`;

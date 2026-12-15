@@ -1,7 +1,7 @@
-// Generates the favicons from the suzani pomegranate (src/components/Logo.astro) in the day
+// Generates the favicons from the suzani rosette (src/components/Logo.astro) in the day
 // colors (src/styles/global.css): public/favicon.svg, favicon.ico (16, 32, 48 px),
 // apple-touch-icon.png (180 px) and icon-512.png.
-// Every size uses the same drawing; the curved highlight still reads at 16 px.
+// Every size uses the same drawing (at 16 px the petals merge into a blue disc).
 // Run: npm run icons (after changing the logo or the colors), then commit the files.
 import { writeFileSync } from "node:fs";
 import sharp from "sharp";

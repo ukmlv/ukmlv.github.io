@@ -8,8 +8,8 @@ Follow it for every visual change. If a request conflicts with it, ask before de
 - Compact, single column, with generous whitespace. Everything on a page in one scroll.
 - One text typeface, plus a monospace for buttons and tags; one accent color (cobalt
   blue, after Uzbek tilework) for links and interactive states. Pomegranate is a second,
-  rare color, used only in the logo's fruit and the selective-conference venue tab.
-  The only decoration is the suzani pomegranate logo.
+  rare color, used only in the logo (scalloped edge and center) and the
+  selective-conference venue tab. The only decoration is the suzani rosette logo.
 - No decorative pattern bands, hero sections, call-to-action buttons, or cards.
 - Easy to edit: every color, font, and size is a named token in one place
   (`src/styles/global.css`). Content lives in Markdown, YAML, and BibTeX, never in page code.
@@ -36,11 +36,11 @@ Palette "Cobalt with pomegranate".
 | Token        | Day       | Night     | Use                                                                  |
 | ------------ | --------- | --------- | -------------------------------------------------------------------- |
 | background   | `#FFFFFF` | `#10172A` | page                                                                 |
-| ink          | `#1A2233` | `#EEE9DF` | text                                                                 |
+| ink          | `#1A2233` | `#EEE9DF` | text, logo ring                                                      |
 | muted        | `#5F6675` | `#A0A8B8` | dates, authors, captions                                             |
-| accent       | `#1D4E9E` | `#7FB0F5` | cobalt: links, link hover, current-nav underline, focus, logo leaves |
+| accent       | `#1D4E9E` | `#7FB0F5` | cobalt: links, link hover, current-nav underline, focus, logo petals |
 | accent-hover | `#163C7A` | `#A9CBFA` | link hover                                                           |
-| highlight    | `#B3263A` | `#F0768A` | pomegranate: logo fruit, selective-conference tab only               |
+| highlight    | `#B3263A` | `#F0768A` | pomegranate: logo edge and center, selective-conference tab only     |
 | line         | `#E4E7EC` | `#262E45` | hairlines, dividers                                                  |
 | line-strong  | `#9095A1` | `#5C6477` | outlines of controls (3:1)                                           |
 | surface      | `#F6F7F9` | `#0B1120` | rare panel backgrounds                                               |
@@ -48,10 +48,10 @@ Palette "Cobalt with pomegranate".
 
 - line-strong is the lightest value on the line→muted scale that reaches 3:1 against
   the background.
-- highlight (pomegranate) is used in exactly two places: the logo's crown and fruit, and
-  the selective-conference venue tab. Nowhere else.
-- accent (cobalt) is for links and interactive states, and also colors the logo's two
-  leaves.
+- highlight (pomegranate) is used in exactly two places: the logo (its scalloped edge and
+  center) and the selective-conference venue tab. Nowhere else.
+- accent (cobalt) is for links and interactive states, and also colors the logo's eight
+  petals. ink colors the logo's ring.
 
 - Night mode is a full theme, switched by `data-mode="night"` on `<html>`.
   Default to the system preference; the toggle overrides it and the choice is remembered.
@@ -144,13 +144,23 @@ Palette "Cobalt with pomegranate".
 - Nav: "Blog" between Teaching and CV, only when the blog is switched on and has a
   published post.
 
-## Logo: suzani pomegranate
+## Logo: suzani rosette
 
-A pomegranate as it appears in suzani embroidery, the traditional Uzbek needlework: a
-round fruit with a three-pointed crown between two leaves, and one curved highlight on the
-upper left of the fruit. Leaves in accent (cobalt), crown and fruit in highlight
-(pomegranate), the highlight stroke in background (the page color), so it adapts to both
-modes. The logo does not use ink. Smooth curves: no crisp-edges rendering.
+A rosette like the medallions of suzani embroidery, the traditional Uzbek needlework; a
+sibling of the Olimlar Atlas mark, in this site's colors. Round, centered on the origin
+(viewBox `-112 -112 224 224`), drawn back to front:
+
+1. Scalloped edge: twelve circles (`cy="-78" r="20"`) rotated about the origin by 0°, 30°,
+   … 330°. highlight (pomegranate).
+2. Ring: `r="76"`. ink.
+3. Field: `r="62"`. background.
+4. Eight petals: the path `M0 -58C17 -45 17 -24 0 -12C-17 -24 -17 -45 0 -58Z` rotated by
+   0°, 45°, … 315°. accent (cobalt).
+5. Center: `r="13"`. highlight (pomegranate).
+
+All fills are color tokens, so the mark adapts to both modes. Smooth curves: no
+crisp-edges rendering. `src/components/Logo.astro` is the only copy of the drawing; it
+generates the repeated circles and petals with a loop.
 
 The mark appears in exactly three places, and nowhere else (not in the footer):
 
@@ -161,21 +171,14 @@ The mark appears in exactly three places, and nowhere else (not in the footer):
   search box), the one exception to the left-aligned layout.
 
 ```html
-<svg viewBox="0 0 80 80" aria-hidden="true">
-  <!-- two leaves: accent (cobalt) -->
-  <ellipse cx="15" cy="54" rx="6" ry="13" transform="rotate(-35 15 54)" fill="var(--color-accent)" />
-  <ellipse cx="65" cy="54" rx="6" ry="13" transform="rotate(35 65 54)" fill="var(--color-accent)" />
-  <!-- crown and fruit: highlight (pomegranate) -->
-  <path d="M31 26 L28 9 L36 18 L40 7 L44 18 L52 9 L49 26 Z" fill="var(--color-highlight)" />
-  <circle cx="40" cy="47" r="23" fill="var(--color-highlight)" />
-  <!-- one curved highlight, in the page background color -->
-  <path
-    d="M26 44 A15 15 0 0 1 36 33"
-    fill="none"
-    stroke="var(--color-background)"
-    stroke-width="3.4"
-    stroke-linecap="round"
-  />
+<svg viewBox="-112 -112 224 224" aria-hidden="true">
+  <!-- twelve of these, rotate(0) … rotate(330) in steps of 30 -->
+  <circle cy="-78" r="20" transform="rotate(0)" fill="var(--color-highlight)" />
+  <circle r="76" fill="var(--color-ink)" />
+  <circle r="62" fill="var(--color-background)" />
+  <!-- eight of these, rotate(0) … rotate(315) in steps of 45 -->
+  <path d="M0 -58C17 -45 17 -24 0 -12C-17 -24 -17 -45 0 -58Z" transform="rotate(0)" fill="var(--color-accent)" />
+  <circle r="13" fill="var(--color-highlight)" />
 </svg>
 ```
 

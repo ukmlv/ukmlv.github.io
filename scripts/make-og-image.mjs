@@ -1,4 +1,4 @@
-// Generates public/og-default.png, the 1200×630 link-preview image: the suzani pomegranate,
+// Generates public/og-default.png, the 1200×630 link-preview image: the suzani rosette,
 // the name and the affiliation (src/data/site.yml) in the body font and the day colors.
 // Rendered in the locally installed Google Chrome through playwright-core, so the
 // self-hosted font is used exactly as on the site (set CHROME_PATH to use another

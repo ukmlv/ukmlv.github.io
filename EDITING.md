@@ -653,7 +653,8 @@ All colors are in `src/styles/global.css`.
 1. Day colors are in the `@theme { … }` block at the top (`--color-accent: #1d4e9e;` and so on). Night colors are
    in the `[data-mode="night"] { … }` block below it, with the same names.
    `accent` (cobalt) colors links and interactive states; `highlight` (pomegranate) is used only for the logo's
-   fruit and the selective-conference venue tab. The logo's leaves are `accent`.
+   scalloped edge and center and the selective-conference venue tab. The logo's petals are `accent` and its ring is
+   `ink`.
 2. Change the value in both blocks if needed, then save. The preview updates immediately.
 3. Keep text readable. Text colors need a contrast of at least 4.5:1 against the background (check at
    <https://webaim.org/resources/contrastchecker/>), and `--color-line-strong` at least 3:1.

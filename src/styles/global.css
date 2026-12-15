@@ -4,8 +4,8 @@
    editing the docs never changes the site's CSS. */
 @source not "../../*.md";
 @source not "../../templates";
-/* The logo's leaves are tilted with the SVG attribute of that name (Logo.astro); the
-   utility class of the same name is never used, so it is not generated. */
+/* The logo's scallops and petals are rotated with the SVG attribute of that name
+   (Logo.astro); the utility class of the same name is never used, so it is not generated. */
 @source not inline("transform");
 @plugin "@tailwindcss/typography";
 
@@ -24,13 +24,14 @@
 @theme {
 	/* Colors: "Cobalt with pomegranate" (DESIGN.md) */
 	--color-background: #ffffff;
+	/* Text, and the logo's ring. */
 	--color-ink: #1a2233;
 	--color-muted: #5f6675;
-	/* Cobalt: links, link hover, current-nav underline, focus ring, and the logo's leaves. */
+	/* Cobalt: links, link hover, current-nav underline, focus ring, and the logo's petals. */
 	--color-accent: #1d4e9e;
 	--color-accent-hover: #163c7a;
-	/* Pomegranate, used in exactly two places: the logo's fruit (Logo.astro)
-	   and the selective-conference venue tab. Nowhere else. */
+	/* Pomegranate, used in exactly two places: the logo's scalloped edge and center
+	   (Logo.astro) and the selective-conference venue tab. Nowhere else. */
 	--color-highlight: #b3263a;
 	--color-line: #e4e7ec;
 	/* Outlines of interactive controls (inputs, unselected pills, outlined buttons):

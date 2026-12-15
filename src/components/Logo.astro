@@ -1,26 +1,34 @@
 ---
-// The suzani pomegranate logo (DESIGN.md): leaves in accent (cobalt), crown and fruit in
-// highlight (pomegranate), and one curved highlight stroke in the page background color.
-// The colors are tokens, so it follows the day/night colors. Decorative: the surrounding
-// link (or heading) carries the meaning.
+// The suzani rosette logo (DESIGN.md): a scalloped edge in highlight (pomegranate), a ring
+// in ink, the field in background, eight petals in accent (cobalt) and a center in
+// highlight. The colors are tokens, so it follows the day/night colors. Decorative: the
+// surrounding link (or heading) carries the meaning.
 // Used in exactly three places: the top bar (BaseLayout.astro, 32px), the 404 page
-// (404.astro, 104px), and through scripts/logo.mjs the favicons and the link-preview
-// image (npm run icons, npm run og-image). This file is the only copy of the drawing:
-// logo.mjs reads the shapes below, so keep one shape per line with its fill-<token> or
-// stroke-<token> class.
+// (404.astro, 104px), and the favicons and link-preview image, which scripts/logo.mjs
+// draws by rendering this component (npm run icons, npm run og-image). This file is the
+// only copy of the drawing.
 interface Props {
 	class?: string;
 }
 const { class: className = "size-8" } = Astro.props;
+
+// Rotation angles in degrees: twelve scallops 30° apart, eight petals 45° apart.
+const turns = (count: number) => Array.from({ length: count }, (_, i) => (360 / count) * i);
+const PETAL = "M0 -58C17 -45 17 -24 0 -12C-17 -24 -17 -45 0 -58Z";
 ---
 
-<svg viewBox="0 0 80 80" aria-hidden="true" focusable="false" class:list={["shrink-0", className]}>
-	{/* Two leaves */}
-	<ellipse cx="15" cy="54" rx="6" ry="13" transform="rotate(-35 15 54)" class="fill-accent" />
-	<ellipse cx="65" cy="54" rx="6" ry="13" transform="rotate(35 65 54)" class="fill-accent" />
-	{/* Crown and fruit */}
-	<path d="M31 26 L28 9 L36 18 L40 7 L44 18 L52 9 L49 26 Z" class="fill-highlight" />
-	<circle cx="40" cy="47" r="23" class="fill-highlight" />
-	{/* One curved highlight on the fruit */}
-	<path d="M26 44 A15 15 0 0 1 36 33" fill="none" stroke-width="3.4" stroke-linecap="round" class="stroke-background" />
+<svg viewBox="-112 -112 224 224" aria-hidden="true" focusable="false" class:list={["shrink-0", className]}>
+	{/* Scalloped edge */}
+	{turns(12).map((angle) => (
+		<circle cy="-78" r="20" transform={`rotate(${angle})`} class="fill-highlight" />
+	))}
+	{/* Ring and field */}
+	<circle r="76" class="fill-ink" />
+	<circle r="62" class="fill-background" />
+	{/* Petals */}
+	{turns(8).map((angle) => (
+		<path d={PETAL} transform={`rotate(${angle})`} class="fill-accent" />
+	))}
+	{/* Center */}
+	<circle r="13" class="fill-highlight" />
 </svg>

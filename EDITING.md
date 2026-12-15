@@ -10,6 +10,7 @@ described in [Preview your changes](#preview-your-changes), and committing in [T
 **Contents**
 
 - [Setting up on a new computer](#setting-up-on-a-new-computer)
+- [Three rules for every file](#three-rules-for-every-file)
 - [Preview your changes](#preview-your-changes)
 - [Add a one-line news item](#add-a-one-line-news-item)
 - [Add a full news post](#add-a-full-news-post)
@@ -27,15 +28,6 @@ described in [Preview your changes](#preview-your-changes), and committing in [T
 - [Keep files tidy (formatting)](#keep-files-tidy-formatting)
 - [When the build fails](#when-the-build-fails)
 - [All commands](#all-commands)
-
-A few rules that apply everywhere:
-
-- **Indentation matters** in `.yml` files and in the front matter (the block between the two `---` lines at the top of
-  a `.md` file). Use two spaces, never tabs, and copy the indentation of the lines around you.
-- **Put text in quotes if it contains a colon followed by a space**, e.g. `title: "Topics: Data Science"`. Otherwise
-  the colon is read as the start of a new field.
-- **File names:** lowercase, no spaces; use `-` or `_` between words. For news posts and courses the file name becomes
-  the page address, so don't rename a file once the page is public.
 
 ---
 
@@ -99,8 +91,8 @@ simplest way is the GitHub command-line tool.
    gh repo clone ukmlv/kamilov-site
    cd kamilov-site
    ```
-   You should see `Cloning into 'kamilov-site'...` and then a new `kamilov-site` folder. _Windows:_ use
-   `mkdir ~\Documents\GitHub` without `-p`.
+   You should see `Cloning into 'kamilov-site'...` and then a new `kamilov-site` folder. _Windows:_ skip the
+   `mkdir` line if the folder already exists.
 4. Tell Git who you are (once per computer; this name and email appear in the history):
    ```sh
    git config --global user.name "Your Name"
@@ -113,14 +105,15 @@ simplest way is the GitHub command-line tool.
    ```sh
    npm install
    ```
-   You should see `added … packages` and `found 0 vulnerabilities` (or a note about one moderate vulnerability: see
-   "Known issues" in `AGENTS.md`; it is harmless). A warning that starts `npm warn install-scripts` and mentions
-   `fsevents` is also harmless.
+   You should see `added … packages`. It is normal to also see `8 moderate severity vulnerabilities` (the number may
+   differ) and a warning that starts `npm warn install-scripts` and mentions `fsevents`; see "Known issues" in
+   `AGENTS.md`. Don't run `npm audit fix --force`: it installs older versions that break the site.
 2. Start the preview:
    ```sh
    npm run dev
    ```
-   You should see `astro` with a version number and `Local    http://localhost:4321/`.
+   You should see `astro  v7.4.2 ready in … ms` (the version may be newer) and `Local    http://localhost:4321/`.
+   The preview keeps running until you stop it, so the terminal doesn't return to the prompt.
 3. Open <http://localhost:4321> in the browser. You should see the home page with the name, portrait and news.
 4. Open the folder in VS Code: **File → Open Folder…** → `Documents/GitHub/kamilov-site`. When VS Code asks "Do you
    want to install the recommended extensions?", click **Install**. They add Astro support, Prettier (tidies files on
@@ -170,9 +163,10 @@ changes on GitHub. _(Update this step when the deploy workflow is added.)_
 
 ### 6. Troubleshooting the first day
 
-**Wrong Node version.** `npm install` warns `EBADENGINE Unsupported engine`, or `npm run dev` stops with a message
-that the Node.js version is not supported. Check with `node -v`: it must be `v22.23.4` or later. Install Node 24 as in
-step 1 (or run `nvm install` and `nvm use`), then open a new Terminal and run `npm install` again.
+**Wrong Node version.** `npm install` warns `EBADENGINE Unsupported engine`, or `npm run dev` stops with
+`Node.js v20.20.2 is not supported by Astro!` (with your version number). Check with `node -v`: it must be `v22.23.4`
+or later. Install Node 24 as in step 1 (or run `nvm install` and `nvm use`), then open a new Terminal and run
+`npm install` again.
 
 **Port already in use.** If another preview is still running, `npm run dev` says
 `Port 4321 is in use, trying another one...` and uses the next free port (look for `Local http://localhost:4322/`).
@@ -197,6 +191,17 @@ again.
 
 **Push rejected.** `Updates were rejected because the remote contains work that you do not have locally` means the
 repository changed on GitHub (for example from another computer). Run `git pull`, then `git push`.
+
+---
+
+## Three rules for every file
+
+- **Indentation matters** in `.yml` files and in the front matter (the block between the two `---` lines at the top of
+  a `.md` file). Use two spaces, never tabs, and copy the indentation of the lines around you.
+- **Put text in quotes if it contains a colon followed by a space**, e.g. `title: "Topics: Data Science"`. Otherwise
+  the colon is read as the start of a new field.
+- **File names:** lowercase, no spaces; use `-` or `_` between words. For news posts and courses the file name becomes
+  the page address, so don't rename a file once the page is public.
 
 ---
 

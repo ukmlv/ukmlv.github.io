@@ -70,7 +70,10 @@ Each YAML file (and the front matter of `about.md`) starts with a comment header
 
 ## Known issues
 
-- `npm audit` reports a moderate advisory in `postcss-selector-parser` 6.0.10, pinned by `@tailwindcss/typography` 0.5.20 (the latest). It only runs at build time, on Tailwind's own selectors. Don't run `npm audit fix --force`: it downgrades typography to 0.5.4.
+- `npm audit` reports 8 moderate advisories (December 2026). Don't run `npm audit fix --force`: it downgrades `@tailwindcss/typography` to 0.5.4 and `astro-icon` to 1.1.0.
+  - `postcss-selector-parser` 6.0.10, pinned by `@tailwindcss/typography` 0.5.20 (the latest). Build time only, on Tailwind's own selectors.
+  - `css-what` (through `css-select`, `svgo`, `@iconify/tools`, `astro-icon`). Build time only, on the installed icon SVGs.
+  - `astro` itself: XSS through dynamic tag names built from user input (the site has none; `TeamMember`'s `PhotoLink` is `"a"` or `Fragment`), and an `@astrojs/node` image-endpoint issue (not used: the site is static). `npm audit fix` offers a newer Astro; upgrade deliberately, then check, build and compare screenshots.
 
 ## Development
 

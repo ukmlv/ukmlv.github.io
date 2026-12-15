@@ -14,9 +14,13 @@
   },
   "dependencies": {
     "@astrojs/sitemap": "3.7.4",
+    "@fontsource-variable/newsreader": "5.3.1",
+    "@iconify-json/lucide": "1.2.166",
+    "@iconify-json/simple-icons": "1.2.107",
     "@retorquere/bibtex-parser": "11.0.0",
     "@tailwindcss/vite": "^4.3.3",
     "astro": "^7.4.2",
+    "astro-icon": "1.2.0",
     "tailwindcss": "^4.3.3",
     "yaml": "^2.9.1"
   },
@@ -24,6 +28,7 @@
     "@astrojs/check": "^0.9.12",
     "@tailwindcss/typography": "^0.5.20",
     "@types/node": "^22.20.5",
+    "playwright-core": "1.66.0",
     "typescript": "^6.0.3"
   }
 }

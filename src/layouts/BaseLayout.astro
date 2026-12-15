@@ -1,5 +1,7 @@
 ---
+import { Icon } from "astro-icon/components";
 import "../styles/global.css";
+import Logo from "../components/Logo.astro";
 import { site } from "../utils/site";
 
 interface Props {
@@ -54,11 +56,35 @@ const currentPath = stripSlash(Astro.url.pathname);
 // The homepage is titled with the name alone; other pages are "Page · Name".
 const fullTitle = currentPath === "/" ? site.name : `${title} · ${site.name}`;
 const year = new Date().getFullYear();
+const isHome = currentPath === "/";
+
+// Footer icons (Iconify sets, inlined at build time), keyed like site.links.
+const linkIcons: Record<string, string> = {
+	telegram: "simple-icons:telegram",
+	orcid: "simple-icons:orcid",
+	google_scholar: "simple-icons:googlescholar",
+	x: "simple-icons:x",
+	threads: "simple-icons:threads",
+	lab: "lucide:flask-conical",
+};
 ---
 
 <html lang="en">
 	<head>
 		<meta charset="utf-8" />
+		<script is:inline>
+			// Day/night mode before first paint (no flash): the saved choice, else the system preference.
+			(() => {
+				let mode;
+				try {
+					mode = localStorage.getItem("mode");
+				} catch {}
+				if (mode !== "day" && mode !== "night") {
+					mode = matchMedia("(prefers-color-scheme: dark)").matches ? "night" : "day";
+				}
+				document.documentElement.dataset.mode = mode;
+			})();
+		</script>
 		<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 		<link rel="icon" href="/favicon.ico" sizes="any" />
 		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -80,86 +106,114 @@ const year = new Date().getFullYear();
 		{twitterHandle && <meta name="twitter:site" content={twitterHandle} />}
 
 		{
-			currentPath === "/" && (
+			isHome && (
 				<script type="application/ld+json" is:inline set:html={JSON.stringify(person).replace(/</g, "\\u003c")} />
 			)
 		}
-
 	</head>
 	<body class="flex min-h-screen flex-col bg-background text-ink">
-		<header class="border-b-2 border-accent">
-			<div class="mx-auto flex max-w-[960px] flex-wrap items-center justify-between gap-x-4 gap-y-3 px-6 py-4 sm:gap-x-8">
-				<a href="/" class="flex items-center gap-3 leading-tight">
-					<img src="/favicon.svg" alt="" aria-hidden="true" width="40" height="40" class="size-8 shrink-0 sm:size-10" />
-					<span class="text-[15px] font-semibold sm:text-[16px]">{site.name}</span>
-				</a>
+		<!-- DOM order: logo, nav, toggle. On phones the toggle moves up next to the logo and the nav wraps below. -->
+		<header class="mx-auto flex w-full max-w-column flex-wrap items-center gap-x-5 px-gutter pt-5">
+			<a href="/" class="order-1 -ml-1 inline-flex min-h-11 items-center gap-3 px-1" aria-label={isHome ? `${site.name}, home` : undefined}>
+				<Logo class="size-8" />
+				{!isHome && <span class="font-medium">{site.name}</span>}
+			</a>
 
-				<button
-					id="nav-toggle"
-					type="button"
-					class="rounded border border-line px-3 py-1 text-sm md:hidden"
-					aria-controls="site-nav"
-					aria-expanded="false"
-				>
-					Menu
-				</button>
+			<nav aria-label="Main" class="order-3 w-full sm:order-2 sm:ml-auto sm:w-auto">
+				<ul class="flex flex-wrap gap-x-5">
+					{
+						navLinks.map(({ href, label }) => {
+							const isCurrent = stripSlash(href) === currentPath;
+							return (
+								<li>
+									<a
+										href={href}
+										aria-current={isCurrent ? "page" : undefined}
+										class:list={[
+											"inline-flex min-h-11 items-center",
+											isCurrent
+												? "text-ink underline decoration-accent decoration-1 underline-offset-[6px]"
+												: "text-muted hover:text-ink",
+										]}
+									>
+										{label}
+									</a>
+								</li>
+							);
+						})
+					}
+				</ul>
+			</nav>
 
-				<nav id="site-nav" class="hidden w-full md:block md:w-auto" aria-label="Main">
-					<ul class="flex flex-col gap-2 md:flex-row md:gap-6">
-						{
-							navLinks.map(({ href, label }) => {
-								const isCurrent = stripSlash(href) === currentPath;
-								return (
-									<li>
-										<a
-											href={href}
-											aria-current={isCurrent ? "page" : undefined}
-											class:list={[
-												"inline-block border-b-2 pb-0.5",
-												isCurrent
-													? "border-accent text-accent"
-													: "border-transparent text-ink hover:text-accent",
-											]}
-										>
-											{label}
-										</a>
-									</li>
-								);
-							})
-						}
-					</ul>
-				</nav>
-			</div>
+			<button
+				id="mode-toggle"
+				type="button"
+				aria-label="Night mode"
+				aria-pressed="false"
+				hidden
+				class="order-2 -mr-2.5 ml-auto inline-flex size-11 items-center justify-center rounded-full text-muted hover:text-ink sm:order-3 sm:ml-0"
+			>
+				<Icon name="lucide:moon" class="mode-day-icon size-[18px]" aria-hidden="true" />
+				<Icon name="lucide:sun" class="mode-night-icon size-[18px]" aria-hidden="true" />
+			</button>
 		</header>
 
-		<main class="mx-auto w-full max-w-[960px] flex-1 px-6 py-10">
+		<main class="mx-auto w-full max-w-column flex-1 px-gutter pt-10 pb-16">
 			<slot />
 		</main>
 
-		<footer class="border-t border-line">
-			<div class="mx-auto max-w-[960px] px-6 py-8 text-center text-sm text-muted">
-				<ul class="flex flex-wrap justify-center gap-x-6 gap-y-2">
+		<footer class="mx-auto w-full max-w-column px-gutter">
+			<div class="border-t border-line py-6 text-center">
+				<ul class="flex flex-wrap justify-center gap-x-1">
 					{
-						site.links.map(({ label, url }) => (
+						site.links.map(({ key, label, url }) => (
 							<li>
-								<a href={url} class="hover:text-accent hover:underline" rel="me noopener">
-									{label}
+								<a
+									href={url}
+									aria-label={label}
+									title={label}
+									rel="me noopener"
+									class="inline-flex size-11 items-center justify-center rounded-full text-muted hover:text-accent"
+								>
+									<Icon name={linkIcons[key]} class="size-5" aria-hidden="true" />
 								</a>
 							</li>
 						))
 					}
 				</ul>
-				<p class="mt-4">© {year} {site.name}</p>
+				<p class="mt-2 text-sm text-muted">© {year} {site.name}</p>
 			</div>
 		</footer>
 
 		<script>
-			const toggle = document.getElementById("nav-toggle");
-			const nav = document.getElementById("site-nav");
-			toggle?.addEventListener("click", () => {
-				const open = toggle.getAttribute("aria-expanded") === "true";
-				toggle.setAttribute("aria-expanded", String(!open));
-				nav?.classList.toggle("hidden", open);
+			// Night toggle: the button stays hidden without JavaScript.
+			const root = document.documentElement;
+			const button = document.getElementById("mode-toggle");
+			const sync = () => button?.setAttribute("aria-pressed", String(root.dataset.mode === "night"));
+			const saved = () => {
+				try {
+					return localStorage.getItem("mode");
+				} catch {
+					return null;
+				}
+			};
+			if (button) {
+				button.hidden = false;
+				sync();
+				button.addEventListener("click", () => {
+					const mode = root.dataset.mode === "night" ? "day" : "night";
+					root.dataset.mode = mode;
+					try {
+						localStorage.setItem("mode", mode);
+					} catch {}
+					sync();
+				});
+			}
+			// Follow system changes until the visitor picks a mode.
+			matchMedia("(prefers-color-scheme: dark)").addEventListener("change", (e) => {
+				if (saved() === "day" || saved() === "night") return;
+				root.dataset.mode = e.matches ? "night" : "day";
+				sync();
 			});
 		</script>
 	</body>

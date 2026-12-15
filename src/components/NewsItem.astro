@@ -1,32 +1,34 @@
 ---
-import { render } from "astro:content";
 import { formatNewsDate, isFullPost, newsUrl, type NewsItem } from "../utils/news";
+import { typeset, typesetText } from "../utils/typography";
 
 interface Props {
 	item: NewsItem;
 }
 
 // One row of a news list: the date, then the title link (full posts) or the body (one-line items).
+// Two columns (date 104px, baseline-aligned) from the sm breakpoint; stacked on phones.
 const { item } = Astro.props;
 const full = isFullPost(item);
-const Content = full ? undefined : (await render(item)).Content;
+const body = full ? undefined : typeset(item.rendered?.html ?? "");
 ---
 
-<li class="grid gap-x-5 sm:grid-cols-[7rem_1fr]">
-	<time datetime={item.data.date.toISOString().slice(0, 10)} class="text-sm leading-6 text-muted">
+<li class="grid items-baseline gap-x-4 sm:grid-cols-[var(--spacing-label)_1fr]">
+	<time datetime={item.data.date.toISOString().slice(0, 10)} class="text-muted">
 		{formatNewsDate(item.data.date)}
 	</time>
 	{
 		full ? (
-			<a href={newsUrl(item)} class="font-medium hover:text-accent hover:underline">
-				{item.data.title}
-			</a>
+			<a
+				href={newsUrl(item)}
+				class="text-left text-pretty text-accent hover:text-accent-hover hover:underline"
+				set:html={typesetText(item.data.title!)}
+			/>
 		) : (
-			Content && (
-				<div class="[&_a]:text-accent [&_a:hover]:underline [&_p+p]:mt-2">
-					<Content />
-				</div>
-			)
+			<div
+				class="text-left text-pretty [&_a]:text-accent [&_a:hover]:text-accent-hover [&_a:hover]:underline [&_p+p]:mt-2"
+				set:html={body}
+			/>
 		)
 	}
 </li>

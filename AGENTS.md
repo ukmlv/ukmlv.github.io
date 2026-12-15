@@ -23,10 +23,10 @@ Each YAML file starts with a comment header that documents its fields. Keep that
 
 ## Pages and components
 
-- `src/layouts/BaseLayout.astro` holds the header, the mobile nav toggle, the main nav (marks the current page with `aria-current`) and the contact footer. Nav: About (/), Publications, Team, Teaching. Its `<head>` has the meta description, canonical URL, Open Graph/Twitter tags (`twitter:site` comes from `social.x` in site.yml), the optional Google verification tag and, on the homepage, `Person` JSON-LD. Props: `title`, `description` (default from site.yml), `image`/`imageAlt` (default `public/og-default.png`), `type` (`article` for news posts) and `noindex`.
+- `src/layouts/BaseLayout.astro` holds the top bar (`Logo` alone on the home page, logo + name elsewhere; nav About, Publications, Team, Teaching, marking the current page with `aria-current`; the day/night toggle) and the footer (profile icons from `site.links`, copyright). A small inline script in `<head>` sets `data-mode` on `<html>` before first paint (saved choice in `localStorage` key `mode`, else the system preference). On phones the toggle sits next to the logo and the nav wraps below. Its `<head>` has the meta description, canonical URL, Open Graph/Twitter tags (`twitter:site` comes from `social.x` in site.yml), the optional Google verification tag and, on the homepage, `Person` JSON-LD. Props: `title`, `description` (default from site.yml), `image`/`imageAlt` (default `public/og-default.png`), `type` (`article` for news posts) and `noindex`.
 - Every page passes a one-sentence `description`. News posts use the first sentence of the body (`newsSummary` in `src/utils/news.ts`), and course pages use their `description` field.
 - `src/pages/404.astro` is the GitHub Pages 404 page (`noindex`, no canonical): links to the main pages and a search form that submits `q` to /publications/.
-- `src/pages/index.astro` shows the name (h1), tagline and portrait, the bio from `src/content/about.md`, and the latest `news_count` news items (`NewsItem`, via `src/utils/news.ts`) with a link to /news/.
+- `src/pages/index.astro` shows the name (h1), tagline and portrait, the bio from `src/content/about.md`, and the latest `news_count` news items (`NewsItem`, via `src/utils/news.ts`) with a link to /news/. Bio, tagline and news text go through `typeset`/`typesetInline`/`typesetText` (`src/utils/typography.ts`) at build time: the last two words of each paragraph are bound with a non-breaking space, and en-dash compounds ("UW–Madison", "2010–2011") are kept on one line.
 - `src/pages/team.astro` shows `TeamCard`s grouped by role, student researchers and alumni. Under Alumni, Former Student Researchers and Visitors are compact tables that become stacked rows on phones; each is hidden when empty.
 - `src/pages/publications.astro` lists papers (`PaperEntry`) as Preprints and Published by year. It has a type filter and a search box that syncs `?q=` and `?type=` to the URL; `|` in `q` means OR.
 - `src/pages/news.astro` (grouped by year) and `src/pages/news/[...slug].astro` (full posts).
@@ -34,13 +34,15 @@ Each YAML file starts with a comment header that documents its fields. Keep that
 
 ## Design conventions
 
-`DESIGN.md` is the design brief and wins over anything here. Until the restyle step, the code still uses the lab site's styles and theme variables in `src/styles/global.css`.
+`DESIGN.md` is the design brief and wins over anything here. The shell (`BaseLayout`) and the home page follow it; Publications, Team, Teaching and News still have the lab site's internals and get the new tokens only.
 
-- Use theme variables from `src/styles/global.css` (`text-accent`, `border-line`, …). Don't hard-code hex values in components.
-- Each page has one `h1`.
-- Accessibility patterns:
-  - **Photo links** (`TeamCard`): the photo links to the same URL as the name, with `tabindex="-1"` and `aria-hidden` so it isn't announced twice.
-  - Toggle buttons use `aria-expanded` and `aria-controls`. Decorative icons get `aria-hidden`.
+- Every color, font and size is a token in `src/styles/global.css` (`@theme`): colors (`text-accent`, `hover:text-accent-hover`, `border-line`, …), `--font-body` (the one line to change the typeface), `text-body`/`text-title`/`text-heading`, `max-w-column` (820px), `px-gutter` (28px), `--spacing-label` (the 104px date/venue column), `size-portrait`, and the `bio:` breakpoint (560px). Night values override the same variables under `[data-mode="night"]`. Don't hard-code hex values in components.
+- `--color-gold` (award text in `PaperEntry`) is not in DESIGN.md; it stays until the Publications page is reworked.
+- Newsreader is self-hosted from `@fontsource-variable/newsreader` (opsz axis). Use weights 400 and 500 only (`font-medium` for emphasis); `b`, `strong`, `th` and `.prose` headings are capped at 500 in global.css, and `font-synthesis-weight` is off.
+- Icons: `<Icon name="set:name" />` from `astro-icon`, inlined at build time from the installed `@iconify-json/simple-icons` and `@iconify-json/lucide` sets (`src/icons/` holds local SVGs, if any). No icon fonts, no CDNs.
+- The logo is `src/components/Logo.astro` (ikat diamond, `fill-accent`/`fill-ink`/`fill-background`); the icon scripts read its rectangles, so edit it there only.
+- Each page has one `h1`. Interactive targets in the top bar and footer are at least 44px (`min-h-11`/`size-11`), icon-only links and buttons have an `aria-label`, decorative icons get `aria-hidden`, and `:focus-visible` shows an accent outline.
+- **Photo links** (`TeamCard`): the photo links to the same URL as the name, with `tabindex="-1"` and `aria-hidden` so it isn't announced twice.
 - Team photos are static files served from `public/images/team/`. Images in `src/assets/` go through `astro:assets` (`Picture`/`getImage`, AVIF/WebP).
 
 ## Rules
@@ -58,7 +60,8 @@ Each YAML file starts with a comment header that documents its fields. Keep that
 - Before finishing, run `npm run check` (0 errors, warnings and hints) and `npm run build`, and check that both pass.
 - `@types/node` is pinned to the Node 22 line to match `engines`; keep it in step if the minimum Node version changes.
 - `@astrojs/sitemap` (pinned exactly) writes `sitemap-index.xml` from `site` in `astro.config.mjs`; `public/robots.txt` points to it, so update both if the domain changes.
-- `public/og-default.png` is generated by `node scripts/make-og-image.mjs` (sharp; name and affiliation from site.yml, colors from global.css). Regenerate and commit it when those change.
+- Icons and link preview: `node scripts/make-icons.mjs` writes `public/favicon.svg`, `favicon.ico`, `apple-touch-icon.png` and `icon-512.png` (sharp), and `node scripts/make-og-image.mjs` writes `public/og-default.png` (rendered in the installed Google Chrome via `playwright-core`, so it uses Newsreader; set `CHROME_PATH` for another Chromium). Both take the diamond from `Logo.astro` and the day colors from global.css (`scripts/logo.mjs`). Regenerate and commit them when the logo, colors, name or affiliation change.
+- Screenshots: with a server running (`npm run dev`, or `npm run build && npm run preview`), `node scripts/screenshots.mjs [base URL]` saves the home and publications pages in day and night at 1280 and 390 px to `.screenshots/` (git-ignored). It also reports requests to other hosts, text heavier than 500, horizontal overflow, and whether Newsreader loaded, and exits with 1 if anything is wrong.
 
 ## Known issues
 

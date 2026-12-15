@@ -42,7 +42,7 @@ const venueOf = (p: Paper) => (p.abbr ? venues.get(p.abbr) : undefined);
 	title="Publications"
 	description="Journal articles, conference papers, preprints, and theses by Ulugbek S. Kamilov, searchable by title, author, venue, and year."
 >
-	<h1 class="mb-4 text-3xl font-semibold">Publications</h1>
+	<h1 class="mb-4 text-3xl font-medium">Publications</h1>
 	<p>
 		For a complete list, see <a href={site.google_scholar} class="text-accent hover:underline">Google Scholar</a>.
 	</p>
@@ -93,7 +93,7 @@ const venueOf = (p: Paper) => (p.abbr ? venues.get(p.abbr) : undefined);
 	{
 		preprints.length > 0 && (
 			<section data-pub-group class="mt-10">
-				<h2 class="mb-6 border-b border-line pb-2 text-xl font-semibold">Preprints</h2>
+				<h2 class="mb-6 border-b border-line pb-2 text-xl font-medium">Preprints</h2>
 				<ul class="space-y-7">
 					{preprints.map(({ paper, category }) => (
 						<PaperEntry paper={paper} category={category} venue={venueOf(paper)} />
@@ -106,10 +106,10 @@ const venueOf = (p: Paper) => (p.abbr ? venues.get(p.abbr) : undefined);
 	{
 		published.length > 0 && (
 			<section data-pub-group class="mt-12">
-				<h2 class="mb-6 border-b border-line pb-2 text-xl font-semibold">Published</h2>
+				<h2 class="mb-6 border-b border-line pb-2 text-xl font-medium">Published</h2>
 				{years.map((year) => (
 					<div data-pub-group class="mt-8 first-of-type:mt-0">
-						<h3 class="mb-5 text-lg font-semibold">{year}</h3>
+						<h3 class="mb-5 text-lg font-medium">{year}</h3>
 						<ul class="space-y-7">
 							{published
 								.filter((e) => e.paper.year === year)
@@ -126,7 +126,7 @@ const venueOf = (p: Paper) => (p.abbr ? venues.get(p.abbr) : undefined);
 	{
 		theses.length > 0 && (
 			<section data-pub-group class="mt-12">
-				<h2 class="mb-6 border-b border-line pb-2 text-xl font-semibold">Theses</h2>
+				<h2 class="mb-6 border-b border-line pb-2 text-xl font-medium">Theses</h2>
 				<ul class="space-y-7">
 					{theses.map(({ paper, category }) => (
 						<PaperEntry paper={paper} category={category} venue={venueOf(paper)} />

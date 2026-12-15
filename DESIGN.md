@@ -42,13 +42,16 @@ Follow it for every visual change. If a request conflicts with it, ask before de
 
 ## Typography
 
-- Typeface: IBM Plex Sans for everything (weights 400, 500, 600), self-hosted
-  (Fontsource), no requests to Google. Fallback: `system-ui, sans-serif`.
-  Keep the family in a single token: Newsreader at 16px body is the alternative
-  still under consideration, and switching must be a one-line change.
-- Body: 14.5px, line-height 1.65, lining tabular numerals.
-- Name (home page h1) and page titles: 30px, weight 600, line-height 1.2.
-- Section headings (h2): 21px, weight 600.
+- Typeface: Newsreader for everything (weights 400 and 500), self-hosted
+  (Fontsource, variable font with its optical-size axis), no requests to Google.
+  Fallback: `Georgia, serif`.
+  Keep the family in a single token so switching is a one-line change
+  (IBM Plex Sans at 14.5px body was the alternative considered).
+- Body: 16px, line-height 1.65, lining tabular numerals.
+- Name (home page h1) and page titles: 31px, weight 500, line-height 1.2.
+- Section headings (h2): 22px, weight 500.
+- Emphasis within text (paper titles, the name next to the logo): weight 500.
+  Do not use weights above 500.
 - Tagline under the name: body size, muted.
 
 ## Home page

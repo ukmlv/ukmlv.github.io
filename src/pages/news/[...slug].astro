@@ -19,7 +19,7 @@ const { Content } = await render(item);
 	<a href="/news/" class="text-sm text-accent hover:underline">← All news</a>
 
 	<article class="mt-6">
-		<h1 class="text-3xl leading-tight font-semibold">{item.data.title}</h1>
+		<h1 class="text-3xl leading-tight font-medium">{item.data.title}</h1>
 		<time datetime={item.data.date.toISOString().slice(0, 10)} class="mt-2 block text-sm text-muted">
 			{formatNewsDate(item.data.date)}
 		</time>

@@ -1,45 +1,49 @@
 ---
-import { getEntry, render } from "astro:content";
+import { getEntry } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import NewsItem from "../components/NewsItem.astro";
 import { getRecentNews } from "../utils/news";
 import { inlineMarkdown } from "../utils/inline-markdown";
+import { typeset, typesetInline } from "../utils/typography";
 import { site } from "../utils/site";
 
 const about = await getEntry("about", "about");
 if (!about) throw new Error("src/content/about.md is missing");
-const { Content: Bio } = await render(about);
+const bio = typeset(about.rendered?.html ?? "");
 const { tagline, news_count } = about.data;
 
 const news = await getRecentNews(news_count);
-
-const headingClass = "mb-6 border-b border-line pb-2 text-xl font-semibold";
 ---
 
 <BaseLayout title="About">
-	<header class="flex flex-col-reverse gap-6 sm:flex-row sm:items-center sm:justify-between">
+	<header class="flex flex-col-reverse gap-5 sm:flex-row sm:items-center sm:justify-between sm:gap-8">
 		<div>
-			<h1 class="text-3xl font-semibold">{site.name}</h1>
-			<p class="mt-2 text-muted [&_a]:text-accent [&_a:hover]:underline" set:html={inlineMarkdown(tagline)} />
+			<h1 class="text-title font-medium">{site.name}</h1>
+			<p
+				class="mt-1.5 text-pretty text-muted [&_a]:text-accent [&_a:hover]:text-accent-hover [&_a:hover]:underline"
+				set:html={typesetInline(inlineMarkdown(tagline))}
+			/>
 		</div>
 		<img
 			src="/assets/img/kamilov.jpg"
 			alt={`Portrait of ${site.name}`}
 			width="250"
 			height="250"
-			class="size-26 shrink-0 rounded-full object-cover"
+			class="size-portrait shrink-0 rounded-full object-cover"
 		/>
 	</header>
 
-	<section class="mt-8 space-y-4 leading-relaxed [&_a]:text-accent [&_a:hover]:underline" aria-label="Biography">
-		<Bio />
-	</section>
+	<section
+		class="bio mt-8 space-y-4 text-left text-pretty hyphens-auto bio:text-justify [&_a]:text-accent [&_a:hover]:text-accent-hover [&_a:hover]:underline"
+		aria-label="Biography"
+		set:html={bio}
+	/>
 
-	<section class="mt-14">
-		<h2 class={headingClass}>News</h2>
-		<ul class="space-y-3">
+	<section class="mt-12">
+		<h2 class="mb-4 text-heading font-medium">News</h2>
+		<ul class="space-y-2.5">
 			{news.map((item) => <NewsItem item={item} />)}
 		</ul>
-		<a href="/news/" class="mt-6 inline-block text-accent hover:underline">All news →</a>
+		<p class="mt-5"><a href="/news/" class="text-accent hover:text-accent-hover hover:underline">All news →</a></p>
 	</section>
 </BaseLayout>

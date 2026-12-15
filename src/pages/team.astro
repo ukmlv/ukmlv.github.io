@@ -59,12 +59,12 @@ const alumniSections = [
 	title="Team"
 	description="Meet the people of the Computational Imaging Group at UW–Madison: Prof. Ulugbek Kamilov, postdocs, PhD students, student researchers, and alumni."
 >
-	<h1 class="mb-4 text-3xl font-semibold">Team</h1>
+	<h1 class="mb-4 text-3xl font-medium">Team</h1>
 
 	{
 		currentSections.map(({ title, people, fullWidth }) => (
 			<section class="mt-10">
-				<h2 class="mb-6 border-b border-line pb-2 text-xl font-semibold">{title}</h2>
+				<h2 class="mb-6 border-b border-line pb-2 text-xl font-medium">{title}</h2>
 				<div class:list={["grid gap-8", !fullWidth && "sm:grid-cols-2"]}>
 					{people.map((member) => (
 						<TeamCard member={member} />
@@ -77,11 +77,11 @@ const alumniSections = [
 	{
 		currentStudents.length > 0 && (
 			<section class="mt-10">
-				<h2 class="mb-6 border-b border-line pb-2 text-xl font-semibold">Student Researchers</h2>
+				<h2 class="mb-6 border-b border-line pb-2 text-xl font-medium">Student Researchers</h2>
 				<ul class="grid gap-x-8 gap-y-5 sm:grid-cols-2">
 					{currentStudents.map((s) => (
 						<li>
-							<h3 class="font-semibold">
+							<h3 class="font-medium">
 								{s.website ? (
 									<a href={s.website} class="hover:text-accent hover:underline">
 										{s.name}
@@ -119,10 +119,10 @@ const alumniSections = [
 	{
 		(alumniSections.length > 0 || formerStudents.length > 0 || sortedVisitors.length > 0) && (
 			<section class="mt-14">
-				<h2 class="mb-6 border-b border-line pb-2 text-xl font-semibold">Alumni</h2>
+				<h2 class="mb-6 border-b border-line pb-2 text-xl font-medium">Alumni</h2>
 				{alumniSections.map(({ title, people }) => (
 					<div class="mt-8 first:mt-0">
-						<h3 class="mb-6 text-sm font-semibold tracking-wide text-muted uppercase">{title}</h3>
+						<h3 class="mb-6 text-sm font-medium tracking-wide text-muted uppercase">{title}</h3>
 						<div class="grid gap-8 sm:grid-cols-2">
 							{people.map((member) => (
 								<TeamCard member={member} />
@@ -132,17 +132,17 @@ const alumniSections = [
 				))}
 				{formerStudents.length > 0 && (
 					<div class="mt-8 first:mt-0" data-collapsible>
-						<h3 class="mb-6 text-sm font-semibold tracking-wide text-muted uppercase" data-collapsible-heading>
+						<h3 class="mb-6 text-sm font-medium tracking-wide text-muted uppercase" data-collapsible-heading>
 							Former Student Researchers
 						</h3>
 						<table class="block w-full text-sm sm:table">
 							<thead class="hidden sm:table-header-group">
 								<tr class="border-b border-line text-left">
-									<th class="py-2 pr-4 font-semibold">Name</th>
-									<th class="py-2 pr-4 font-semibold">Program</th>
-									<th class="py-2 pr-4 font-semibold">Term</th>
-									<th class="py-2 pr-4 font-semibold">Project</th>
-									<th class="py-2 font-semibold">Mentor</th>
+									<th class="py-2 pr-4 font-medium">Name</th>
+									<th class="py-2 pr-4 font-medium">Program</th>
+									<th class="py-2 pr-4 font-medium">Term</th>
+									<th class="py-2 pr-4 font-medium">Project</th>
+									<th class="py-2 font-medium">Mentor</th>
 								</tr>
 							</thead>
 							<tbody id="former-students-rows" class="block sm:table-row-group">
@@ -152,7 +152,7 @@ const alumniSections = [
 											class="block border-b border-line py-3 align-top sm:table-row sm:py-0"
 											data-overflow={i >= ROW_LIMIT ? "" : undefined}
 										>
-											<td class="block font-semibold sm:table-cell sm:py-2 sm:pr-4">
+											<td class="block font-medium sm:table-cell sm:py-2 sm:pr-4">
 												{s.website ? (
 													<a href={s.website} class="hover:text-accent hover:underline">
 														{s.name}
@@ -218,16 +218,16 @@ const alumniSections = [
 				)}
 				{sortedVisitors.length > 0 && (
 					<div class="mt-8 first:mt-0" data-collapsible>
-						<h3 class="mb-6 text-sm font-semibold tracking-wide text-muted uppercase" data-collapsible-heading>
+						<h3 class="mb-6 text-sm font-medium tracking-wide text-muted uppercase" data-collapsible-heading>
 							Visitors
 						</h3>
 						<table class="block w-full text-sm sm:table">
 							<thead class="hidden sm:table-header-group">
 								<tr class="border-b border-line text-left">
-									<th class="py-2 pr-4 font-semibold">Name</th>
-									<th class="py-2 pr-4 font-semibold">Type</th>
-									<th class="py-2 pr-4 font-semibold">Affiliation</th>
-									<th class="py-2 font-semibold">Year</th>
+									<th class="py-2 pr-4 font-medium">Name</th>
+									<th class="py-2 pr-4 font-medium">Type</th>
+									<th class="py-2 pr-4 font-medium">Affiliation</th>
+									<th class="py-2 font-medium">Year</th>
 								</tr>
 							</thead>
 							<tbody id="visitors-rows" class="block sm:table-row-group">
@@ -236,7 +236,7 @@ const alumniSections = [
 										class="block border-b border-line py-3 align-top sm:table-row sm:py-0"
 										data-overflow={i >= ROW_LIMIT ? "" : undefined}
 									>
-										<td class="block font-semibold sm:table-cell sm:py-2 sm:pr-4">
+										<td class="block font-medium sm:table-cell sm:py-2 sm:pr-4">
 											{v.website ? (
 												<a href={v.website} class="hover:text-accent hover:underline">
 													{v.name}

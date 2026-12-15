@@ -1,13 +1,94 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 
+/* Newsreader, self-hosted from Fontsource: variable weight and optical size (opsz).
+   Only weights 400 and 500 are used (see DESIGN.md). */
+@import "@fontsource-variable/newsreader/opsz.css";
+@import "@fontsource-variable/newsreader/opsz-italic.css";
+
+/* Design tokens (DESIGN.md). Every color, font and size lives here.
+   Day values; night values override the same variables below. */
 @theme {
+	/* Colors */
 	--color-background: #ffffff;
-	--color-ink: #1a1a1a;
-	--color-muted: #6b6b6b;
-	--color-surface: #f7f7f7;
-	--color-line: #e5e5e5;
-	--color-accent: #9b0000;
+	--color-ink: #20222f;
+	--color-muted: #666672;
+	--color-accent: #b3263a;
+	--color-accent-hover: #8e1d2d;
+	--color-line: #e6e6ea;
+	--color-surface: #f7f7f9;
+	/* Not in DESIGN.md: award text on /publications/ (PaperEntry). Kept until that page is reworked. */
 	--color-gold: #8b6508;
-	--color-green: #2e7d32;
+
+	/* Typeface: change this one line to switch the whole site. */
+	--font-body: "Newsreader Variable", Georgia, serif;
+	--default-font-family: var(--font-body);
+
+	/* Type sizes (text-body, text-title, text-heading) */
+	--text-body: 16px;
+	--text-body--line-height: 1.65;
+	--text-title: 31px;
+	--text-title--line-height: 1.2;
+	--text-heading: 22px;
+	--text-heading--line-height: 1.3;
+
+	/* Layout: reading column (max-w-column), side padding (px-gutter),
+	   date/venue column of two-column rows (w-label), portrait (size-portrait) */
+	--container-column: 820px;
+	--spacing-gutter: 28px;
+	--spacing-label: 104px;
+	--spacing-portrait: 104px;
+
+	/* From this width up the bio is justified (bio: variant); below it, left-aligned. */
+	--breakpoint-bio: 560px;
+}
+
+@layer base {
+	[data-mode="night"] {
+		--color-background: #14162a;
+		--color-ink: #f1eadf;
+		--color-muted: #a9a6b8;
+		--color-accent: #f0768a;
+		--color-accent-hover: #f7a3b1;
+		--color-line: #2b2e47;
+		--color-surface: #0f1122;
+		--color-gold: #e9b95a;
+		color-scheme: dark;
+	}
+
+	html {
+		font-size: var(--text-body);
+		line-height: var(--text-body--line-height);
+		font-variant-numeric: lining-nums tabular-nums;
+		/* Never fake a heavier weight than the font provides. */
+		font-synthesis-weight: none;
+	}
+
+	/* No weight above 500 anywhere. */
+	b,
+	strong,
+	th {
+		font-weight: 500;
+	}
+
+	/* Night toggle: the moon in day mode, the sun in night mode. */
+	[data-mode="night"] .mode-day-icon,
+	:root:not([data-mode="night"]) .mode-night-icon {
+		display: none;
+	}
+
+	:focus-visible {
+		outline: 2px solid var(--color-accent);
+		outline-offset: 2px;
+	}
+}
+
+/* @tailwindcss/typography uses 600–800 for headings and bold text; cap them at 500. */
+.prose :where(h1, h2, h3, h4, h5, h6, strong, b, th, thead th, dt, a, blockquote) {
+	font-weight: 500;
+}
+
+/* The bio content wraps link text in <b>; keep its links at normal weight. */
+.bio a :where(b, strong) {
+	font-weight: inherit;
 }

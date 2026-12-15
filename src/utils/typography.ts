@@ -1,0 +1,54 @@
+// "No hanging words" (DESIGN.md): bind the last two words of a paragraph with a
+// non-breaking space so a line never holds a single word. Used with text-wrap: pretty.
+
+const NBSP = " ";
+
+// Rendered HTML: does the same inside every <p> and <li>, looking only at text
+// (never inside tags or attributes), so a link at the end is handled too.
+export function bindLastWordsHtml(html: string) {
+	return html.replace(/(<(p|li)(?:\s[^>]*)?>)([\s\S]*?)(<\/\2>)/g, (_, open, _tag, inner: string, close) => {
+		const parts = inner.split(/(<[^>]*>)/);
+		let seenWord = false;
+		for (let i = parts.length - 1; i >= 0; i--) {
+			if (parts[i].startsWith("<")) continue;
+			const text = parts[i];
+			for (let j = text.length - 1; j >= 0; j--) {
+				if (!/\s/.test(text[j])) {
+					seenWord = true;
+				} else if (seenWord) {
+					let start = j;
+					while (start > 0 && /\s/.test(text[start - 1])) start--;
+					// Only bind when a word (possibly ending inside an earlier tag) precedes the space.
+					const before = parts.slice(0, i).filter((p) => !p.startsWith("<")).join("") + text.slice(0, start);
+					if (!/\S$/.test(before)) break;
+					parts[i] = text.slice(0, start) + NBSP + text.slice(j + 1);
+					return open + parts.join("") + close;
+				}
+			}
+		}
+		return open + inner + close;
+	});
+}
+
+// Browsers may break a line after an en dash, which can leave "Madison." or "2011," alone
+// on the last line. Keep dash compounds ("UW–Madison", "2010–2011") together by wrapping
+// them in a no-wrap span; only text is changed, never tags or attributes.
+const DASH_COMPOUND = /[\p{L}\p{N}]+(?:–[\p{L}\p{N}]+)+/gu;
+
+export function keepDashCompounds(html: string) {
+	return html
+		.split(/(<[^>]*>)/)
+		.map((part) => (part.startsWith("<") ? part : part.replace(DASH_COMPOUND, '<span class="whitespace-nowrap">$&</span>')))
+		.join("");
+}
+
+// All of the above for rendered Markdown (paragraphs and list items).
+export const typeset = (html: string) => bindLastWordsHtml(keepDashCompounds(html));
+
+// The same for a one-line HTML fragment, such as the tagline or a news title.
+export const typesetInline = (html: string) => typeset(`<p>${html}</p>`).slice(3, -4);
+
+const escapeHtml = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+// Plain text (e.g. a title from front matter) as typeset HTML.
+export const typesetText = (text: string) => typesetInline(escapeHtml(text));

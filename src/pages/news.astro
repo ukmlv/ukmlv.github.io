@@ -11,12 +11,12 @@ const years = [...new Set(items.map((item) => item.data.date.getUTCFullYear()))]
 	title="News"
 	description="News from Ulugbek S. Kamilov: accepted papers, awards, talks, grants, and other milestones."
 >
-	<h1 class="mb-4 text-3xl font-semibold">News</h1>
+	<h1 class="mb-4 text-3xl font-medium">News</h1>
 
 	{
 		years.map((year) => (
 			<section class="mt-10">
-				<h2 class="mb-4 border-b border-line pb-2 text-xl font-semibold">{year}</h2>
+				<h2 class="mb-4 border-b border-line pb-2 text-xl font-medium">{year}</h2>
 				<ul class="space-y-3">
 					{items
 						.filter((item) => item.data.date.getUTCFullYear() === year)

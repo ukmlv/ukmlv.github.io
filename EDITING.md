@@ -526,8 +526,10 @@ After changing `name` or `affiliation`, regenerate the link-preview image: `npm 
 
 All colors are in `src/styles/global.css`.
 
-1. Day colors are in the `@theme { … }` block at the top (`--color-accent: #b3263a;` and so on). Night colors are
+1. Day colors are in the `@theme { … }` block at the top (`--color-accent: #1d4e9e;` and so on). Night colors are
    in the `[data-mode="night"] { … }` block below it, with the same names.
+   `accent` (cobalt) colors links and interactive states; `highlight` (pomegranate) is used only for the logo's
+   outer shape and the selective-conference venue tab.
 2. Change the value in both blocks if needed, then save. The preview updates immediately.
 3. Keep text readable. Text colors need a contrast of at least 4.5:1 against the background (check at
    <https://webaim.org/resources/contrastchecker/>), and `--color-line-strong` at least 3:1.
@@ -547,21 +549,23 @@ night mode keeps working.
 
 ## Change the font
 
-The body font is Newsreader, installed from [Fontsource](https://fontsource.org) so that the site loads no fonts from
+The body font is Source Serif 4, installed from [Fontsource](https://fontsource.org) so that the site loads no fonts from
 other servers.
 
 1. Find the font on <https://fontsource.org> and install it, e.g. for a variable font:
    ```sh
-   npm install @fontsource-variable/source-serif-4
+   npm install @fontsource-variable/newsreader
    ```
-2. In `src/styles/global.css`, replace the two `@import "@fontsource-variable/newsreader/…"` lines at the top with
+2. In `src/styles/global.css`, replace the two `@import "@fontsource-variable/source-serif-4/…"` lines at the top with
    the import shown on the font's Fontsource page (include the italic file if there is one).
 3. In the same file, change the first name in `--font-body` to the font's name as Fontsource gives it, e.g.
-   `--font-body: "Source Serif 4 Variable", Georgia, serif;`.
-4. In `scripts/make-og-image.mjs`, point the `font` file and every `"Newsreader Variable"` at the new font, then run
-   `npm run og-image`.
+   `--font-body: "Newsreader Variable", Georgia, serif;`. Adjust `--text-body`, `--text-title` and
+   `--text-heading` if the new font looks larger or smaller.
+4. In `scripts/make-og-image.mjs`, set `FONT_FILE` to the new font's upright file (look in
+   `node_modules/@fontsource-variable/<name>/files/` for one ending in `latin-opsz-normal.woff2` or
+   `latin-wght-normal.woff2`), then run `npm run og-image`. The script reads the family name from `--font-body`.
 5. Preview every page. The site uses only weights 400 and 500.
-6. Once nothing uses the old font, remove it: `npm uninstall @fontsource-variable/newsreader`.
+6. Once nothing uses the old font, remove it: `npm uninstall @fontsource-variable/source-serif-4`.
 
 The monospace font for buttons and tags (IBM Plex Mono) is set the same way, through `--font-mono`.
 
@@ -573,12 +577,14 @@ In `src/styles/global.css`, in the `@theme { … }` block:
 
 | What                                         | Line                         |
 | -------------------------------------------- | ---------------------------- |
-| Width of the text column                     | `--container-column: 820px;` |
+| Width of the text column                     | `--container-column: 890px;` |
 | Space at the left and right edges            | `--spacing-gutter: 28px;`    |
 | Width of the date/term/venue column in lists | `--spacing-label: 104px;`    |
 | Size of the home page portrait               | `--spacing-portrait: 104px;` |
 
 Change the number, save, and check the pages at full width and in a narrow window. Update `DESIGN.md` to match.
+The column is 890px so that the seven filter pills on /publications/ fit on one row in a 1280px-wide window; a
+narrower column makes them wrap onto two rows.
 
 ---
 

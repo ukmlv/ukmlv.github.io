@@ -1,6 +1,6 @@
 ---
 // The ikat diamond logo (DESIGN.md), used in the top bar (BaseLayout.astro): outer rows
-// in accent, middle in ink, core in background, so it follows the day/night colors.
+// in highlight (pomegranate), middle in ink, core in background, so it follows the day/night colors.
 // Decorative: the surrounding link carries the name.
 // This file is the only copy of the shape: scripts/logo.mjs reads the <rect>s below to
 // draw the favicons and the link-preview image (npm run icons, npm run og-image).
@@ -17,7 +17,7 @@ const { class: className = "size-8" } = Astro.props;
 	focusable="false"
 	class:list={["shrink-0", className]}
 >
-	<g class="fill-accent">
+	<g class="fill-highlight">
 		<rect x="37" y="10" width="8" height="6" />
 		<rect x="29" y="16" width="20" height="6" />
 		<rect x="25" y="22" width="32" height="6" />

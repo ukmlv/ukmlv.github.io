@@ -6,7 +6,9 @@ Follow it for every visual change. If a request conflicts with it, ask before de
 ## Principles
 
 - Compact, single column, with generous whitespace. Everything on a page in one scroll.
-- One text typeface, plus a monospace for buttons and tags; one accent color.
+- One text typeface, plus a monospace for buttons and tags; one accent color (cobalt
+  blue, after Uzbek tilework) for links and interactive states. Pomegranate is a second,
+  rare color, used only in the logo and the selective-conference venue tab.
   The only decoration is the ikat diamond logo.
 - No decorative pattern bands, hero sections, call-to-action buttons, or cards.
 - Easy to edit: every color, font, and size is a named token in one place
@@ -14,7 +16,10 @@ Follow it for every visual change. If a request conflicts with it, ask before de
 
 ## Layout
 
-- Reading column: max-width 820px, side padding 28px.
+- Reading column: max-width 890px, side padding 28px. The width is the narrowest
+  (in 10px steps from 820px) at which the seven filter pills on Publications fit on one
+  row in a 1280px-wide window. With the full label "Selective conference" they did not fit
+  even at 900px, so that pill shows "Selective conf." (screen readers hear the full label).
 - Top bar: logo at the left, nav at the right (About, Publications, Team, Teaching, CV),
   then the day/night toggle (moon/sun icon button). No border under the top bar.
 - Home page: the logo stands alone. Every other page: the logo is followed by
@@ -26,35 +31,45 @@ Follow it for every visual change. If a request conflicts with it, ask before de
 
 ## Color tokens
 
-| Token        | Day       | Night     | Use                        |
-| ------------ | --------- | --------- | -------------------------- |
-| background   | `#FFFFFF` | `#14162A` | page                       |
-| ink          | `#20222F` | `#F1EADF` | text                       |
-| muted        | `#666672` | `#A9A6B8` | dates, authors, captions   |
-| accent       | `#B3263A` | `#F0768A` | links, current nav, focus  |
-| accent-hover | `#8E1D2D` | `#F7A3B1` | link hover                 |
-| line         | `#E6E6EA` | `#2B2E47` | hairlines, dividers        |
-| line-strong  | `#94949E` | `#626278` | outlines of controls (3:1) |
-| surface      | `#F7F7F9` | `#0F1122` | rare panel backgrounds     |
-| gold         | `#8B6508` | `#E9B95A` | award text                 |
+Palette "Cobalt with pomegranate".
+
+| Token        | Day       | Night     | Use                                                          |
+| ------------ | --------- | --------- | ------------------------------------------------------------ |
+| background   | `#FFFFFF` | `#10172A` | page                                                         |
+| ink          | `#1A2233` | `#EEE9DF` | text                                                         |
+| muted        | `#5F6675` | `#A0A8B8` | dates, authors, captions                                     |
+| accent       | `#1D4E9E` | `#7FB0F5` | cobalt: links, link hover, current-nav underline, focus      |
+| accent-hover | `#163C7A` | `#A9CBFA` | link hover                                                   |
+| highlight    | `#B3263A` | `#F0768A` | pomegranate: logo outer shape, selective-conference tab only |
+| line         | `#E4E7EC` | `#262E45` | hairlines, dividers                                          |
+| line-strong  | `#9095A1` | `#5C6477` | outlines of controls (3:1)                                   |
+| surface      | `#F6F7F9` | `#0B1120` | rare panel backgrounds                                       |
+| gold         | `#8B6508` | `#E9B95A` | award text                                                   |
+
+- line-strong is the lightest value on the line→muted scale that reaches 3:1 against
+  the background.
+- highlight (pomegranate) is used in exactly two places: the outer shape of the logo
+  and the selective-conference venue tab. Nowhere else.
 
 - Night mode is a full theme, switched by `data-mode="night"` on `<html>`.
   Default to the system preference; the toggle overrides it and the choice is remembered.
 - Links: accent color, no underline; underline on hover.
-  Exception: thesis titles on the Team page are in ink italics (linked or not), and
-  turn accent with an underline on hover or focus when they are links. Names stay in accent.
+  Exception: thesis titles on the Team page are in ink italics (linked or not), without an
+  underline. A linked title is followed by a small muted "↗" (hidden from screen readers),
+  and turns accent with an underline on hover or focus. Names stay in accent.
 - Body text and link text must keep a contrast ratio of at least 4.5:1 in both modes.
 
 ## Typography
 
-- Typeface: Newsreader for all text (weights 400 and 500), self-hosted
-  (Fontsource, variable font with its optical-size axis), no requests to Google.
-  Fallback: `Georgia, serif`.
+- Typeface: Source Serif 4 for all text (weights 400 and 500), self-hosted
+  (Fontsource, variable font with its optical-size axis, roman and italic), no requests
+  to Google. Fallback: `Georgia, serif`.
   Keep the family in a single token so switching is a one-line change
-  (IBM Plex Sans at 14.5px body was the alternative considered).
-- Body: 16px, line-height 1.65, lining tabular numerals.
-- Name (home page h1) and page titles: 31px, weight 500, line-height 1.2.
-- Section headings (h2): 22px, weight 500.
+  (Newsreader at 16px body was used before; IBM Plex Sans at 14.5px was also considered).
+- Body: 15px (Source Serif runs larger than Newsreader), line-height 1.65, lining
+  tabular numerals.
+- Name (home page h1) and page titles: 30px, weight 500, line-height 1.2.
+- Section headings (h2): 21px, weight 500.
 - Emphasis within text (paper titles, the name next to the logo): weight 500.
   Do not use weights above 500.
 - Tagline under the name: body size, muted.
@@ -77,7 +92,7 @@ Follow it for every visual change. If a request conflicts with it, ask before de
 
 - Name and tagline at the left; round portrait (104px) at the right, vertically centered.
   On phones the portrait goes above the name.
-- Bio: justified with automatic hyphenation. Left-aligned on phones (under 560px).
+- Bio: left-aligned at all widths, no justification, no hyphenation.
 - News: two-column rows. Date at the left (104px column, muted, same font and size as the
   item, baseline-aligned). Item text at the right, left-aligned, never justified.
 - No "hanging words": a paragraph, news item, or publication title must never end with a
@@ -90,30 +105,35 @@ Follow it for every visual change. If a request conflicts with it, ask before de
 - Search box ("Search publications") with a search icon and a ⌘K hint; Cmd/Ctrl+K focuses it.
   Keep the existing behavior: matches title, authors, venue, year; syncs `?q=` and `?type=`.
 - Type filters as pill buttons with counts, then "Showing X of Y". The selected pill is
-  filled with ink (background = ink, text = background).
+  filled with ink (background = ink, text = background). Pills have 8px
+  horizontal padding (30px tall) and a 6px gap; in a 1280px-wide window all seven fit on
+  one row, with the selective-conference pill labeled "Selective conf.". On phones they
+  may wrap.
 - Entries: venue tab in the left column (same 104px column as news dates). At the right:
   title (weight 500), authors (muted, the highlighted author from site.yml, "U. S. Kamilov", in ink, weight 500), venue line
   (muted), then plain text links in accent (arXiv, PDF, HTML, Code, Website, Bib).
 - Venue tabs: soft tinted background with darker text, radius 6px, weight 500, slightly
-  smaller than body. Colored by family, not per venue:
+  smaller than body. Colored by family, not per venue: gray for unpublished work, cool
+  colors for regular venues, pomegranate (highlight) for the standout venues.
 
 | Family               | Day bg / text         | Night bg / text       |
 | -------------------- | --------------------- | --------------------- |
-| Preprint             | `#FBE9EA` / `#B3263A` | `#3A1A28` / `#F0768A` |
-| Journal              | `#DFF3EF` / `#0F6B5C` | `#12352F` / `#6FD3BF` |
-| Selective conference | `#E8EAF8` / `#3B459E` | `#23284F` / `#A9B2F5` |
-| Conference           | `#EEEEF1` / `#4A4D5E` | `#2B2E47` / `#C9C7D6` |
+| Preprint             | `#EEEFF2` / `#4A5060` | `#262E45` / `#C5CAD6` |
+| Conference           | `#DFF3EF` / `#0F6B5C` | `#12352F` / `#6FD3BF` |
+| Journal              | `#E4ECF8` / `#1D4E9E` | `#182C4D` / `#7FB0F5` |
+| Selective conference | `#FBE9EA` / `#B3263A` | `#3A1A28` / `#F0768A` |
 | Thesis               | `#FBF0D9` / `#8A5A00` | `#3A2C10` / `#E9B95A` |
 
 ## Logo: ikat diamond
 
 A stepped diamond with slightly offset rows, like the feathered edge of ikat cloth.
-Outer shape in accent, middle in ink, core in background, so it adapts to both modes.
+Outer shape in highlight (pomegranate), middle in ink, core in background, so it adapts
+to both modes.
 Use it at 32px in the top bar and as the favicon.
 
 ```html
 <svg viewBox="0 0 80 80" aria-hidden="true">
-  <g fill="var(--color-accent)">
+  <g fill="var(--color-highlight)">
     <rect x="37" y="10" width="8" height="6" />
     <rect x="29" y="16" width="20" height="6" />
     <rect x="25" y="22" width="32" height="6" />

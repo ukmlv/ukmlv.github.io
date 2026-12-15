@@ -5,7 +5,7 @@ import { readFileSync } from "node:fs";
 const css = readFileSync("src/styles/global.css", "utf8");
 const themeBlock = css.slice(css.indexOf("@theme"), css.indexOf("@layer base"));
 
-// Day value of a color token, e.g. color("accent") -> "#b3263a".
+// Day value of a color token, e.g. color("highlight") -> "#b3263a".
 export const color = (name) => {
 	const match = themeBlock.match(new RegExp(`--color-${name}:\\s*(#[0-9a-fA-F]{3,8})`));
 	if (!match) throw new Error(`src/styles/global.css: --color-${name} not found in @theme`);

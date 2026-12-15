@@ -47,11 +47,7 @@ const news = await getRecentNews(news_count);
 		/>
 	</header>
 
-	<section
-		class="bio inline-links mt-8 space-y-4 text-left text-pretty hyphens-auto bio:text-justify"
-		aria-label="Biography"
-		set:html={bio}
-	/>
+	<section class="bio inline-links mt-8 space-y-4 text-left text-pretty" aria-label="Biography" set:html={bio} />
 
 	<section class="mt-12">
 		<h2 class="section-heading mb-4">News</h2>

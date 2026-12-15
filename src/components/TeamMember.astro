@@ -31,11 +31,15 @@ const roleLines = member.current
 	? (member.current_role ?? [`${roleLabels[member.type]}, ${member.institution}`])
 	: [`${alumniLabels[member.type]}, ${member.year}`];
 const nowLines = member.current ? [] : (member.current_role ?? []);
-// Thesis titles are quieter than names (DESIGN.md exception): ink italics,
-// turning accent with an underline on hover or keyboard focus when linked.
+// Thesis titles are quieter than names (DESIGN.md exception): ink italics, no underline.
+// A linked title is marked by a small muted "↗" after it, and turns accent with an
+// underline on hover or keyboard focus. The underline sits on the title text only, so
+// the arrow never gets one.
 const thesisClass = "text-ink italic";
-// A thin line-strong underline marks linked titles; it turns accent on hover/focus.
-const thesisLinkClass = `${thesisClass} underline decoration-line-strong decoration-1 underline-offset-[3px] hover:text-accent hover:decoration-accent focus-visible:text-accent focus-visible:decoration-accent`;
+const thesisLinkClass = `${thesisClass} group hover:text-accent focus-visible:text-accent`;
+const thesisTitleClass = "underline-offset-[3px] group-hover:underline group-focus-visible:underline";
+// Upright and muted; hidden from screen readers, which already announce a link.
+const thesisArrowClass = "text-[0.8em] text-muted not-italic";
 
 // The photo links to the same page as the name, but is hidden from keyboard
 // and screen readers since the name link already covers it.
@@ -82,7 +86,14 @@ const photoLinkProps = member.website
 			<p class="text-pretty text-muted">
 				Thesis:{" "}
 				{member.thesis_url ? (
-					<a href={member.thesis_url} class={thesisLinkClass} set:html={typesetText(member.thesis)} />
+					<a href={member.thesis_url} class={thesisLinkClass}>
+						<span class={thesisTitleClass} set:html={typesetText(member.thesis)} />
+						{/* A no-break space keeps the arrow on the same line as the last word. */}
+						{"\u00a0"}
+						<span aria-hidden="true" class={thesisArrowClass}>
+							↗
+						</span>
+					</a>
 				) : (
 					<span class={thesisClass} set:html={typesetText(member.thesis)} />
 				)}

@@ -1,10 +1,10 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 
-/* Newsreader, self-hosted from Fontsource: variable weight and optical size (opsz).
-   Only weights 400 and 500 are used (see DESIGN.md). */
-@import "@fontsource-variable/newsreader/opsz.css";
-@import "@fontsource-variable/newsreader/opsz-italic.css";
+/* Source Serif 4, self-hosted from Fontsource: variable weight and optical size (opsz),
+   roman and italic. Only weights 400 and 500 are used (see DESIGN.md). */
+@import "@fontsource-variable/source-serif-4/opsz.css";
+@import "@fontsource-variable/source-serif-4/opsz-italic.css";
 
 /* IBM Plex Mono, self-hosted from Fontsource, weights 400 and 500 only:
    for buttons and tags (font-mono text-label). */
@@ -14,48 +14,54 @@
 /* Design tokens (DESIGN.md). Every color, font and size lives here.
    Day values; night values override the same variables below. */
 @theme {
-	/* Colors */
+	/* Colors: "Cobalt with pomegranate" (DESIGN.md) */
 	--color-background: #ffffff;
-	--color-ink: #20222f;
-	--color-muted: #666672;
-	--color-accent: #b3263a;
-	--color-accent-hover: #8e1d2d;
-	--color-line: #e6e6ea;
+	--color-ink: #1a2233;
+	--color-muted: #5f6675;
+	/* Cobalt: links, link hover, current-nav underline, focus ring. */
+	--color-accent: #1d4e9e;
+	--color-accent-hover: #163c7a;
+	/* Pomegranate, used in exactly two places: the logo's outer shape (Logo.astro)
+	   and the selective-conference venue tab. Nowhere else. */
+	--color-highlight: #b3263a;
+	--color-line: #e4e7ec;
 	/* Outlines of interactive controls (inputs, unselected pills, outlined buttons):
 	   the lightest value on the line→muted scale with 3:1 against the background. */
-	--color-line-strong: #94949e;
-	--color-surface: #f7f7f9;
+	--color-line-strong: #9095a1;
+	--color-surface: #f6f7f9;
 	/* Award text on /publications/ (PaperEntry). */
 	--color-gold: #8b6508;
 
 	/* Venue tabs on /publications/, by family: tint (background) and text.
 	   Used as bg-tab-<family> text-tab-<family>-ink. */
-	--color-tab-preprint: #fbe9ea;
-	--color-tab-preprint-ink: #b3263a;
-	--color-tab-journal: #dff3ef;
-	--color-tab-journal-ink: #0f6b5c;
-	--color-tab-selective: #e8eaf8;
-	--color-tab-selective-ink: #3b459e;
-	--color-tab-conference: #eeeef1;
-	--color-tab-conference-ink: #4a4d5e;
+	--color-tab-preprint: #eeeff2;
+	--color-tab-preprint-ink: #4a5060;
+	--color-tab-conference: #dff3ef;
+	--color-tab-conference-ink: #0f6b5c;
+	--color-tab-journal: #e4ecf8;
+	--color-tab-journal-ink: #1d4e9e;
+	--color-tab-selective: #fbe9ea;
+	/* The highlight (pomegranate) itself, so the two stay the same color. */
+	--color-tab-selective-ink: var(--color-highlight);
 	--color-tab-thesis: #fbf0d9;
 	--color-tab-thesis-ink: #8a5a00;
 
 	/* Typeface: change this one line to switch the whole site. */
-	--font-body: "Newsreader Variable", Georgia, serif;
+	--font-body: "Source Serif 4 Variable", Georgia, serif;
 	--default-font-family: var(--font-body);
 	/* Monospace for buttons and tags (venue tabs, pills, link labels, keyboard hints).
 	   Also used by <code>, <pre> and <kbd> through Tailwind's default mono family. */
 	--font-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
 
 	/* Type sizes (text-body, text-title, text-heading) */
-	--text-body: 16px;
+	/* Source Serif runs larger than most serifs, so the body is 15px. */
+	--text-body: 15px;
 	--text-body--line-height: 1.65;
-	--text-title: 31px;
+	--text-title: 30px;
 	--text-title--line-height: 1.2;
-	--text-heading: 22px;
+	--text-heading: 21px;
 	--text-heading--line-height: 1.3;
-	/* Monospace labels: about 3px under the 16px body, since monospace looks larger.
+	/* Monospace labels: a little under the body size, since monospace looks larger.
 	   12.5px keeps the longest venue tab ("Nature Comms") inside the 104px column. */
 	--text-label: 12.5px;
 	--text-label--line-height: 1.6;
@@ -63,34 +69,33 @@
 
 	/* Layout: reading column (max-w-column), side padding (px-gutter),
 	   date/venue column of two-column rows (w-label), portrait (size-portrait) */
-	--container-column: 820px;
+	/* The narrowest width (10px steps from 820px) at which the seven filter pills on
+	   /publications/ fit on one row in a 1280px-wide window (DESIGN.md). */
+	--container-column: 890px;
 	--spacing-gutter: 28px;
 	--spacing-label: 104px;
 	--spacing-portrait: 104px;
-
-	/* From this width up the bio is justified (bio: variant); below it, left-aligned. */
-	--breakpoint-bio: 560px;
 }
 
 @layer base {
 	[data-mode="night"] {
-		--color-background: #14162a;
-		--color-ink: #f1eadf;
-		--color-muted: #a9a6b8;
-		--color-accent: #f0768a;
-		--color-accent-hover: #f7a3b1;
-		--color-line: #2b2e47;
-		--color-line-strong: #626278;
-		--color-surface: #0f1122;
+		--color-background: #10172a;
+		--color-ink: #eee9df;
+		--color-muted: #a0a8b8;
+		--color-accent: #7fb0f5;
+		--color-accent-hover: #a9cbfa;
+		--color-highlight: #f0768a;
+		--color-line: #262e45;
+		--color-line-strong: #5c6477;
+		--color-surface: #0b1120;
 		--color-gold: #e9b95a;
-		--color-tab-preprint: #3a1a28;
-		--color-tab-preprint-ink: #f0768a;
-		--color-tab-journal: #12352f;
-		--color-tab-journal-ink: #6fd3bf;
-		--color-tab-selective: #23284f;
-		--color-tab-selective-ink: #a9b2f5;
-		--color-tab-conference: #2b2e47;
-		--color-tab-conference-ink: #c9c7d6;
+		--color-tab-preprint: #262e45;
+		--color-tab-preprint-ink: #c5cad6;
+		--color-tab-conference: #12352f;
+		--color-tab-conference-ink: #6fd3bf;
+		--color-tab-journal: #182c4d;
+		--color-tab-journal-ink: #7fb0f5;
+		--color-tab-selective: #3a1a28;
 		--color-tab-thesis: #3a2c10;
 		--color-tab-thesis-ink: #e9b95a;
 		color-scheme: dark;

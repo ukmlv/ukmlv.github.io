@@ -32,4 +32,4 @@ Write the rest as ordinary Markdown: paragraphs separated by blank lines, **bold
 
 ## A section heading
 
-Use ## for section headings (shown at 22px). Images are not supported in posts yet.
+Use ## for section headings (shown at 21px). Images are not supported in posts yet.

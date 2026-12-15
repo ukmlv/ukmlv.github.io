@@ -30,15 +30,22 @@ const theses = entries
 	.sort((a, b) => b.paper.year - a.paper.year || a.paper.order - b.paper.order);
 const years = [...new Set(published.map((e) => e.paper.year))].sort((a, b) => b - a);
 
-const filters = [
+// Filter pills. `shortLabel` is what the pill shows, so that all seven fit on one row in a
+// 1280px-wide window (DESIGN.md); screen readers still hear the full `label`.
+type Filter = { type: string; label: string; shortLabel?: string; count?: number };
+const filterList: Filter[] = [
 	{ type: "all", label: "All", count: entries.length },
 	{ type: "preprint", label: "Preprints" },
 	{ type: "journal", label: "Journal" },
-	{ type: "selective", label: "Selective conference" },
+	{ type: "selective", label: "Selective conference", shortLabel: "Selective conf." },
 	{ type: "conference", label: "Conference" },
 	{ type: "thesis", label: "Theses" },
 	{ type: "award", label: "Awards", count: entries.filter((e) => e.paper.award).length },
-].map((f) => ({ ...f, count: f.count ?? entries.filter((e) => e.category === f.type).length }));
+];
+const filters = filterList.map((f) => ({
+	...f,
+	count: f.count ?? entries.filter((e) => e.category === f.type).length,
+}));
 
 const venueOf = (p: Paper) => (p.abbr ? venues.get(p.abbr) : undefined);
 ---
@@ -91,15 +98,22 @@ const venueOf = (p: Paper) => (p.abbr ? venues.get(p.abbr) : undefined);
 			</div>
 		</div>
 
-		<div role="group" aria-label="Filter by type" class="flex flex-wrap gap-2">
-			{filters.map(({ type, label, count }) => (
+		<div role="group" aria-label="Filter by type" class="flex flex-wrap gap-1.5">
+			{filters.map(({ type, label, shortLabel, count }) => (
 				<button
 					type="button"
 					data-filter={type}
 					aria-pressed={type === "all" ? "true" : "false"}
-					class="group rounded-full border border-line-strong px-3 py-1 font-mono text-label hover:border-ink aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:font-medium aria-pressed:text-background"
+					class="group rounded-full border border-line-strong px-2 py-1 font-mono text-label hover:border-ink aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:font-medium aria-pressed:text-background"
 				>
-					{label}{" "}
+					{shortLabel ? (
+						<>
+							<span aria-hidden="true">{shortLabel}</span>
+							<span class="sr-only">{label}</span>
+						</>
+					) : (
+						label
+					)}{" "}
 					<span data-count class="text-muted group-aria-pressed:text-background">
 						({count})
 					</span>

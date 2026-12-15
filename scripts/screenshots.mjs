@@ -15,7 +15,7 @@ import { chromium } from "playwright-core";
 
 const base = process.argv[2] ?? "http://localhost:4321";
 
-// The first family named in --font-body, e.g. "Newsreader Variable".
+// The first family named in --font-body, e.g. "Source Serif 4 Variable".
 const fontBody = readFileSync("src/styles/global.css", "utf8").match(/--font-body:\s*"([^"]+)"/)?.[1];
 if (!fontBody) throw new Error("src/styles/global.css: --font-body must start with a quoted family name");
 

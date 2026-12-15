@@ -9,21 +9,23 @@ This draft is never published. It exists to check how posts look: run `npm run d
 
 ## Math
 
-Inline math sits in the text, as in $f(x) = \tfrac{1}{2}\|Ax - y\|_2^2$ or $\nabla f(x) = A^\mathsf{T}(Ax - y)$, without changing the line height much. A display equation gets its own line:
+Inline math sits in the text, as in $f(x) = \tfrac{1}{2}\norm{Ax - y}_2^2$ or $\nabla f(x) = A^\T(Ax - y)$, at the size of the text around it (the x of $x$ matches the x of text). A display equation gets its own line:
 
 $$
-\widehat{x} = \operatorname*{arg\,min}_{x \in \mathbb{R}^n} \left\{ \frac{1}{2}\|y - Ax\|_2^2 + \tau \|Dx\|_1 \right\}
+\widehat{x} = \argmin_{x \in \R^n} \left\{ \frac{1}{2}\norm{y - Ax}_2^2 + \tau \norm{Dx}_1 \right\}
 $$
 
 An aligned derivation over several lines:
 
 $$
 \begin{aligned}
-x^{k+1} &= \operatorname{prox}_{\gamma g}\left(x^k - \gamma \nabla f(x^k)\right) \\
-&= \operatorname{prox}_{\gamma g}\left(x^k - \gamma A^\mathsf{T}(Ax^k - y)\right) \\
-&= \mathsf{D}_\sigma\left(x^k - \gamma A^\mathsf{T}(Ax^k - y)\right).
+x^{k+1} &= \prox_{\gamma g}\left(x^k - \gamma \nabla f(x^k)\right) \\
+&= \prox_{\gamma g}\left(x^k - \gamma A^\T(Ax^k - y)\right) \\
+&= \mathsf{D}_\sigma\left(x^k - \gamma A^\T(Ax^k - y)\right).
 \end{aligned}
 $$
+
+Shared shortcuts from src/markdown/math-macros.mjs work in every post: $\E_{x \sim p}\big[\abs{f(x)}\big]$ and $\inner{Ax}{y} = \inner{x}{A^\T y}$.
 
 A long equation scrolls sideways on a phone instead of widening the page:
 

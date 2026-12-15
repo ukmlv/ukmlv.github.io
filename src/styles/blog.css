@@ -49,6 +49,13 @@
 	content: none;
 }
 
+/* Math size: KaTeX's default (1.21em) makes formulas look larger than the text.
+   At 1.1em the x-height of KaTeX's math italic (0.442em) matches Source Serif 4's
+   at body size (0.475-0.489em), so $x$ sits level with the x of "text". */
+.prose .katex {
+	font-size: 1.1em;
+}
+
 /* Display math (KaTeX) scrolls sideways when it is wider than the column, so a
    long equation never widens the page on a phone. The small vertical padding
    keeps tall fractions from being clipped. KaTeX colors follow the text

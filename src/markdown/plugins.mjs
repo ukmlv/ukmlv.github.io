@@ -9,10 +9,40 @@
 // - figureCaptions: an image alone in its paragraph with a title,
 //   ![alt](/assets/img/blog/x.png "Caption"), becomes <figure> with <figcaption>.
 //
+// Shared math shortcuts (\prox, \norm{...}, ...) are in math-macros.mjs.
+//
 // Plain .mjs (not TypeScript) because astro.config.mjs imports it directly.
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import katex from "katex";
+import { macros } from "./math-macros.mjs";
+
+const MACROS_FILE = "src/markdown/math-macros.mjs";
+
+/**
+ * Tries every shared macro once, when the site starts building, so a mistake in
+ * math-macros.mjs is reported there rather than in whichever post uses it first.
+ */
+function checkMacros() {
+	for (const [name, body] of Object.entries(macros)) {
+		if (!/^\\[A-Za-z]+$/.test(name)) {
+			throw new Error(`${MACROS_FILE}: "${name}" must be a backslash and letters, written "\\\\name"`);
+		}
+		if (typeof body !== "string") {
+			throw new Error(`${MACROS_FILE}: ${name} must stand for text in quotes`);
+		}
+		// One {x} per argument the macro uses (#1, #2, ...).
+		const argCount = Math.max(0, ...[...body.matchAll(/#(\d)/g)].map((m) => Number(m[1])));
+		const example = name + "{x}".repeat(argCount);
+		try {
+			katex.renderToString(example, { throwOnError: true, macros: { ...macros }, strict: "ignore" });
+		} catch (error) {
+			const message = error instanceof Error ? error.message : String(error);
+			throw new Error(`${MACROS_FILE}: the macro ${name} ("${body}") doesn't work: ${message}`);
+		}
+	}
+}
+checkMacros();
 
 /** Escapes text for use inside HTML text or a quoted attribute. */
 function escapeHtml(text) {
@@ -56,6 +86,9 @@ function renderMath(node, ctx, displayMode) {
 			// Allows \href and \url but no other "trusted" commands.
 			trust: ({ command }) => command === "\\href" || command === "\\url",
 			strict: "ignore",
+			// Shared shortcuts such as \prox and \norm; a copy, because KaTeX adds to the
+			// object it is given (\gdef), and one post must not change another.
+			macros: { ...macros },
 		});
 	} catch (error) {
 		const line = lineInFile(ctx, node.value);

@@ -134,7 +134,7 @@ Palette "Cobalt with pomegranate".
   posts and course pages, then "← All posts".
 - Inside posts: code highlighted with day and night token colors (GitHub's light and dark
   themes, with the light comment gray darkened to pass 4.5:1 on surface); math typeset
-  with KaTeX in the text color, display equations scrolling sideways on phones; figure
+  with KaTeX in the text color at 1.1em (its x-height matching the body text's), display equations scrolling sideways on phones; figure
   captions muted below the image; tables with hairline rows (line-strong under the
   header), scrolling sideways when too wide; footnotes below a hairline at the end.
 - Nav: "Blog" between Teaching and CV, only when the blog is switched on and has a

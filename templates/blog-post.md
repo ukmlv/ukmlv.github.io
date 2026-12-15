@@ -55,6 +55,8 @@ x^{k+1} &= \operatorname{prox}_{\gamma g}\left(x^k - \gamma \nabla f(x^k)\right)
 \end{aligned}
 $$
 
+Shortcuts from src/markdown/math-macros.mjs work in every post: $\prox$, $\E[X]$, $\norm{x}$, $\abs{x}$, $\inner{x}{y}$, $A^\T$ (and KaTeX's own $\argmin$, $\R$). To add one, see EDITING.md, "Add a math shortcut".
+
 A dollar sign that is not math, like a grant of \$500,000, gets a backslash before it.
 
 ## Code

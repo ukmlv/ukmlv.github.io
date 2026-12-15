@@ -16,6 +16,7 @@ described in [Preview your changes](#preview-your-changes), and committing in [T
 - [Add a full news post](#add-a-full-news-post)
 - [Turn the blog on or off](#turn-the-blog-on-or-off)
 - [Write a blog post](#write-a-blog-post)
+- [Add a math shortcut](#add-a-math-shortcut)
 - [Add a publication](#add-a-publication)
 - [Add a venue](#add-a-venue)
 - [Add a team member](#add-a-team-member)
@@ -357,6 +358,8 @@ $$
     `equation`) count from (1) in every formula, so use the starred ones (`align*`) or `\tag{2}` for a number of your
     own. A `\newcommand` lasts for the formula it is in only (and `\R`, `\N`, `\Z` already exist).
   - Math works in blog posts only. In news, courses and the bio, `$` is plain text.
+  - Shortcuts available in every post (see [Add a math shortcut](#add-a-math-shortcut)): `\prox`, `\E`,
+    `\norm{x}`, `\abs{x}`, `\inner{x}{y}`, `A^\T`, and KaTeX's own `\argmin`, `\argmax`, `\R`, `\N`, `\Z`.
 - **Code**: three backticks and the language name (`python`, `js`, `bash`, `matlab`, …) on the line before, three
   backticks after. Colors follow day and night mode.
 - **Images**: copy the file to `public/assets/img/blog/` and write
@@ -367,6 +370,37 @@ $$
   right).
 - The draft `src/content/blog/2026-12-14-formatting-test.md` shows all of these; it is never published.
 - Commented version: `templates/blog-post.md`.
+
+---
+
+## Add a math shortcut
+
+Shortcuts (macros) that every blog post can use are in `src/markdown/math-macros.mjs`, one per line:
+
+```js
+export const macros = {
+  "\\prox": "\\operatorname{prox}",
+  "\\norm": "\\left\\lVert #1 \\right\\rVert",
+  // add yours here
+};
+```
+
+1. Add a line in the same form: the name in quotes, a colon, what it stands for in quotes, and a comma at the end.
+2. Write **every backslash twice** (`"\\T"` for `\T`). This is a JavaScript file, where one backslash means
+   something else.
+3. `#1`, `#2`, … stand for the arguments: with the `\norm` line above, `\norm{Ax - y}` becomes ‖Ax − y‖.
+4. Restart `npm run dev`, and use the shortcut in a post.
+
+Every shortcut is tried out when the site builds, so a mistake stops the build with a message naming the file and the
+shortcut, for example:
+
+- `src/markdown/math-macros.mjs: the macro \norm ("\left\lVert #1 \right\rVert}") doesn't work: KaTeX parse error: Expected 'EOF', got '}' …`:
+  a brace too many or too few in what it stands for.
+- `src/markdown/math-macros.mjs: "prox" must be a backslash and letters`: the name lost its backslashes.
+- `Parse failure … /src/markdown/math-macros.mjs:25:1`: a missing quote or comma near line 25.
+
+A shortcut that only one post needs can stay in that post: `\newcommand{\x}{…}` inside a formula works for that
+formula only.
 
 ---
 

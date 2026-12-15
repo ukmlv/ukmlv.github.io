@@ -1,7 +1,8 @@
 #=======================================================================
 # Site-wide settings: name, home page portrait, CV file, how author
-# lists look on /publications/, and profile links. Used in the header,
-# footer, tab titles, link previews and search-engine data of every page.
+# lists look on /publications/, the blog's on/off switch, and profile
+# links. Used in the header, footer, tab titles, link previews and
+# search-engine data of every page.
 #
 # Checked by src/utils/site.ts when the site builds: a missing or badly
 # formed field stops the build with a message naming the field.
@@ -51,6 +52,17 @@
 #       How many names a shortened list shows before that button.
 #       Example: authors_shown: 3
 #
+#   blog                [required]
+#     The on/off switch for the whole blog (src/content/blog/).
+#     enabled               [required]
+#       true: the "Blog" menu item, /blog/, the posts and the feed
+#       (/feed.xml) are built. If there are no published posts yet, the
+#       menu item stays hidden and the build prints a note.
+#       false: nothing of the blog is built, even if post files exist;
+#       the site is exactly as without a blog.
+#       Restart "npm run dev" after changing it.
+#       Example: enabled: false
+#
 #   social              [required]
 #     Profile links, shown as icons in the footer in this order. Each
 #     one is optional except google_scholar; leave a line out to hide
@@ -92,6 +104,9 @@ publications:
   highlight_author: U. S. Kamilov
   authors_max: 5
   authors_shown: 3
+
+blog:
+  enabled: false
 
 social:
   telegram: prof_kamilov

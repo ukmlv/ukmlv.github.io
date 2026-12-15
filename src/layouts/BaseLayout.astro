@@ -5,6 +5,7 @@
 import { Icon } from "astro-icon/components";
 import "../styles/global.css";
 import Logo from "../components/Logo.astro";
+import { blogIsVisible } from "../utils/blog";
 import { site } from "../utils/site";
 
 interface Props {
@@ -14,8 +15,10 @@ interface Props {
 	// Link-preview image: a path under public/ or an absolute URL.
 	image?: string;
 	imageAlt?: string;
-	// "article" for news posts.
+	// "article" for news and blog posts.
 	type?: "website" | "article";
+	// Extra stylesheet URLs for this page only (KaTeX's CSS on blog posts with math).
+	stylesheets?: string[];
 	// Keeps the page out of search results (e.g. the 404 page).
 	noindex?: boolean;
 }
@@ -27,6 +30,7 @@ const {
 	imageAlt = `${site.name}, ${site.affiliation}`,
 	type = "website",
 	noindex = false,
+	stylesheets = [],
 } = Astro.props;
 
 if (!Astro.site) throw new Error("astro.config.mjs: `site` must be set for canonical and link-preview URLs");
@@ -47,12 +51,16 @@ const person = {
 	sameAs: site.links.map((l) => l.url),
 };
 
+// Blog nav item and feed link: only when the blog is on and has posts (src/utils/blog.ts).
+const showBlog = await blogIsVisible();
+
 // The top-bar menu, in order. The 404 page has its own copy of this list (plus News).
 const navLinks = [
 	{ href: "/", label: "About" },
 	{ href: "/publications/", label: "Publications" },
 	{ href: "/team/", label: "Team" },
 	{ href: "/teaching/", label: "Teaching" },
+	...(showBlog ? [{ href: "/blog/", label: "Blog" }] : []),
 	// Redirects to the PDF (astro.config.mjs `redirects`), as on the al-folio site.
 	{ href: "/cv/", label: "CV" },
 ];
@@ -99,6 +107,10 @@ const linkIcons: Record<string, string> = {
 		<title>{fullTitle}</title>
 		<meta name="description" content={description} />
 		{noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+		{showBlog && <link rel="alternate" type="application/rss+xml" title={`Blog · ${site.name}`} href="/feed.xml" />}
+		{stylesheets.map((href) => (
+			<link rel="stylesheet" href={href} />
+		))}
 		{site.google_site_verification && <meta name="google-site-verification" content={site.google_site_verification} />}
 
 		<meta property="og:title" content={fullTitle} />

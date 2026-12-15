@@ -127,26 +127,53 @@ const papers = defineCollection({
 
 // YAML may already have turned a plain date into a Date (UTC); other values are
 // read by parseNewsDate. Impossible days are caught by checkedMarkdown on the raw text.
-const newsDate = z.union([z.date(), z.string()]).transform((value, ctx) => {
-	if (value instanceof Date) return value;
-	const date = parseNewsDate(value);
-	if (!date) {
-		ctx.addIssue({ code: "custom", message: `"date" ${NEWS_DATE_HELP}, got "${value}"` });
-		return z.NEVER;
-	}
-	return date;
-});
+const dateField = (field: string) =>
+	z.union([z.date(), z.string()]).transform((value, ctx) => {
+		if (value instanceof Date) return value;
+		const date = parseNewsDate(value);
+		if (!date) {
+			ctx.addIssue({ code: "custom", message: `"${field}" ${NEWS_DATE_HELP}, got "${value}"` });
+			return z.NEVER;
+		}
+		return date;
+	});
 
 // al-folio news files. Other front-matter fields (layout, related_posts, ...) are ignored.
 const news = defineCollection({
-	loader: checkedMarkdown("src/content/news", { checkDate: true }),
+	loader: checkedMarkdown("src/content/news", { checkDates: ["date"] }),
 	schema: z.object({
-		date: newsDate,
+		date: dateField("date"),
 		// With a title the item is a full post with its own page; without one it is a one-line item.
 		title: z.string().min(1).optional(),
 		// Legacy al-folio flag: inline: true makes it a one-line item even with a title.
 		inline: z.boolean().optional(),
 	}),
+});
+
+// Blog posts (src/content/blog/*.md), shown only when blog.enabled is true in
+// src/data/site.yml (see src/utils/blog.ts). Other front-matter fields (layout,
+// tags, ...) are ignored, so al-folio posts can be copied in.
+const blog = defineCollection({
+	loader: checkedMarkdown("src/content/blog", { checkDates: ["date", "updated"] }),
+	schema: z
+		.object({
+			title: z.string().min(1),
+			date: dateField("date"),
+			// One sentence: shown under the title on /blog/ and in link previews and the feed.
+			description: z.string().min(1),
+			// draft: true shows the post in "npm run dev" only, never on the built site.
+			draft: z.boolean().default(false),
+			updated: dateField("updated").optional(),
+		})
+		.superRefine((post, ctx) => {
+			if (post.updated && post.updated < post.date) {
+				ctx.addIssue({
+					code: "custom",
+					path: ["updated"],
+					message: `"${post.title}": "updated" must be a real day, on or after "date"`,
+				});
+			}
+		}),
 });
 
 // Legacy al-folio `semester_sort` suffixes. Summer has none, so Summer courses must omit the field.
@@ -206,4 +233,4 @@ const about = defineCollection({
 	}),
 });
 
-export const collections = { about, team, venues, papers, news, teaching };
+export const collections = { about, team, venues, papers, news, teaching, blog };

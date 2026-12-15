@@ -1,0 +1,78 @@
+/* Styles for what only blog posts contain: code blocks, inline code, math,
+   figures with captions, tables and footnotes. Loaded by blog post pages only
+   (src/pages/blog/[year]/[slug].astro), on top of Prose.astro, so the rest of the
+   site's stylesheet is the same whether the blog is on or off.
+   Plain CSS with the site's tokens from global.css (no Tailwind classes here:
+   those would end up in the shared stylesheet). */
+
+/* Colors of the typography plugin that only these elements use. */
+.prose {
+	--tw-prose-captions: var(--color-muted);
+	--tw-prose-th-borders: var(--color-line-strong);
+	--tw-prose-td-borders: var(--color-line);
+}
+
+/* Code blocks, highlighted at build time by Shiki (astro.config.mjs shikiConfig).
+   The box matches the BibTeX panel on /publications/. */
+.prose pre.astro-code {
+	overflow-x: auto;
+	margin-block: 1.25em;
+	border: 1px solid var(--color-line);
+	border-radius: var(--radius-md);
+	background-color: var(--color-surface);
+	padding: calc(var(--spacing) * 3);
+	font-family: var(--font-mono);
+	font-size: var(--text-xs);
+	line-height: 1.625;
+}
+
+/* Every token carries a day and a night color as CSS variables; pick one by mode. */
+.astro-code,
+.astro-code span {
+	color: var(--shiki-light);
+}
+[data-mode="night"] .astro-code,
+[data-mode="night"] .astro-code span {
+	color: var(--shiki-dark);
+}
+
+/* Inline `code`: monospace at weight 400 on the surface color, without the
+   typography plugin's backticks. */
+.prose :not(pre) > code {
+	border-radius: var(--radius-md);
+	background-color: var(--color-surface);
+	padding: 0.125em 0.25em;
+	font-weight: 400;
+}
+.prose :not(pre) > code::before,
+.prose :not(pre) > code::after {
+	content: none;
+}
+
+/* Display math (KaTeX) scrolls sideways when it is wider than the column, so a
+   long equation never widens the page on a phone. The small vertical padding
+   keeps tall fractions from being clipped. KaTeX colors follow the text
+   (currentColor), so math reads in both modes. */
+.katex-display {
+	overflow-x: auto;
+	overflow-y: hidden;
+	padding-block: 0.25em;
+}
+
+/* Figure captions: muted (--tw-prose-captions above), a little below the image. */
+.prose figcaption {
+	margin-top: calc(var(--spacing) * 2);
+}
+
+/* Wide tables scroll sideways instead of widening the page. */
+.prose table {
+	display: block;
+	overflow-x: auto;
+}
+
+/* Footnotes: below a hairline, after the post. */
+.prose .footnotes {
+	margin-top: calc(var(--spacing) * 10);
+	border-top: 1px solid var(--color-line);
+	padding-top: calc(var(--spacing) * 4);
+}

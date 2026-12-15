@@ -1,5 +1,5 @@
 // Build-time typography for text shown on the site (DESIGN.md "no hanging words"):
-// typeset() for rendered Markdown (bio, news, course pages, via Prose.astro),
+// typeset() for rendered Markdown (bio, news, course pages, blog posts, via Prose.astro),
 // typesetInline() for one-line HTML (the tagline), typesetText() for plain text
 // from data files (titles, venue lines, team role lines).
 import { escapeHtml } from "./html";
@@ -54,8 +54,48 @@ export function keepDashCompounds(html: string) {
 		.join("");
 }
 
+// Code blocks and KaTeX math (blog posts) must come out exactly as rendered: a space
+// inside a formula's hidden source text or a dash in code is not prose. They are swapped
+// for placeholders while typesetting, then put back. The placeholder counts as one word,
+// so "where $x$." still binds "where" and the formula.
+const OPEN = "\ue000";
+const CLOSE = "\ue001";
+
+// The end of the element that starts at `start`, counting nested tags of the same name.
+function elementEnd(html: string, start: number, tag: string) {
+	const tags = new RegExp(`<(/?)${tag}[\\s>]`, "g");
+	tags.lastIndex = start;
+	let depth = 0;
+	for (const m of html.matchAll(tags)) {
+		depth += m[1] ? -1 : 1;
+		if (depth === 0) return html.indexOf(">", m.index) + 1;
+	}
+	return html.length;
+}
+
+// Tailwind scans this file for class names, so a bare word here that is also a
+// Tailwind class (such as the CSS property for rotating) would add that class to
+// the site's stylesheet; hence the callback's longer name.
+function withProtectedBlocks(html: string, typesetHtml: (html: string) => string) {
+	const kept: string[] = [];
+	let out = "";
+	let i = 0;
+	for (const m of html.matchAll(/<pre[\s>]|<span class="katex(?:-display)?">/g)) {
+		if (m.index < i) continue;
+		const tag = m[0].startsWith("<pre") ? "pre" : "span";
+		const end = elementEnd(html, m.index, tag);
+		out += html.slice(i, m.index) + OPEN + kept.length + CLOSE;
+		kept.push(html.slice(m.index, end));
+		i = end;
+	}
+	if (kept.length === 0) return typesetHtml(html);
+	const placeholder = new RegExp(`${OPEN}(\\d+)${CLOSE}`, "g");
+	return typesetHtml(out + html.slice(i)).replace(placeholder, (_, n: string) => kept[Number(n)]);
+}
+
 // All of the above for rendered Markdown (paragraphs and list items).
-export const typeset = (html: string) => bindLastWordsHtml(keepDashCompounds(html));
+export const typeset = (html: string) =>
+	withProtectedBlocks(html, (text) => bindLastWordsHtml(keepDashCompounds(text)));
 
 // The same for a one-line HTML fragment, such as the tagline or a news title.
 export const typesetInline = (html: string) => typeset(`<p>${html}</p>`).slice(3, -4);

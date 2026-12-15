@@ -5,7 +5,7 @@ This repository is private and has no deployment yet.
 
 - **New computer?** Follow [Setting up on a new computer](EDITING.md#setting-up-on-a-new-computer).
 - **Changing content or design?** [EDITING.md](EDITING.md) has step-by-step instructions and templates for every
-  common task (news, publications, team, courses, CV, bio, colors, font), and explains build errors.
+  common task (news, blog, publications, team, courses, CV, bio, colors, font), and explains build errors.
 
 ## Commands
 
@@ -23,17 +23,18 @@ Requires Node 22.23.4 or later (tested with Node 24, see `.nvmrc`). Run `npm ins
 
 ## Where to edit
 
-| What                                                          | File                                                                            |
-| ------------------------------------------------------------- | ------------------------------------------------------------------------------- |
-| Name, affiliation, portrait, CV file, author highlight, links | `src/data/site.yml`                                                             |
-| Home page tagline, bio, number of news items                  | `src/content/about.md`                                                          |
-| News (al-folio format)                                        | `src/content/news/*.md`                                                         |
-| Publications (al-folio BibTeX)                                | `src/data/papers.bib`, venue links and selective flags in `src/data/venues.yml` |
-| Courses (al-folio format)                                     | `src/content/teaching/*.md`                                                     |
-| Team (PhD students and postdocs, current and former)          | `src/data/team.yml`; photos in `src/assets/team/`                               |
-| PDFs and images at their old URLs                             | `public/assets/pdf/`, `public/assets/img/`                                      |
-| Colors, fonts, sizes                                          | `src/styles/global.css`                                                         |
-| Copyable examples of each file type                           | `templates/` (not part of the site)                                             |
+| What                                                            | File                                                                            |
+| --------------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| Name, affiliation, portrait, CV file, author highlight, links   | `src/data/site.yml`                                                             |
+| Home page tagline, bio, number of news items                    | `src/content/about.md`                                                          |
+| News (al-folio format)                                          | `src/content/news/*.md`                                                         |
+| Blog posts (switched on or off by `blog: enabled:` in site.yml) | `src/content/blog/*.md`; images in `public/assets/img/blog/`                    |
+| Publications (al-folio BibTeX)                                  | `src/data/papers.bib`, venue links and selective flags in `src/data/venues.yml` |
+| Courses (al-folio format)                                       | `src/content/teaching/*.md`                                                     |
+| Team (PhD students and postdocs, current and former)            | `src/data/team.yml`; photos in `src/assets/team/`                               |
+| PDFs and images at their old URLs                               | `public/assets/pdf/`, `public/assets/img/`                                      |
+| Colors, fonts, sizes                                            | `src/styles/global.css`                                                         |
+| Copyable examples of each file type                             | `templates/` (not part of the site)                                             |
 
 News files and `papers.bib` stay compatible with al-folio. In `papers.bib`, `pdf` may be a full URL or a bare filename
 in `public/assets/pdf/`.

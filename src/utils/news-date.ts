@@ -1,4 +1,4 @@
-// Dates in news front matter. Used by the news schema in src/content.config.ts and,
+// Dates in news and blog front matter. Used by the news and blog schemas in src/content.config.ts and,
 // on the raw file text, by src/loaders/checked-markdown.ts.
 
 // "2027-01-04" or "2027-01-04 08:00:00-0400" (al-folio style).
@@ -19,10 +19,11 @@ export function parseNewsDate(text: string): Date | undefined {
 	return isRealDay ? date : undefined;
 }
 
-// The `date:` value in a Markdown file's front matter, as written (quotes removed).
-export function rawFrontMatterDate(fileText: string): string | undefined {
+// A date field's value (`date:` by default) in a Markdown file's front matter, as
+// written (quotes removed).
+export function rawFrontMatterDate(fileText: string, field = "date"): string | undefined {
 	const frontMatter = /^---\r?\n([\s\S]*?)\r?\n---/.exec(fileText)?.[1] ?? "";
-	const line = /^date:[ \t]*(.*)$/m.exec(frontMatter)?.[1];
+	const line = new RegExp(`^${field}:[ \\t]*(.*)$`, "m").exec(frontMatter)?.[1];
 	return line
 		?.replace(/\s+#.*$/, "")
 		.trim()

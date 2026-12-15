@@ -1,8 +1,8 @@
-// Loads Markdown files (news and about.md, see src/content.config.ts) like Astro's
+// Loads Markdown files (news, blog posts and about.md, see src/content.config.ts) like Astro's
 // glob loader, and checks the raw text of each file:
 // - a link with an empty URL, such as [paper](), gets a warning naming the file and
 //   line, so a forgotten link doesn't go live unnoticed;
-// - with `checkDate`, the front-matter date must be a real date. This has to look at
+// - with `checkDates`, the named front-matter dates must be real dates. This has to look at
 //   the raw text: the YAML reader quietly turns 2026-12-33 into January 2, 2027.
 import { readFile } from "node:fs/promises";
 import { relative, resolve, sep } from "node:path";
@@ -15,11 +15,11 @@ const EMPTY_LINK = /\[((?:[^[\]]|\[[^\]]*\])*)\]\(\s*(?:<\s*>)?\s*\)/g;
 interface Options {
 	// Which files in `base` to load (default: all .md files, in subfolders too).
 	pattern?: string;
-	// Check the front-matter `date` (news files).
-	checkDate?: boolean;
+	// Front-matter date fields to check, e.g. ["date"] for news files.
+	checkDates?: string[];
 }
 
-export function checkedMarkdown(base: string, { pattern = "**/*.md", checkDate = false }: Options = {}): Loader {
+export function checkedMarkdown(base: string, { pattern = "**/*.md", checkDates = [] }: Options = {}): Loader {
 	const loader = glob({ base, pattern });
 	const dir = resolve(base) + sep;
 	return {
@@ -37,9 +37,11 @@ export function checkedMarkdown(base: string, { pattern = "**/*.md", checkDate =
 					const label = m[1].replace(/\s+/g, " ").trim();
 					context.logger.warn(`${file}:${line}: link "${label}" has an empty URL`);
 				}
-				const date = checkDate ? rawFrontMatterDate(text) : undefined;
-				if (date !== undefined && parseNewsDate(date) === undefined) {
-					return `${file}: "date" ${NEWS_DATE_HELP} and be a real day, got "${date}"`;
+				for (const field of checkDates) {
+					const date = rawFrontMatterDate(text, field);
+					if (date !== undefined && parseNewsDate(date) === undefined) {
+						return `${file}: "${field}" ${NEWS_DATE_HELP} and be a real day, got "${date}"`;
+					}
 				}
 				return undefined;
 			};

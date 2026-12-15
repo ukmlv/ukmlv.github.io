@@ -14,6 +14,8 @@ described in [Preview your changes](#preview-your-changes), and committing in [T
 - [Preview your changes](#preview-your-changes)
 - [Add a one-line news item](#add-a-one-line-news-item)
 - [Add a full news post](#add-a-full-news-post)
+- [Turn the blog on or off](#turn-the-blog-on-or-off)
+- [Write a blog post](#write-a-blog-post)
 - [Add a publication](#add-a-publication)
 - [Add a venue](#add-a-venue)
 - [Add a team member](#add-a-team-member)
@@ -200,7 +202,7 @@ repository changed on GitHub (for example from another computer). Run `git pull`
   a `.md` file). Use two spaces, never tabs, and copy the indentation of the lines around you.
 - **Put text in quotes if it contains a colon followed by a space**, e.g. `title: "Topics: Data Science"`. Otherwise
   the colon is read as the start of a new field.
-- **File names:** lowercase, no spaces; use `-` or `_` between words. For news posts and courses the file name becomes
+- **File names:** lowercase, no spaces; use `-` or `_` between words. For news posts, blog posts and courses the file name becomes
   the page address, so don't rename a file once the page is public.
 
 ---
@@ -285,6 +287,86 @@ Use `##` for section headings.
 
 - Images in posts are not supported yet.
 - Commented version: `templates/news-post.md`.
+
+---
+
+## Turn the blog on or off
+
+One line in `src/data/site.yml` switches the whole blog on or off:
+
+```yaml
+blog:
+  enabled: false
+```
+
+- **`enabled: false`** (as shipped): no "Blog" menu item, no /blog/ pages, no feed. Post files in
+  `src/content/blog/` are kept and still checked for mistakes, but nothing of them is on the site.
+- **`enabled: true`**: the "Blog" menu item (between Teaching and CV), the list at /blog/, a page for each post and the
+  feed at /feed.xml are built. If every post is still a draft, the menu item stays hidden and `npm run build` prints
+  `[blog] blog.enabled is true in src/data/site.yml, but there are no published posts …`.
+
+After changing the line, restart `npm run dev` (Ctrl+C, then run it again).
+
+---
+
+## Write a blog post
+
+Posts are listed on /blog/, newest first, and each has its own page at `/blog/<year>/<name>/`. The blog must be on
+(see [Turn the blog on or off](#turn-the-blog-on-or-off)).
+
+1. Create a file in `src/content/blog/` named after the date and a few words, e.g.
+   `src/content/blog/2027-01-15-plug-and-play.md`. The page will be `/blog/2027/plug-and-play/`: the date at the start
+   of the name is left out, and the year comes from `date:`.
+2. Paste the template below. Keep `draft: true` while you write.
+3. Preview it: with `npm run dev` running, open <http://localhost:4321/blog/>. Drafts show there (with a Blog menu
+   item) but never on the built site.
+4. To publish, delete the `draft: true` line, then check, build, commit and push as usual.
+
+```markdown
+---
+title: "Plug-and-play priors: a short tour"
+date: 2027-01-15
+description: How a denoiser can stand in for a proximal operator, and when that converges.
+draft: true
+---
+
+The first paragraph. Separate paragraphs with a blank line.
+
+## A section heading
+
+Inline math between single dollar signs: $f(x) = \tfrac{1}{2}\|Ax - y\|_2^2$.
+
+$$
+\widehat{x} = \operatorname*{arg\,min}_{x} \left\{ f(x) + \tau \|Dx\|_1 \right\}
+$$
+```
+
+- **`description`** is one sentence. It appears under the title on /blog/, in link previews and in the feed.
+- **`updated: 2027-01-20`** (optional) adds "Updated Jan 20, 2027" next to the date. It can't be before `date`.
+- **Math** is written in LaTeX and turned into typeset math when the site is built (with KaTeX; no script runs in the
+  reader's browser):
+  - `$...$` for math inside a sentence; `$$` on a line of its own before and after for a displayed equation.
+  - Several aligned lines: `\begin{aligned} ... \end{aligned}` inside `$$ ... $$`, with `&` where the lines line up and
+    `\\` at the end of each line except the last.
+  - A dollar sign that isn't math (`\$500,000`) needs a backslash before it. Otherwise two dollar amounts in one
+    paragraph become a formula.
+  - A LaTeX mistake stops the build with the file, the line and the problem, e.g.
+    `src/content/blog/….md, line 12: this formula can't be rendered: KaTeX parse error: …`.
+  - Not available: `\label`, `\ref` and `\eqref`; `\DeclareMathOperator` (write `\operatorname{name}` instead);
+    `\intertext`; `\mathbbm`; `\usepackage`; TikZ; `algorithm` environments. Numbered environments (`align`,
+    `equation`) count from (1) in every formula, so use the starred ones (`align*`) or `\tag{2}` for a number of your
+    own. A `\newcommand` lasts for the formula it is in only (and `\R`, `\N`, `\Z` already exist).
+  - Math works in blog posts only. In news, courses and the bio, `$` is plain text.
+- **Code**: three backticks and the language name (`python`, `js`, `bash`, `matlab`, …) on the line before, three
+  backticks after. Colors follow day and night mode.
+- **Images**: copy the file to `public/assets/img/blog/` and write
+  `![What the image shows](/assets/img/blog/name.png "Caption below the image")`. The text in quotes becomes the
+  caption; leave it out for an image without a caption.
+- **Footnotes**: `text[^1]` in the sentence and `[^1]: The note.` anywhere in the file. Notes are listed at the end.
+- **Tables**: rows of `|`-separated cells, with a `| --- | --- |` line under the header row (`---:` aligns a column
+  right).
+- The draft `src/content/blog/2026-12-14-formatting-test.md` shows all of these; it is never published.
+- Commented version: `templates/blog-post.md`.
 
 ---
 
@@ -623,6 +705,7 @@ Real examples:
 | `src/content/news/….md: "date" must look like 2027-01-04 … and be a real day, got "2026-12-33"`          | Fix the date in that news file.                                                              |
 | `src/data/papers.bib: Token mismatch, expected "}" … at line 22 … in "mastersthesis"`                    | The entry just before line 22 is missing its closing `}` (or has an extra `{`).              |
 | `src/data/site.yml: "cv" is not a file in public/assets/pdf/`                                            | The file named in `cv:` doesn't exist. Check the spelling, or copy the PDF there.            |
+| `src/content/blog/….md, line 9: this formula can't be rendered: KaTeX parse error: …`                    | A LaTeX mistake in that line's formula, often a missing `}`, or a lone `$` (write `\$`).     |
 
 **Warnings** (`[WARN]`) don't stop the build, but something will look incomplete:
 

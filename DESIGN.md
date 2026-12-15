@@ -83,7 +83,9 @@ Palette "Cobalt with pomegranate".
   - the keyboard hint in the search box;
   - award labels;
   - link buttons on course pages (e.g. Canvas) and the 404 page's Search button;
-  - BibTeX code (`pre`/`code`).
+  - BibTeX code (`pre`/`code`);
+  - code in blog posts: code blocks (in the BibTeX panel's box: surface background,
+    hairline border, 12px) and inline code (a small surface-colored chip), weight 400.
 
   Not for prose, headings, nav links, links inside sentences, the search field's
   text and placeholder, the "Showing X of Y" line, or "and N more authors".
@@ -123,6 +125,20 @@ Palette "Cobalt with pomegranate".
 | Journal              | `#E4ECF8` / `#1D4E9E` | `#182C4D` / `#7FB0F5` |
 | Selective conference | `#FBE9EA` / `#B3263A` | `#3A1A28` / `#F0768A` |
 | Thesis               | `#FBF0D9` / `#8A5A00` | `#3A2C10` / `#E9B95A` |
+
+## Blog
+
+- List (/blog/): the news rows. Date at the left (104px column, muted); at the right the
+  title (weight 500, accent link) and the one-sentence description (muted). Newest first.
+- Post: title, muted date (and "· Updated …"), the body in the same Prose style as news
+  posts and course pages, then "← All posts".
+- Inside posts: code highlighted with day and night token colors (GitHub's light and dark
+  themes, with the light comment gray darkened to pass 4.5:1 on surface); math typeset
+  with KaTeX in the text color, display equations scrolling sideways on phones; figure
+  captions muted below the image; tables with hairline rows (line-strong under the
+  header), scrolling sideways when too wide; footnotes below a hairline at the end.
+- Nav: "Blog" between Teaching and CV, only when the blog is switched on and has a
+  published post.
 
 ## Logo: ikat diamond
 
@@ -173,4 +189,5 @@ Use it at 32px in the top bar and as the favicon.
   keep their paths.
 - Google Analytics ID `G-JRCPT6HKBW` and the Search Console verification from the
   al-folio `_config.yml` are added only at launch, not during development.
-- News files and `papers.bib` stay al-folio compatible.
+- News files, blog posts and `papers.bib` stay al-folio compatible. Blog post URLs follow
+  al-folio's `/blog/<year>/<name>/`.

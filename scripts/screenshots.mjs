@@ -1,5 +1,6 @@
 // Screenshots of the home, publications (plus a filtered view), team, teaching
-// (index and one course), news (index and one full post) and 404 pages,
+// (index and one course), news (index and one full post), blog (index and the
+// formatting-test draft, when the blog is on: see below) and 404 pages,
 // in day and night mode, at 1280 and 390 px wide, saved to .screenshots/ (git-ignored).
 // Long pages are captured down to MAX_HEIGHT only. Also reports
 // requests to other hosts, text heavier than weight 500, horizontal overflow, and
@@ -9,7 +10,8 @@
 // or, for another address: npm run screenshots -- http://localhost:4322
 // Uses the locally installed Google Chrome (set CHROME_PATH to use another).
 // The course and news-post pages below are examples: if those files are removed,
-// point them at another course or post.
+// point them at another course or post. The blog pages are skipped when the site has
+// none (blog switched off); the draft post shows only in "npm run dev".
 import { mkdirSync, readFileSync } from "node:fs";
 import { chromium } from "playwright-core";
 
@@ -34,8 +36,18 @@ const pages = [
 	{ name: "course", path: "/teaching/2026-fall-ece888/" },
 	{ name: "news", path: "/news/" },
 	{ name: "news-post", path: "/news/20241216_announcement_laplace/" },
+	{ name: "blog", path: "/blog/", optional: true },
+	{ name: "blog-post", path: "/blog/2026/formatting-test/", optional: true },
 	{ name: "404", path: "/this-page-does-not-exist/" },
 ];
+// Leave out optional pages the site doesn't have.
+for (const page of pages.filter((p) => p.optional)) {
+	const response = await fetch(new URL(page.path, base));
+	if (!response.ok) {
+		console.log(`skipping ${page.path} (not on this site)`);
+		pages.splice(pages.indexOf(page), 1);
+	}
+}
 // CSS pixels from the top of the page; full-page captures of /publications/ are ~9 MB.
 const MAX_HEIGHT = 2000;
 const widths = [1280, 390];

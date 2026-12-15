@@ -1,0 +1,42 @@
+---
+// /blog/: every blog post (src/content/blog/*.md), newest first, in the news-list
+// rows: the date in the label column, then the title and its one-sentence description.
+// Built only when the blog is on and has posts (src/utils/blog.ts); the rest
+// parameter lets getStaticPaths return no page at all when it is off.
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getPosts, postUrl, type Post } from "../../utils/blog";
+import { formatNewsDate, isoDate } from "../../utils/news";
+import { site } from "../../utils/site";
+import { typesetText } from "../../utils/typography";
+
+export async function getStaticPaths() {
+	const posts = await getPosts();
+	return posts.length > 0 ? [{ params: { index: undefined }, props: { posts } }] : [];
+}
+
+interface Props {
+	posts: Post[];
+}
+
+const { posts } = Astro.props;
+---
+
+<BaseLayout title="Blog" description={`Blog posts by ${site.name}.`}>
+	<h1 class="page-title">Blog</h1>
+
+	<ul class="mt-8 space-y-4">
+		{posts.map((post) => (
+			<li class="label-row">
+				<time datetime={isoDate(post.data.date)} class="text-muted">
+					{formatNewsDate(post.data.date)}
+				</time>
+				<div class="leading-normal">
+					<h2 class="font-medium text-pretty">
+						<a href={postUrl(post)} class="link" set:html={typesetText(post.data.title)} />
+					</h2>
+					<p class="text-muted text-pretty" set:html={typesetText(post.data.description)} />
+				</div>
+			</li>
+		))}
+	</ul>
+</BaseLayout>

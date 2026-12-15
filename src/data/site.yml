@@ -82,9 +82,16 @@
 #     lab                   Lab website, full URL.
 #                           Example: lab: https://cig.ece.wisc.edu/
 #
+#   google_analytics   [optional]
+#     Google Analytics measurement ID. The tag is added only to the built
+#     site (npm run build), never in npm run dev, and it loads only when the
+#     page is opened at the real address (kamilov.io), so previews aren't
+#     counted.
+#     Example: google_analytics: G-JRCPT6HKBW
+#
 #   google_site_verification   [optional]
-#     Token from Google Search Console's "HTML tag" method. Add only at
-#     launch (see DESIGN.md).
+#     Token from Google Search Console's "HTML tag" method, added as a meta
+#     tag to the built site only (not in npm run dev).
 #     Example: google_site_verification: abc123...
 #=======================================================================
 
@@ -115,3 +122,7 @@ social:
   x: prof_kamilov
   threads: prof_kamilov
   lab: https://cig.ece.wisc.edu/
+
+google_analytics: G-JRCPT6HKBW
+
+google_site_verification: _3WpsdGp-wYetkP6YHOie586q-jjB-k2oCE3VnYKeAA

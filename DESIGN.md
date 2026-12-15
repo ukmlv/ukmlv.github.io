@@ -208,6 +208,7 @@ Use it at 32px in the top bar and as the favicon.
   `/news/`, always with a trailing slash. Files under `/assets/pdf/` and `/assets/img/`
   keep their paths.
 - Google Analytics ID `G-JRCPT6HKBW` and the Search Console verification from the
-  al-folio `_config.yml` are added only at launch, not during development.
+  al-folio `_config.yml` are set in `src/data/site.yml` and emitted only in production
+  builds, never by `npm run dev`; Analytics loads only at the real address (kamilov.io).
 - News files, blog posts and `papers.bib` stay al-folio compatible. Blog post URLs follow
   al-folio's `/blog/<year>/<name>/`.

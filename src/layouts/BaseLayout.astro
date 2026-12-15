@@ -4,6 +4,7 @@
 // Pages pass their title and one-sentence description as props.
 import { Icon } from "astro-icon/components";
 import "../styles/global.css";
+import Analytics from "../components/Analytics.astro";
 import Logo from "../components/Logo.astro";
 import SiteSearch from "../components/SiteSearch.astro";
 import { blogIsVisible } from "../utils/blog";
@@ -78,6 +79,7 @@ const currentPath = stripSlash(Astro.url.pathname);
 const fullTitle = currentPath === "/" ? site.name : `${title} · ${site.name}`;
 const year = new Date().getFullYear();
 const isHome = currentPath === "/";
+const isProduction = import.meta.env.PROD;
 
 // Footer icons (Iconify sets, inlined at build time), keyed like site.links.
 const linkIcons: Record<string, string> = {
@@ -118,7 +120,11 @@ const linkIcons: Record<string, string> = {
 		{stylesheets.map((href) => (
 			<link rel="stylesheet" href={href} />
 		))}
-		{site.google_site_verification && <meta name="google-site-verification" content={site.google_site_verification} />}
+		{/* Search Console verification and Google Analytics: built site only, never in npm run dev. */}
+		{isProduction && site.google_site_verification && (
+			<meta name="google-site-verification" content={site.google_site_verification} />
+		)}
+		{isProduction && site.google_analytics && <Analytics id={site.google_analytics} />}
 
 		<meta property="og:title" content={fullTitle} />
 		<meta property="og:description" content={description} />

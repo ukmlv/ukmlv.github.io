@@ -1,0 +1,33 @@
+---
+// Google Analytics (gtag.js), in the <head> of every page through BaseLayout.astro.
+// BaseLayout adds it only to production builds (`npm run build`) and only when
+// `google_analytics` is set in src/data/site.yml, so `npm run dev` has none.
+//
+// The snippet is Google's standard one, with one change: it loads gtag.js only when the
+// page is opened at the site's own address (`site` in astro.config.mjs, kamilov.io).
+// `npm run preview`, the screenshot script and local copies of the built site therefore
+// send nothing to Google and don't show up in the statistics.
+interface Props {
+	// Measurement ID, e.g. G-JRCPT6HKBW.
+	id: string;
+}
+
+const { id } = Astro.props;
+const host = new URL(Astro.site!).hostname;
+---
+
+<script is:inline define:vars={{ id, host }}>
+	if (location.hostname === host) {
+		window.dataLayer = window.dataLayer || [];
+		// As in Google's snippet: gtag.js reads the `arguments` objects pushed here.
+		const gtag = function () {
+			window.dataLayer.push(arguments);
+		};
+		gtag("js", new Date());
+		gtag("config", id);
+		const tag = document.createElement("script");
+		tag.async = true;
+		tag.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(id)}`;
+		document.head.append(tag);
+	}
+</script>

@@ -633,6 +633,11 @@ These are all in `src/data/site.yml`; each field is explained at the top of that
 | Name highlighted in author lists                        | `publications: highlight_author`             |
 | When author lists are shortened, and to how many        | `publications: authors_max`, `authors_shown` |
 | Footer icons: Telegram, ORCID, Scholar, X, Threads, lab | `social:` (delete a line to hide that icon)  |
+| Google Analytics measurement ID                         | `google_analytics`                           |
+| Google Search Console verification token                | `google_site_verification`                   |
+
+Analytics and the Search Console tag are added only to the built site (`npm run build`), never in `npm run dev`, and
+Analytics runs only on kamilov.io itself, so your own previews aren't counted. Delete either line to turn it off.
 
 After changing `name` or `affiliation`, regenerate the link-preview image: `npm run og-image`, then commit
 `public/og-default.png`.

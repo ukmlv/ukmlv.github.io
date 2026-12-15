@@ -49,6 +49,10 @@ const schema = z.object({
 		threads: handle("prof_kamilov").optional(),
 		lab: z.url().optional(),
 	}),
+	google_analytics: z
+		.string()
+		.regex(/^G-[A-Z0-9]+$/, 'must be a Google Analytics measurement ID like "G-JRCPT6HKBW"')
+		.optional(),
 	google_site_verification: z.string().min(1).optional(),
 });
 

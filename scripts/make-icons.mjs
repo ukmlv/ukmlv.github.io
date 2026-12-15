@@ -1,9 +1,7 @@
 // Generates the favicons from the suzani pomegranate (src/components/Logo.astro) in the day
 // colors (src/styles/global.css): public/favicon.svg, favicon.ico (16, 32, 48 px),
 // apple-touch-icon.png (180 px) and icon-512.png.
-// Below 32 px the inner ring and center blur into a muddy spot, so the 16 px image and
-// favicon.svg (which browsers draw at 16 px in the tab) use the simplified mark: solid
-// fruit and crown with the leaves. The larger images use the full drawing.
+// Every size uses the same drawing; the curved highlight still reads at 16 px.
 // Run: npm run icons (after changing the logo or the colors), then commit the files.
 import { writeFileSync } from "node:fs";
 import sharp from "sharp";
@@ -11,14 +9,10 @@ import { color, logoSvg } from "./logo.mjs";
 
 const background = color("background");
 
-// The simplified mark below this size (see the comment at the top).
-const FULL_FROM = 32;
-const simple = (size) => size < FULL_FROM;
-
-writeFileSync("public/favicon.svg", `${logoSvg(32, { simple: true })}\n`);
+writeFileSync("public/favicon.svg", `${logoSvg(32)}\n`);
 
 const png = (size) =>
-	sharp(Buffer.from(logoSvg(size, { simple: simple(size) })))
+	sharp(Buffer.from(logoSvg(size)))
 		.png()
 		.toBuffer();
 

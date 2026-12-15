@@ -48,8 +48,8 @@ Palette "Cobalt with pomegranate".
 
 - line-strong is the lightest value on the line→muted scale that reaches 3:1 against
   the background.
-- highlight (pomegranate) is used in exactly two places: the logo's fruit (crown, fruit
-  and seed core) and the selective-conference venue tab. Nowhere else.
+- highlight (pomegranate) is used in exactly two places: the logo's crown and fruit, and
+  the selective-conference venue tab. Nowhere else.
 - accent (cobalt) is for links and interactive states, and also colors the logo's two
   leaves.
 
@@ -147,14 +147,18 @@ Palette "Cobalt with pomegranate".
 ## Logo: suzani pomegranate
 
 A pomegranate as it appears in suzani embroidery, the traditional Uzbek needlework: a
-round fruit with a three-pointed crown, an inner ring of seeds and a dark center, between
-two leaves. Leaves in accent (cobalt), crown and fruit in highlight (pomegranate), the
-inner ring in background, the seed core in highlight and the center in ink, so it adapts
-to both modes. Smooth curves: no crisp-edges rendering.
-Use it at 32px in the top bar (alone on the home page, followed by the name elsewhere) and
-for the favicons and the link-preview image. Below 32px (the 16px favicon and the SVG
-favicon, which browsers draw at 16px in the tab) the inner ring and center blur into a
-muddy spot, so those use a simplified mark: solid fruit and crown with the leaves.
+round fruit with a three-pointed crown between two leaves, and one curved highlight on the
+upper left of the fruit. Leaves in accent (cobalt), crown and fruit in highlight
+(pomegranate), the highlight stroke in background (the page color), so it adapts to both
+modes. The logo does not use ink. Smooth curves: no crisp-edges rendering.
+
+The mark appears in exactly three places, and nowhere else (not in the footer):
+
+- the top bar, at 32px: alone on the home page, followed by the name elsewhere;
+- the favicons and the link-preview image;
+- the page-not-found page, at 104px, centered above the "Page not found" heading,
+  decorative (aria-hidden). That page is centered (mark, heading, message, links and the
+  search box), the one exception to the left-aligned layout.
 
 ```html
 <svg viewBox="0 0 80 80" aria-hidden="true">
@@ -164,10 +168,14 @@ muddy spot, so those use a simplified mark: solid fruit and crown with the leave
   <!-- crown and fruit: highlight (pomegranate) -->
   <path d="M31 26 L28 9 L36 18 L40 7 L44 18 L52 9 L49 26 Z" fill="var(--color-highlight)" />
   <circle cx="40" cy="47" r="23" fill="var(--color-highlight)" />
-  <!-- inner ring: background; seed core: highlight; center: ink -->
-  <circle cx="40" cy="47" r="14" fill="var(--color-background)" />
-  <circle cx="40" cy="47" r="9.5" fill="var(--color-highlight)" />
-  <circle cx="40" cy="47" r="3.5" fill="var(--color-ink)" />
+  <!-- one curved highlight, in the page background color -->
+  <path
+    d="M26 44 A15 15 0 0 1 36 33"
+    fill="none"
+    stroke="var(--color-background)"
+    stroke-width="3.4"
+    stroke-linecap="round"
+  />
 </svg>
 ```
 

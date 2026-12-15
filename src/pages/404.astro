@@ -1,7 +1,9 @@
 ---
 // The "page not found" page (GitHub Pages serves dist/404.html for unknown URLs):
-// a short message, links to the main pages, and a search box for /publications/.
+// the logo at 104px (decorative), a short message, links to the main pages, and a search
+// box for /publications/. Centered: the one page that isn't left-aligned (DESIGN.md).
 import BaseLayout from "../layouts/BaseLayout.astro";
+import Logo from "../components/Logo.astro";
 import { blogIsVisible } from "../utils/blog";
 
 // The top-bar menu (navLinks in BaseLayout.astro) plus News. Keep the two in step.
@@ -18,37 +20,40 @@ const links = [
 ---
 
 <BaseLayout title="Page not found" description="This page could not be found." noindex>
-	<h1 class="page-title">Page not found</h1>
-	<p class="mt-2 text-muted">This page may have moved, or the link may be out of date.</p>
+	<div class="text-center">
+		<Logo class="mx-auto size-mark-large" />
+		<h1 class="page-title mt-6">Page not found</h1>
+		<p class="mt-2 text-muted">This page may have moved, or the link may be out of date.</p>
 
-	<nav aria-label="Site pages" class="mt-6">
-		<ul class="flex flex-wrap gap-x-5 gap-y-1">
-			{links.map(({ href, label }) => (
-				<li>
-					<a href={href} class="link">
-						{label}
-					</a>
-				</li>
-			))}
-		</ul>
-	</nav>
+		<nav aria-label="Site pages" class="mt-6">
+			<ul class="flex flex-wrap justify-center gap-x-5 gap-y-1">
+				{links.map(({ href, label }) => (
+					<li>
+						<a href={href} class="link">
+							{label}
+						</a>
+					</li>
+				))}
+			</ul>
+		</nav>
 
-	<form action="/publications/" method="get" role="search" class="mt-8 max-w-md">
-		<label for="notfound-search" class="mb-2 block text-muted">
-			Looking for a paper?
-		</label>
-		<div class="flex gap-2">
-			<input
-				id="notfound-search"
-				name="q"
-				type="search"
-				autocomplete="off"
-				placeholder="Search publications"
-				class="text-field min-w-0 flex-1 px-3 py-1.5"
-			/>
-			<button type="submit" class="button-outline px-3">
-				Search
-			</button>
-		</div>
-	</form>
+		<form action="/publications/" method="get" role="search" class="mx-auto mt-8 max-w-md">
+			<label for="notfound-search" class="mb-2 block text-muted">
+				Looking for a paper?
+			</label>
+			<div class="flex gap-2">
+				<input
+					id="notfound-search"
+					name="q"
+					type="search"
+					autocomplete="off"
+					placeholder="Search publications"
+					class="text-field min-w-0 flex-1 px-3 py-1.5"
+				/>
+				<button type="submit" class="button-outline px-3">
+					Search
+				</button>
+			</div>
+		</form>
+	</div>
 </BaseLayout>

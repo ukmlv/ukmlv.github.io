@@ -85,6 +85,8 @@
 	--spacing-gutter: 28px;
 	--spacing-label: 104px;
 	--spacing-portrait: 104px;
+	/* The logo on the page-not-found page (size-mark-large). */
+	--spacing-mark-large: 104px;
 }
 
 @layer base {

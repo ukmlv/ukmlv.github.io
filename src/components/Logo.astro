@@ -1,11 +1,13 @@
 ---
-// The suzani pomegranate logo (DESIGN.md), used in the top bar (BaseLayout.astro).
-// Leaves in accent (cobalt); crown, fruit and seed core in highlight (pomegranate); the
-// inner ring in background; the center in ink. The fills are color tokens, so it follows
-// the day/night colors. Decorative: the surrounding link carries the name.
-// This file is the only copy of the drawing: scripts/logo.mjs reads the shapes below to
-// draw the favicons and the link-preview image (npm run icons, npm run og-image), so keep
-// one shape per line with its fill-<token> class.
+// The suzani pomegranate logo (DESIGN.md): leaves in accent (cobalt), crown and fruit in
+// highlight (pomegranate), and one curved highlight stroke in the page background color.
+// The colors are tokens, so it follows the day/night colors. Decorative: the surrounding
+// link (or heading) carries the meaning.
+// Used in exactly three places: the top bar (BaseLayout.astro, 32px), the 404 page
+// (404.astro, 104px), and through scripts/logo.mjs the favicons and the link-preview
+// image (npm run icons, npm run og-image). This file is the only copy of the drawing:
+// logo.mjs reads the shapes below, so keep one shape per line with its fill-<token> or
+// stroke-<token> class.
 interface Props {
 	class?: string;
 }
@@ -19,8 +21,6 @@ const { class: className = "size-8" } = Astro.props;
 	{/* Crown and fruit */}
 	<path d="M31 26 L28 9 L36 18 L40 7 L44 18 L52 9 L49 26 Z" class="fill-highlight" />
 	<circle cx="40" cy="47" r="23" class="fill-highlight" />
-	{/* Inner ring, seed core and center */}
-	<circle cx="40" cy="47" r="14" class="fill-background" />
-	<circle cx="40" cy="47" r="9.5" class="fill-highlight" />
-	<circle cx="40" cy="47" r="3.5" class="fill-ink" />
+	{/* One curved highlight on the fruit */}
+	<path d="M26 44 A15 15 0 0 1 36 33" fill="none" stroke-width="3.4" stroke-linecap="round" class="stroke-background" />
 </svg>

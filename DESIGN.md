@@ -8,8 +8,8 @@ Follow it for every visual change. If a request conflicts with it, ask before de
 - Compact, single column, with generous whitespace. Everything on a page in one scroll.
 - One text typeface, plus a monospace for buttons and tags; one accent color (cobalt
   blue, after Uzbek tilework) for links and interactive states. Pomegranate is a second,
-  rare color, used only in the logo and the selective-conference venue tab.
-  The only decoration is the ikat diamond logo.
+  rare color, used only in the logo's fruit and the selective-conference venue tab.
+  The only decoration is the suzani pomegranate logo.
 - No decorative pattern bands, hero sections, call-to-action buttons, or cards.
 - Easy to edit: every color, font, and size is a named token in one place
   (`src/styles/global.css`). Content lives in Markdown, YAML, and BibTeX, never in page code.
@@ -33,23 +33,25 @@ Follow it for every visual change. If a request conflicts with it, ask before de
 
 Palette "Cobalt with pomegranate".
 
-| Token        | Day       | Night     | Use                                                          |
-| ------------ | --------- | --------- | ------------------------------------------------------------ |
-| background   | `#FFFFFF` | `#10172A` | page                                                         |
-| ink          | `#1A2233` | `#EEE9DF` | text                                                         |
-| muted        | `#5F6675` | `#A0A8B8` | dates, authors, captions                                     |
-| accent       | `#1D4E9E` | `#7FB0F5` | cobalt: links, link hover, current-nav underline, focus      |
-| accent-hover | `#163C7A` | `#A9CBFA` | link hover                                                   |
-| highlight    | `#B3263A` | `#F0768A` | pomegranate: logo outer shape, selective-conference tab only |
-| line         | `#E4E7EC` | `#262E45` | hairlines, dividers                                          |
-| line-strong  | `#9095A1` | `#5C6477` | outlines of controls (3:1)                                   |
-| surface      | `#F6F7F9` | `#0B1120` | rare panel backgrounds                                       |
-| gold         | `#8B6508` | `#E9B95A` | award text                                                   |
+| Token        | Day       | Night     | Use                                                                  |
+| ------------ | --------- | --------- | -------------------------------------------------------------------- |
+| background   | `#FFFFFF` | `#10172A` | page                                                                 |
+| ink          | `#1A2233` | `#EEE9DF` | text                                                                 |
+| muted        | `#5F6675` | `#A0A8B8` | dates, authors, captions                                             |
+| accent       | `#1D4E9E` | `#7FB0F5` | cobalt: links, link hover, current-nav underline, focus, logo leaves |
+| accent-hover | `#163C7A` | `#A9CBFA` | link hover                                                           |
+| highlight    | `#B3263A` | `#F0768A` | pomegranate: logo fruit, selective-conference tab only               |
+| line         | `#E4E7EC` | `#262E45` | hairlines, dividers                                                  |
+| line-strong  | `#9095A1` | `#5C6477` | outlines of controls (3:1)                                           |
+| surface      | `#F6F7F9` | `#0B1120` | rare panel backgrounds                                               |
+| gold         | `#8B6508` | `#E9B95A` | award text                                                           |
 
 - line-strong is the lightest value on the line→muted scale that reaches 3:1 against
   the background.
-- highlight (pomegranate) is used in exactly two places: the outer shape of the logo
-  and the selective-conference venue tab. Nowhere else.
+- highlight (pomegranate) is used in exactly two places: the logo's fruit (crown, fruit
+  and seed core) and the selective-conference venue tab. Nowhere else.
+- accent (cobalt) is for links and interactive states, and also colors the logo's two
+  leaves.
 
 - Night mode is a full theme, switched by `data-mode="night"` on `<html>`.
   Default to the system preference; the toggle overrides it and the choice is remembered.
@@ -142,39 +144,30 @@ Palette "Cobalt with pomegranate".
 - Nav: "Blog" between Teaching and CV, only when the blog is switched on and has a
   published post.
 
-## Logo: ikat diamond
+## Logo: suzani pomegranate
 
-A stepped diamond with slightly offset rows, like the feathered edge of ikat cloth.
-Outer shape in highlight (pomegranate), middle in ink, core in background, so it adapts
-to both modes.
-Use it at 32px in the top bar and as the favicon.
+A pomegranate as it appears in suzani embroidery, the traditional Uzbek needlework: a
+round fruit with a three-pointed crown, an inner ring of seeds and a dark center, between
+two leaves. Leaves in accent (cobalt), crown and fruit in highlight (pomegranate), the
+inner ring in background, the seed core in highlight and the center in ink, so it adapts
+to both modes. Smooth curves: no crisp-edges rendering.
+Use it at 32px in the top bar (alone on the home page, followed by the name elsewhere) and
+for the favicons and the link-preview image. Below 32px (the 16px favicon and the SVG
+favicon, which browsers draw at 16px in the tab) the inner ring and center blur into a
+muddy spot, so those use a simplified mark: solid fruit and crown with the leaves.
 
 ```html
 <svg viewBox="0 0 80 80" aria-hidden="true">
-  <g fill="var(--color-highlight)">
-    <rect x="37" y="10" width="8" height="6" />
-    <rect x="29" y="16" width="20" height="6" />
-    <rect x="25" y="22" width="32" height="6" />
-    <rect x="17" y="28" width="44" height="6" />
-    <rect x="13" y="34" width="56" height="6" />
-    <rect x="11" y="40" width="56" height="6" />
-    <rect x="19" y="46" width="44" height="6" />
-    <rect x="23" y="52" width="32" height="6" />
-    <rect x="31" y="58" width="20" height="6" />
-    <rect x="35" y="64" width="8" height="6" />
-  </g>
-  <g fill="var(--color-ink)">
-    <rect x="37" y="22" width="8" height="6" />
-    <rect x="29" y="28" width="20" height="6" />
-    <rect x="25" y="34" width="32" height="6" />
-    <rect x="23" y="40" width="32" height="6" />
-    <rect x="31" y="46" width="20" height="6" />
-    <rect x="35" y="52" width="8" height="6" />
-  </g>
-  <g fill="var(--color-background)">
-    <rect x="37" y="34" width="8" height="6" />
-    <rect x="35" y="40" width="8" height="6" />
-  </g>
+  <!-- two leaves: accent (cobalt) -->
+  <ellipse cx="15" cy="54" rx="6" ry="13" transform="rotate(-35 15 54)" fill="var(--color-accent)" />
+  <ellipse cx="65" cy="54" rx="6" ry="13" transform="rotate(35 65 54)" fill="var(--color-accent)" />
+  <!-- crown and fruit: highlight (pomegranate) -->
+  <path d="M31 26 L28 9 L36 18 L40 7 L44 18 L52 9 L49 26 Z" fill="var(--color-highlight)" />
+  <circle cx="40" cy="47" r="23" fill="var(--color-highlight)" />
+  <!-- inner ring: background; seed core: highlight; center: ink -->
+  <circle cx="40" cy="47" r="14" fill="var(--color-background)" />
+  <circle cx="40" cy="47" r="9.5" fill="var(--color-highlight)" />
+  <circle cx="40" cy="47" r="3.5" fill="var(--color-ink)" />
 </svg>
 ```
 

@@ -1,4 +1,12 @@
 @import "tailwindcss";
+/* Tailwind makes a class for every utility name it finds in the project's files. The
+   documentation (DESIGN.md, EDITING.md, … and templates/) quotes code, so it is left out:
+   editing the docs never changes the site's CSS. */
+@source not "../../*.md";
+@source not "../../templates";
+/* The logo's leaves are tilted with the SVG attribute of that name (Logo.astro); the
+   utility class of the same name is never used, so it is not generated. */
+@source not inline("transform");
 @plugin "@tailwindcss/typography";
 
 /* Source Serif 4, self-hosted from Fontsource: variable weight and optical size (opsz),
@@ -18,10 +26,10 @@
 	--color-background: #ffffff;
 	--color-ink: #1a2233;
 	--color-muted: #5f6675;
-	/* Cobalt: links, link hover, current-nav underline, focus ring. */
+	/* Cobalt: links, link hover, current-nav underline, focus ring, and the logo's leaves. */
 	--color-accent: #1d4e9e;
 	--color-accent-hover: #163c7a;
-	/* Pomegranate, used in exactly two places: the logo's outer shape (Logo.astro)
+	/* Pomegranate, used in exactly two places: the logo's fruit (Logo.astro)
 	   and the selective-conference venue tab. Nowhere else. */
 	--color-highlight: #b3263a;
 	--color-line: #e4e7ec;

@@ -1,4 +1,4 @@
-// Generates public/og-default.png, the 1200×630 link-preview image: the ikat diamond,
+// Generates public/og-default.png, the 1200×630 link-preview image: the suzani pomegranate,
 // the name and the affiliation (src/data/site.yml) in the body font and the day colors.
 // Rendered in the locally installed Google Chrome through playwright-core, so the
 // self-hosted font is used exactly as on the site (set CHROME_PATH to use another
@@ -9,7 +9,7 @@ import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { chromium } from "playwright-core";
 import { parse } from "yaml";
-import { color, diamondSvg } from "./logo.mjs";
+import { color, logoSvg } from "./logo.mjs";
 
 // The body font's upright variable file (Fontsource), embedded in the image's page.
 const FONT_FILE = "@fontsource-variable/source-serif-4/files/source-serif-4-latin-opsz-normal.woff2";
@@ -38,7 +38,7 @@ const html = `<!doctype html>
 	h1 { margin: 0; font-size: 72px; font-weight: 500; line-height: 1.1; color: ${color("ink")}; }
 	p { margin: -16px 0 0; font-size: 34px; font-weight: 400; color: ${color("muted")}; }
 </style></head>
-<body>${diamondSvg(150)}<h1>${escape(site.name)}</h1><p>${escape(site.affiliation)}</p></body></html>`;
+<body>${logoSvg(150)}<h1>${escape(site.name)}</h1><p>${escape(site.affiliation)}</p></body></html>`;
 
 const browser = await chromium.launch(
 	process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : { channel: "chrome" },

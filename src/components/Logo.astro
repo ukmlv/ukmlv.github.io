@@ -1,44 +1,26 @@
 ---
-// The ikat diamond logo (DESIGN.md), used in the top bar (BaseLayout.astro): outer rows
-// in highlight (pomegranate), middle in ink, core in background, so it follows the day/night colors.
-// Decorative: the surrounding link carries the name.
-// This file is the only copy of the shape: scripts/logo.mjs reads the <rect>s below to
-// draw the favicons and the link-preview image (npm run icons, npm run og-image).
+// The suzani pomegranate logo (DESIGN.md), used in the top bar (BaseLayout.astro).
+// Leaves in accent (cobalt); crown, fruit and seed core in highlight (pomegranate); the
+// inner ring in background; the center in ink. The fills are color tokens, so it follows
+// the day/night colors. Decorative: the surrounding link carries the name.
+// This file is the only copy of the drawing: scripts/logo.mjs reads the shapes below to
+// draw the favicons and the link-preview image (npm run icons, npm run og-image), so keep
+// one shape per line with its fill-<token> class.
 interface Props {
 	class?: string;
 }
 const { class: className = "size-8" } = Astro.props;
 ---
 
-<svg
-	viewBox="0 0 80 80"
-	shape-rendering="crispEdges"
-	aria-hidden="true"
-	focusable="false"
-	class:list={["shrink-0", className]}
->
-	<g class="fill-highlight">
-		<rect x="37" y="10" width="8" height="6" />
-		<rect x="29" y="16" width="20" height="6" />
-		<rect x="25" y="22" width="32" height="6" />
-		<rect x="17" y="28" width="44" height="6" />
-		<rect x="13" y="34" width="56" height="6" />
-		<rect x="11" y="40" width="56" height="6" />
-		<rect x="19" y="46" width="44" height="6" />
-		<rect x="23" y="52" width="32" height="6" />
-		<rect x="31" y="58" width="20" height="6" />
-		<rect x="35" y="64" width="8" height="6" />
-	</g>
-	<g class="fill-ink">
-		<rect x="37" y="22" width="8" height="6" />
-		<rect x="29" y="28" width="20" height="6" />
-		<rect x="25" y="34" width="32" height="6" />
-		<rect x="23" y="40" width="32" height="6" />
-		<rect x="31" y="46" width="20" height="6" />
-		<rect x="35" y="52" width="8" height="6" />
-	</g>
-	<g class="fill-background">
-		<rect x="37" y="34" width="8" height="6" />
-		<rect x="35" y="40" width="8" height="6" />
-	</g>
+<svg viewBox="0 0 80 80" aria-hidden="true" focusable="false" class:list={["shrink-0", className]}>
+	{/* Two leaves */}
+	<ellipse cx="15" cy="54" rx="6" ry="13" transform="rotate(-35 15 54)" class="fill-accent" />
+	<ellipse cx="65" cy="54" rx="6" ry="13" transform="rotate(35 65 54)" class="fill-accent" />
+	{/* Crown and fruit */}
+	<path d="M31 26 L28 9 L36 18 L40 7 L44 18 L52 9 L49 26 Z" class="fill-highlight" />
+	<circle cx="40" cy="47" r="23" class="fill-highlight" />
+	{/* Inner ring, seed core and center */}
+	<circle cx="40" cy="47" r="14" class="fill-background" />
+	<circle cx="40" cy="47" r="9.5" class="fill-highlight" />
+	<circle cx="40" cy="47" r="3.5" class="fill-ink" />
 </svg>

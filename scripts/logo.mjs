@@ -1,5 +1,5 @@
-// Shared by the icon scripts: the ikat diamond from src/components/Logo.astro and the
-// day colors from src/styles/global.css, so both files stay the single source.
+// Shared by the icon scripts: the suzani pomegranate from src/components/Logo.astro and
+// the day colors from src/styles/global.css, so both files stay the single source.
 import { readFileSync } from "node:fs";
 
 const css = readFileSync("src/styles/global.css", "utf8");
@@ -14,16 +14,24 @@ export const color = (name) => {
 
 const logo = readFileSync("src/components/Logo.astro", "utf8");
 
-// The diamond's <rect>s, grouped by fill token (accent, ink, background).
-const groups = [...logo.matchAll(/<g class="fill-(\w+)">([\s\S]*?)<\/g>/g)].map(([, token, rects]) => ({
-	token,
-	rects: [...rects.matchAll(/<rect ([^>]*?)\s*\/>/g)].map((m) => `<rect ${m[1]}/>`).join(""),
-}));
-if (groups.length !== 3) throw new Error('src/components/Logo.astro: expected three <g class="fill-…"> groups');
+// The drawing's shapes in order, each with its fill token (accent, highlight, background, ink).
+const shapes = [...logo.matchAll(/<(ellipse|path|circle)\s([^>]*?)\s*class="fill-(\w+)"\s*\/>/g)].map(
+	([, tag, attributes, token]) => ({ tag, attributes, token }),
+);
+if (shapes.length !== 7) {
+	throw new Error(
+		`src/components/Logo.astro: expected 7 shapes (<ellipse>, <path> or <circle> with class="fill-…"), found ${shapes.length}`,
+	);
+}
 
-// The diamond as SVG markup in day colors, in the 80×80 coordinate space of Logo.astro.
-export const diamond = groups.map(({ token, rects }) => `<g fill="${color(token)}">${rects}</g>`).join("");
+// The pomegranate as SVG markup in day colors, in the 80×80 coordinate space of Logo.astro.
+// `simple` leaves out the inner ring, seed core and center (the shapes after the fruit
+// circle): a solid fruit and crown with the leaves, for icons under 32 px.
+const markup = ({ simple = false } = {}) =>
+	(simple ? shapes.slice(0, 4) : shapes)
+		.map(({ tag, attributes, token }) => `<${tag} ${attributes} fill="${color(token)}"/>`)
+		.join("");
 
-// Standalone SVG cropped to the diamond (it spans x 11–69, y 10–70) with a small margin.
-export const diamondSvg = (size) =>
-	`<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="8 8 64 64" shape-rendering="crispEdges">${diamond}</svg>`;
+// Standalone SVG cropped to the drawing (it spans about x 6–74, y 7–70) with a small margin.
+export const logoSvg = (size, options) =>
+	`<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="4 2.5 72 72">${markup(options)}</svg>`;

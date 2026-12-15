@@ -18,7 +18,7 @@
     "astro": "astro"
   },
   "dependencies": {
-    "@astrojs/markdown-satteri": "0.4.5",
+    "@astrojs/markdown-satteri": "0.4.7",
     "@astrojs/rss": "4.0.20",
     "@astrojs/sitemap": "3.7.4",
     "@fontsource-variable/source-serif-4": "5.3.2",
@@ -28,7 +28,7 @@
     "@retorquere/bibtex-parser": "11.0.0",
     "@shikijs/themes": "4.5.0",
     "@tailwindcss/vite": "^4.3.3",
-    "astro": "^7.4.2",
+    "astro": "7.4.7",
     "astro-icon": "1.2.0",
     "katex": "0.19.1",
     "pagefind": "1.6.0",

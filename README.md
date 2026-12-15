@@ -1,7 +1,8 @@
 # kamilov-site
 
 Personal academic site of Ulugbek S. Kamilov, to be served at <https://kamilov.io>. Built with Astro and Tailwind CSS.
-This repository is private and has no deployment yet.
+This repository is private and nothing publishes from it. The deploy workflow (`.github/workflows/deploy.yml`) runs
+only in the public repository ukmlv/ukmlv.github.io; [LAUNCH.md](LAUNCH.md) is the checklist for the switch.
 
 - **New computer?** Follow [Setting up on a new computer](EDITING.md#setting-up-on-a-new-computer).
 - **Changing content or design?** [EDITING.md](EDITING.md) has step-by-step instructions and templates for every

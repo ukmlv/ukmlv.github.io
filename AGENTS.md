@@ -1,6 +1,6 @@
 # Project guide
 
-Personal academic site of Ulugbek S. Kamilov (https://kamilov.io), built with Astro and Tailwind v4 (`@tailwindcss/vite`, plus `@tailwindcss/typography`). It started from the codebase of the Computational Imaging Group's site (https://cig.ece.wisc.edu); its content comes from the earlier al-folio site (ukmlv.github.io). This is a private repository with no deployment yet: there is no GitHub Actions workflow, and nothing publishes from it.
+Personal academic site of Ulugbek S. Kamilov (https://kamilov.io), built with Astro and Tailwind v4 (`@tailwindcss/vite`, plus `@tailwindcss/typography`). It started from the codebase of the Computational Imaging Group's site (https://cig.ece.wisc.edu); its content comes from the earlier al-folio site (ukmlv.github.io). This is a private repository and nothing publishes from it: `.github/workflows/deploy.yml` (Astro's `withastro/action` plus `actions/deploy-pages`) runs only when the repository is `ukmlv/ukmlv.github.io`, on pushes to `master`; `public/CNAME` holds `kamilov.io`. `LAUNCH.md` is the hand-run checklist for switching kamilov.io over (and back). Keep the repository guard and the trigger branch when editing the workflow.
 
 **Follow `DESIGN.md` for all visual work** (layout, colors, typography, components). If a request conflicts with it, ask before deviating.
 

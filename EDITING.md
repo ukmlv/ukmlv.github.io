@@ -162,8 +162,10 @@ npm run build
 VS Code can do steps 5 and 6 without typing: open the **Source Control** panel (the branch icon on the left), write the
 message, click **Commit**, then **Sync Changes**.
 
-**What happens after a push:** nothing else yet. The site is not deployed anywhere, so pushing only stores your
-changes on GitHub. _(Update this step when the deploy workflow is added.)_
+**What happens after a push:** pushing to this private repository only stores your changes on GitHub; nothing is
+published from it. After the switch described in [LAUNCH.md](LAUNCH.md), the site is published from the `master`
+branch of ukmlv/ukmlv.github.io: LAUNCH.md ("After the switch") says how to send your changes there. Each push to that
+branch rebuilds and publishes kamilov.io within a few minutes; the **Actions** tab on GitHub shows progress and errors.
 
 ### 6. Troubleshooting the first day
 

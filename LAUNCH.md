@@ -1,0 +1,220 @@
+# Launch checklist: switching kamilov.io to this site
+
+kamilov.io is currently served from the al-folio site in the public repository
+[ukmlv/ukmlv.github.io](https://github.com/ukmlv/ukmlv.github.io). This checklist moves it to the Astro site in this
+private repository. Follow it by hand, top to bottom. Nothing here happens automatically: the deploy workflow in this
+repository runs only once the code is in ukmlv/ukmlv.github.io.
+
+The plan in one paragraph: back up the current `master` branch, push this code to a new branch, replace `master` with
+it, switch GitHub Pages from "deploy from the gh-pages branch" to "GitHub Actions", and check the live site. The
+`gh-pages` branch, which holds the built al-folio site, is never touched, so going back is two settings changes and one
+push (see Rollback).
+
+Allow an hour. Commands are for the Terminal on your Mac; replace nothing unless a step says so.
+
+---
+
+## How kamilov.io is set up today
+
+What I could see from the two repositories, from GitHub's API for the repository (read-only), and from DNS, on
+2026-12-15:
+
+| What                       | Value today                                                                                                       |
+| -------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| Pages source               | **Deploy from a branch**: `gh-pages`, folder `/ (root)` ("legacy" build type)                                     |
+| How gh-pages is made       | al-folio's `.github/workflows/deploy.yml` on `master` builds with Jekyll and pushes the result to `gh-pages`      |
+| Custom domain (setting)    | `kamilov.io`, **Enforce HTTPS** on                                                                                |
+| CNAME file                 | `kamilov.io` on `gh-pages` (none on `master`)                                                                     |
+| HTTPS certificate          | approved, for `kamilov.io` and `www.kamilov.io`, renewed by GitHub (current one expires 2027-01-21)               |
+| DNS                        | `kamilov.io` A records 185.199.108.153, .109, .110, .111 (GitHub Pages); `www.kamilov.io` CNAME `ukmlv.github.io` |
+| Custom 404 page            | yes                                                                                                               |
+| `github-pages` environment | exists; deployments allowed from branches `master` and `gh-pages`                                                 |
+| Branch protection          | none on `master`; no rulesets                                                                                     |
+| Actions                    | enabled, all actions allowed                                                                                      |
+| Last commits               | `master` 848c85e (2026-12-03), `gh-pages` 626ede9 (2026-12-04)                                                    |
+
+With "GitHub Actions" as the Pages source, the custom domain comes from the setting, not from a CNAME file. The new
+site still ships `public/CNAME` (kamilov.io) so the domain is written down in the code. DNS does not change.
+
+---
+
+## 1. Before you switch
+
+On GitHub, in ukmlv/ukmlv.github.io → **Settings** → **Pages**, check and write down:
+
+- [ ] **Source** is "Deploy from a branch", branch `gh-pages`, folder `/ (root)`. (You need this for rollback.)
+- [ ] **Custom domain** shows `kamilov.io` with a green "DNS check successful".
+- [ ] **Enforce HTTPS** is ticked.
+- [ ] Optional but recommended: verify kamilov.io for your account (your profile → **Settings** → **Pages** →
+      **Add a domain**). It stops anyone else's repository from claiming the domain. The API shows it is not verified
+      today.
+
+In ukmlv/ukmlv.github.io → **Settings** → **Environments** → **github-pages**:
+
+- [ ] Under **Deployment branches and tags**, `master` is allowed (it is today).
+
+On your computer, in this repository (`kamilov-site`):
+
+- [ ] `git status` says "nothing to commit", and `git log -1` is the version you want to publish.
+- [ ] `npm ci`, `npm run check` (0 errors, warnings, hints) and `npm run build` all pass.
+- [ ] `src/data/site.yml`: `blog: enabled:` is what you want at launch (currently `false`), and `google_analytics` and
+      `google_site_verification` are set.
+
+## 2. Back up the current al-folio site
+
+In your clone of the old site:
+
+```sh
+cd ~/Documents/GitHub/ukmlv.github.io
+git fetch origin
+git branch al-folio-master origin/master
+git push origin al-folio-master
+git tag al-folio-gh-pages origin/gh-pages
+git push origin al-folio-gh-pages
+```
+
+- [ ] On GitHub, the branch list shows `al-folio-master`, and the tags list shows `al-folio-gh-pages`.
+- [ ] Note the two commit IDs: `git rev-parse --short origin/master origin/gh-pages` (848c85e and 626ede9 unless
+      something changed).
+
+## 3. Push this code to a new branch
+
+```sh
+cd ~/Documents/GitHub/kamilov-site
+git remote add public https://github.com/ukmlv/ukmlv.github.io.git
+git push public main:astro
+```
+
+Nothing is built or published: the workflow only runs for `master`.
+
+- [ ] On GitHub, ukmlv/ukmlv.github.io has a branch `astro` with this repository's files (`astro.config.mjs`,
+      `src/`, `.github/workflows/deploy.yml`).
+
+## 4. Replace master
+
+```sh
+git push --force-with-lease=master:848c85e public main:master
+```
+
+(Use the `master` commit ID from step 2 if it differs. `--force-with-lease` refuses if `master` changed meanwhile.)
+
+What happens:
+
+- The old al-folio workflows are gone from `master`, so `gh-pages` is no longer rebuilt. The live site does not change
+  yet: Pages still serves `gh-pages`.
+- The new **Deploy to GitHub Pages** workflow starts (Actions tab). Its **build** job should pass. Its **deploy** job
+  is expected to **fail** at this point, because Pages is not yet set to GitHub Actions.
+
+- [ ] The **build** job is green. If it is red, stop and read its log; the live site is unaffected.
+
+## 5. Switch Pages to GitHub Actions
+
+1. ukmlv/ukmlv.github.io → **Settings** → **Pages** → **Build and deployment** → **Source**: choose
+   **GitHub Actions**.
+2. Check that **Custom domain** still shows `kamilov.io` and **Enforce HTTPS** is still ticked. If the domain field is
+   empty, type `kamilov.io`, **Save**, wait for the DNS check, then tick **Enforce HTTPS**.
+3. **Actions** → **Deploy to GitHub Pages** → open the run from step 4 → **Re-run all jobs** (or **Run workflow** on
+   `master`).
+
+- [ ] Both jobs are green, and the deploy job shows `https://kamilov.io/`.
+
+## 6. Check the live site
+
+Use a private window so nothing is cached. If a page still looks like al-folio, wait a few minutes and reload.
+
+**Pages**
+
+- [ ] https://kamilov.io/ (name, tagline, portrait, bio, latest news), /publications/, /team/, /teaching/, /news/
+- [ ] Every course page from /teaching/ and every full news post from /news/ opens
+- [ ] /cv/ opens the CV PDF
+- [ ] https://kamilov.io/no-such-page/ shows the site's own 404 page
+- [ ] http://kamilov.io/ goes to https://, and https://www.kamilov.io/ goes to https://kamilov.io/
+- [ ] The tab icon and the link preview (paste https://kamilov.io/ into a chat) are the new ones
+
+**Old addresses (redirects)**
+
+- [ ] /news/20240617_announcement/ → /news/ with that item at the top of the window
+- [ ] /news/20260710_new_paper_DenseAR/, /news/20250425_-inauguration_snyder/, /news/20250729_naturecomms_accepted/,
+      /news/20251129_ac_cvpr/ → their rows on /news/
+- [ ] /alumni/ → /team/, scrolled to Alumni
+- [ ] Every old address at once (in the old site's clone; it reads the al-folio sitemap kept on `gh-pages`):
+
+  ```sh
+  cd ~/Documents/GitHub/ukmlv.github.io
+  git show origin/gh-pages:sitemap.xml | grep -o '<loc>[^<]*' | sed 's/<loc>//' | while read -r url; do
+    echo "$(curl -s -o /dev/null -w '%{http_code}' "$url") $url"
+  done | sort
+  ```
+
+  Expected: `200` for all of them except seven `404`s that have no new home on purpose: `/blog/`, `/blog/2026/`,
+  `/blog/2026/blog-template/`, `/blog/tag/formatting/`, `/blog/tag/template/` (al-folio's sample post; the blog is
+  switched off), `/repositories/` (an empty al-folio page) and `/_pages/dropdown/` (already a 404 page today).
+
+**Search**
+
+- [ ] Click the magnifier (or press Cmd+K), type `computational`: results labeled Paper, News, Course and Team, a
+      result count, and **Show more** under the list
+- [ ] Open a Paper result: /publications/ shows just that paper
+- [ ] Escape closes the search
+
+**Day and night**
+
+- [ ] The moon/sun button switches modes and the choice survives a reload; check the home page and /publications/ in
+      both
+- [ ] On your phone: the menu wraps under the logo, the search opens full width
+
+**Google Analytics**
+
+- [ ] Open https://kamilov.io/ in a normal browser window with ad blockers off. In Google Analytics (property with
+      measurement ID G-JRCPT6HKBW) → **Reports** → **Realtime**, you appear within a minute or two.
+
+**Google Search Console** (property kamilov.io)
+
+- [ ] The property is still verified. (The site has the same `google-site-verification` tag as before; **View page
+      source** on the home page and search for it.)
+- [ ] **Sitemaps**: the old site's sitemap was `https://kamilov.io/sitemap.xml`, which no longer exists. Remove it,
+      then add `sitemap-index.xml` and check that its status becomes "Success".
+- [ ] **URL inspection** of `https://kamilov.io/`: **Test live URL** works; **Request indexing**.
+
+## 7. Rollback (back to the al-folio site)
+
+Do these in order. Step 1 alone already brings the old site back, because `gh-pages` was never changed.
+
+1. ukmlv/ukmlv.github.io → **Settings** → **Pages** → **Source**: **Deploy from a branch**, branch `gh-pages`, folder
+   `/ (root)`, **Save**. Check that **Custom domain** is `kamilov.io` and **Enforce HTTPS** is ticked. Within a few
+   minutes kamilov.io shows the al-folio site again.
+2. Put the al-folio code back on `master`:
+
+   ```sh
+   cd ~/Documents/GitHub/ukmlv.github.io
+   git fetch origin
+   git push --force origin al-folio-master:master
+   ```
+
+   This also brings back al-folio's workflows, and its deploy workflow rebuilds `gh-pages` from that same code.
+
+3. If `gh-pages` was changed by mistake, restore it from the tag:
+   `git push --force origin al-folio-gh-pages:gh-pages`.
+
+The `astro` branch stays in ukmlv/ukmlv.github.io for a later attempt; this private repository is unaffected.
+
+## 8. After the switch
+
+- Day to day, keep working in this repository and publish with `git push public main:master` (in addition to
+  `git push` for this repository). Each push to `master` there rebuilds kamilov.io within a few minutes; the Actions
+  tab shows progress and errors.
+- Keep `al-folio-master`, the `al-folio-gh-pages` tag and the `gh-pages` branch until you are sure you won't roll back.
+- Update `EDITING.md` ("What happens after a push") if you change how you publish.
+
+## What could not be checked in advance
+
+- The workflow has never run on GitHub: it only runs in ukmlv/ukmlv.github.io. A fresh clone of this repository
+  installs and builds locally with Node 24 (the version the workflow uses), and the lockfile includes the Linux
+  builds of the tools that need them, but the first real run is step 4.
+- That the deploy job fails harmlessly in step 4 (before the source switch), and that switching the source in step 5
+  keeps the old site online until the first Actions deployment finishes. Expect, at worst, a few minutes of an old or
+  missing page between steps 5 and the green deploy job.
+- That the custom domain setting is kept when the source changes. I expect it to be, since it is a repository
+  setting; step 5.2 covers it either way.
+- Google Analytics realtime and Search Console: these can only be checked on the live domain. Locally, the
+  Analytics tag is in the built pages and loads gtag.js only at kamilov.io.

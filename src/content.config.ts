@@ -1,11 +1,10 @@
-import { readFileSync } from "node:fs";
 import { defineCollection } from "astro:content";
 import { file, glob } from "astro/loaders";
 import { z } from "astro/zod";
 import { parse } from "yaml";
 import { bibtexLoader } from "./loaders/bibtex";
 import { markdownWithLinkCheck } from "./loaders/empty-links";
-import { SEASONS, TERM, termKey } from "./utils/terms";
+import { SEASONS, termKey } from "./utils/terms";
 
 const slugify = (s: string) =>
 	s
@@ -17,17 +16,6 @@ const slugify = (s: string) =>
 
 const TEAM_FILE = "src/data/team.yml";
 const PAPERS_FILE = "src/data/papers.bib";
-
-// thesis_key values are checked against papers.bib directly, since a schema
-// cannot query another collection while it is being validated.
-const thesisKeys = (type: string) =>
-	new Set(
-		[...readFileSync(PAPERS_FILE, "utf8").matchAll(new RegExp(`@${type}\\s*\\{\\s*([^,\\s]+)`, "gi"))].map(
-			(m) => m[1],
-		),
-	);
-const phdThesisKeys = thesisKeys("phdthesis");
-const msThesisKeys = thesisKeys("mastersthesis");
 
 const team = defineCollection({
 	// The file loader skips array items without an `id`, so derive one from the name.
@@ -41,7 +29,7 @@ const team = defineCollection({
 	schema: z
 		.object({
 			name: z.string().min(1),
-			type: z.enum(["pi", "postdoc", "phd"]),
+			type: z.enum(["phd", "postdoc"]),
 			current: z.boolean().default(false),
 			institution: z.string().optional(),
 			photo: z.string().min(1),
@@ -51,28 +39,24 @@ const team = defineCollection({
 				.transform((v) => (typeof v === "string" ? [v] : v))
 				.optional(),
 			thesis: z.string().optional(),
-			thesis_key: z.string().min(1).optional(),
+			// Full URL of the thesis; the title links to it.
+			thesis_url: z.url().optional(),
 			year: z.number().int().optional(),
 			focus: z.string().optional(),
 		})
 		.superRefine((m, ctx) => {
-			// TODO: temporary. A thesis_key with no matching @phdthesis is only a warning
-			// (the thesis title is shown without a link) because team.yml still refers to
-			// the lab's theses, which this site's papers.bib does not have. Restore this
-			// as a build error (ctx.addIssue) when the Team page is reworked.
-			if (m.thesis_key !== undefined && !phdThesisKeys.has(m.thesis_key)) {
-				console.warn(
-					`[WARN] [team] ${TEAM_FILE}: ` +
-						(msThesisKeys.has(m.thesis_key)
-							? `${m.name}: thesis_key "${m.thesis_key}" is a @mastersthesis entry; only PhD theses (@phdthesis) are linked`
-							: `${m.name}: thesis_key "${m.thesis_key}" does not match any @phdthesis entry in papers.bib; shown without a link`),
-				);
-			}
 			if (m.current && !m.institution) {
 				ctx.addIssue({
 					code: "custom",
 					path: ["institution"],
 					message: `${m.name}: current members require "institution"`,
+				});
+			}
+			if (m.thesis_url !== undefined && m.thesis === undefined) {
+				ctx.addIssue({
+					code: "custom",
+					path: ["thesis_url"],
+					message: `${m.name}: "thesis_url" needs a "thesis" title to link`,
 				});
 			}
 			if (!m.current && m.year === undefined) {
@@ -83,157 +67,6 @@ const team = defineCollection({
 				});
 			}
 		}),
-});
-
-// Mentor names are checked against team.yml directly, since a schema
-// cannot query another collection while it is being validated.
-const teamNames = new Set(
-	(parse(readFileSync(TEAM_FILE, "utf8")) as Record<string, unknown>[])
-		.map((m) => m?.name)
-		.filter((n): n is string => typeof n === "string"),
-);
-
-const students = defineCollection({
-	loader: file("src/data/students.yml", {
-		parser: (text) =>
-			((parse(text) as Record<string, unknown>[] | null) ?? []).map((item, i) => ({
-				id:
-					typeof item?.name === "string"
-						? slugify(`${item.name} ${typeof item.start === "string" ? item.start : ""}`)
-						: `entry-${i + 1}`,
-				...item,
-			})),
-	}),
-	schema: z
-		.object({
-			name: z.string().min(1),
-			// Checked in superRefine so the error names the student.
-			program: z.string().optional(),
-			institution: z.string().min(1).default("UW–Madison"),
-			project: z.string().min(1),
-			// One name or a list of names.
-			mentor: z
-				.union([z.string().min(1), z.array(z.string().min(1)).min(1)])
-				.transform((v) => (typeof v === "string" ? [v] : v))
-				.optional(),
-			current: z.boolean().default(false),
-			start: z.string(),
-			end: z.string().optional(),
-			website: z.url().optional(),
-		})
-		.superRefine((s, ctx) => {
-			if (s.program === undefined) {
-				if (s.current) {
-					ctx.addIssue({
-						code: "custom",
-						path: ["program"],
-						message: `${s.name}: current students require "program" (BS or MS)`,
-					});
-				}
-			} else if (s.program !== "BS" && s.program !== "MS") {
-				ctx.addIssue({
-					code: "custom",
-					path: ["program"],
-					message: `${s.name}: "program" must be BS or MS, got "${s.program}"`,
-				});
-			}
-			for (const field of ["start", "end"] as const) {
-				const term = s[field];
-				if (term !== undefined && !TERM.test(term)) {
-					ctx.addIssue({
-						code: "custom",
-						path: [field],
-						message: `${s.name}: "${field}" must look like "Fall 2026" (Spring, Summer or Fall + year), got "${term}"`,
-					});
-				}
-			}
-			if (!s.current && s.end === undefined) {
-				ctx.addIssue({
-					code: "custom",
-					path: ["end"],
-					message: `${s.name}: former students (current: false or omitted) require "end"`,
-				});
-			}
-			if (!s.current && s.mentor === undefined) {
-				ctx.addIssue({
-					code: "custom",
-					path: ["mentor"],
-					message: `${s.name}: former students (current: false or omitted) require "mentor"`,
-				});
-			}
-			if (s.end !== undefined && TERM.test(s.start) && TERM.test(s.end) && termKey(s.end) < termKey(s.start)) {
-				ctx.addIssue({
-					code: "custom",
-					path: ["end"],
-					message: `${s.name}: "end" (${s.end}) is before "start" (${s.start})`,
-				});
-			}
-			for (const [i, mentor] of (s.mentor ?? []).entries()) {
-				if (!teamNames.has(mentor)) {
-					ctx.addIssue({
-						code: "custom",
-						path: s.mentor!.length > 1 ? ["mentor", i] : ["mentor"],
-						message: `${s.name}: mentor "${mentor}" does not match any name in team.yml`,
-					});
-				}
-			}
-		}),
-});
-
-// YAML reads 2023 as a number and "2023" as a string; both are accepted.
-const visitorYear = z.union([z.number(), z.string()]).transform(String);
-const YEAR = /^\d{4}$/;
-const VISITOR_TYPES = ["phd", "student", "intern"] as const;
-
-const visitors = defineCollection({
-	loader: file("src/data/visitors.yml", {
-		parser: (text) =>
-			((parse(text) as Record<string, unknown>[] | null) ?? []).map((item, i) => ({
-				id:
-					typeof item?.name === "string"
-						? slugify(`${item.name} ${item.start ?? ""}`)
-						: `entry-${i + 1}`,
-				...item,
-			})),
-	}),
-	schema: z
-		.object({
-			name: z.string().min(1),
-			// Checked in superRefine so the error names the visitor.
-			type: z.string(),
-			affiliation: z.string().min(1),
-			country: z.string().min(1).optional(),
-			start: visitorYear,
-			end: visitorYear.optional(),
-			website: z.url().optional(),
-		})
-		.superRefine((v, ctx) => {
-			if (!(VISITOR_TYPES as readonly string[]).includes(v.type)) {
-				ctx.addIssue({
-					code: "custom",
-					path: ["type"],
-					message: `${v.name}: "type" must be phd, student or intern, got "${v.type}"`,
-				});
-			}
-			for (const field of ["start", "end"] as const) {
-				const year = v[field];
-				if (year !== undefined && !YEAR.test(year)) {
-					ctx.addIssue({
-						code: "custom",
-						path: [field],
-						message: `${v.name}: "${field}" must be a 4-digit year like 2023, got "${year}"`,
-					});
-				}
-			}
-			if (v.end !== undefined && YEAR.test(v.start) && YEAR.test(v.end) && Number(v.end) < Number(v.start)) {
-				ctx.addIssue({
-					code: "custom",
-					path: ["end"],
-					message: `${v.name}: "end" (${v.end}) is before "start" (${v.start})`,
-				});
-			}
-		})
-		.transform((v) => ({ ...v, type: v.type as (typeof VISITOR_TYPES)[number] })),
 });
 
 const VENUES_FILE = "src/data/venues.yml";
@@ -376,4 +209,4 @@ const about = defineCollection({
 	}),
 });
 
-export const collections = { about, team, students, visitors, venues, papers, news, teaching };
+export const collections = { about, team, venues, papers, news, teaching };

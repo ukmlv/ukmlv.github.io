@@ -1,4 +1,4 @@
-// Screenshots of the home and publications pages (plus a filtered publications view),
+// Screenshots of the home, publications (plus a filtered view) and team pages,
 // in day and night mode, at 1280 and 390 px wide, saved to .screenshots/ (git-ignored).
 // Long pages are captured down to MAX_HEIGHT only. Also reports
 // requests to other hosts, text heavier than weight 500, horizontal overflow, and
@@ -14,6 +14,7 @@ const pages = [
 	{ name: "home", path: "/" },
 	{ name: "publications", path: "/publications/" },
 	{ name: "publications-journal-diffusion", path: "/publications/?type=journal&q=diffusion" },
+	{ name: "team", path: "/team/" },
 ];
 // CSS pixels from the top of the page; full-page captures of /publications/ are ~9 MB.
 const MAX_HEIGHT = 2000;
@@ -39,6 +40,8 @@ try {
 			});
 			for (const { name, path } of pages) {
 				await page.goto(new URL(path, base).href, { waitUntil: "networkidle" });
+				// The dev server's toolbar is not part of the site.
+				await page.addStyleTag({ content: "astro-dev-toolbar { display: none !important; }" });
 				await page.evaluate(() => document.fonts.ready);
 				const report = await page.evaluate(() => {
 					const heavy = [...document.querySelectorAll("body *")]

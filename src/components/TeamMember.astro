@@ -1,0 +1,71 @@
+---
+import { existsSync } from "node:fs";
+import { join } from "node:path";
+import type { CollectionEntry } from "astro:content";
+import { typesetText } from "../utils/typography";
+
+interface Props {
+	member: CollectionEntry<"team">["data"];
+}
+
+// One person on /team/: a 72px round photo at the left, then name, role line,
+// focus and, for alumni, the thesis and "Now: …". No card, border or shadow (DESIGN.md).
+const { member } = Astro.props;
+
+const roleLabels = { phd: "PhD student", postdoc: "Postdoc" } as const;
+const alumniLabels = { phd: "PhD", postdoc: "Postdoc" } as const;
+
+const hasPhoto = existsSync(join(process.cwd(), "public/images/team", member.photo));
+const roleLines = member.current
+	? (member.current_role ?? [`${roleLabels[member.type]}, ${member.institution}`])
+	: [`${alumniLabels[member.type]}, ${member.year}`];
+const nowLines = member.current ? [] : (member.current_role ?? []);
+const linkClass = "text-accent hover:text-accent-hover hover:underline";
+
+// The photo links to the same page as the name, but is hidden from keyboard
+// and screen readers since the name link already covers it.
+const PhotoLink = member.website ? "a" : Fragment;
+const photoLinkProps = member.website
+	? { href: member.website, tabindex: "-1", "aria-hidden": "true", class: "shrink-0" }
+	: {};
+---
+
+<li class="flex items-start gap-4">
+	<PhotoLink {...photoLinkProps}>
+		{
+			hasPhoto ? (
+				<img
+					src={`/images/team/${member.photo}`}
+					alt=""
+					width="72"
+					height="72"
+					loading="lazy"
+					class="size-[72px] shrink-0 rounded-full object-cover"
+				/>
+			) : (
+				<div class="size-[72px] shrink-0 rounded-full bg-surface" aria-hidden="true" />
+			)
+		}
+	</PhotoLink>
+
+	<div class="min-w-0 leading-normal">
+		<h3 class="font-medium">
+			{member.website ? <a href={member.website} class={linkClass}>{member.name}</a> : member.name}
+		</h3>
+		{roleLines.map((line) => <p class="text-pretty text-muted" set:html={typesetText(line)} />)}
+		{member.focus && <p class="text-pretty text-muted" set:html={typesetText(`Focus: ${member.focus}`)} />}
+		{
+			member.thesis && (
+				<p class="text-pretty text-muted">
+					Thesis:{" "}
+					{member.thesis_url ? (
+						<a href={member.thesis_url} class:list={[linkClass, "italic"]} set:html={typesetText(member.thesis)} />
+					) : (
+						<span class="italic" set:html={typesetText(member.thesis)} />
+					)}
+				</p>
+			)
+		}
+		{nowLines.map((line, i) => <p class="text-pretty" set:html={typesetText(i === 0 ? `Now: ${line}` : line)} />)}
+	</div>
+</li>

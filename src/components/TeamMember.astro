@@ -19,7 +19,10 @@ const alumniLabels = { phd: "PhD", postdoc: "Postdoc" } as const;
 // (1x/2x/3x) as AVIF and WebP with a JPEG fallback.
 const photos = import.meta.glob<{ default: ImageMetadata }>("../assets/team/*.{jpg,jpeg,png,webp}", { eager: true });
 const photo = photos[`../assets/team/${member.photo}`]?.default;
-if (!photo) console.warn(`[team] src/data/team.yml: ${member.name}: photo "${member.photo}" is not in src/assets/team/; showing a placeholder.`);
+if (!photo)
+	console.warn(
+		`[team] src/data/team.yml: ${member.name}: photo "${member.photo}" is not in src/assets/team/; showing a placeholder.`,
+	);
 const roleLines = member.current
 	? (member.current_role ?? [`${roleLabels[member.type]}, ${member.institution}`])
 	: [`${alumniLabels[member.type]}, ${member.year}`];
@@ -41,43 +44,49 @@ const photoLinkProps = member.website
 
 <li class="flex items-start gap-4">
 	<PhotoLink {...photoLinkProps}>
-		{
-			photo ? (
-				<Picture
-					src={photo}
-					alt=""
-					width={72}
-					height={72}
-					fit="cover"
-					densities={[1, 2, 3]}
-					formats={["avif", "webp"]}
-					loading="lazy"
-					class="size-[72px] shrink-0 rounded-full object-cover"
-				/>
-			) : (
-				<div class="size-[72px] shrink-0 rounded-full bg-surface" aria-hidden="true" />
-			)
-		}
+		{photo ? (
+			<Picture
+				src={photo}
+				alt=""
+				width={72}
+				height={72}
+				fit="cover"
+				densities={[1, 2, 3]}
+				formats={["avif", "webp"]}
+				loading="lazy"
+				class="size-[72px] shrink-0 rounded-full object-cover"
+			/>
+		) : (
+			<div class="size-[72px] shrink-0 rounded-full bg-surface" aria-hidden="true" />
+		)}
 	</PhotoLink>
 
 	<div class="min-w-0 leading-normal">
 		<h3 class="font-medium">
-			{member.website ? <a href={member.website} class={linkClass}>{member.name}</a> : member.name}
+			{member.website ? (
+				<a href={member.website} class={linkClass}>
+					{member.name}
+				</a>
+			) : (
+				member.name
+			)}
 		</h3>
-		{roleLines.map((line) => <p class="text-pretty text-muted" set:html={typesetText(line)} />)}
+		{roleLines.map((line) => (
+			<p class="text-pretty text-muted" set:html={typesetText(line)} />
+		))}
 		{member.focus && <p class="text-pretty text-muted" set:html={typesetText(`Focus: ${member.focus}`)} />}
-		{
-			member.thesis && (
-				<p class="text-pretty text-muted">
-					Thesis:{" "}
-					{member.thesis_url ? (
-						<a href={member.thesis_url} class={thesisLinkClass} set:html={typesetText(member.thesis)} />
-					) : (
-						<span class={thesisClass} set:html={typesetText(member.thesis)} />
-					)}
-				</p>
-			)
-		}
-		{nowLines.map((line, i) => <p class="text-pretty" set:html={typesetText(i === 0 ? `Now: ${line}` : line)} />)}
+		{member.thesis && (
+			<p class="text-pretty text-muted">
+				Thesis:{" "}
+				{member.thesis_url ? (
+					<a href={member.thesis_url} class={thesisLinkClass} set:html={typesetText(member.thesis)} />
+				) : (
+					<span class={thesisClass} set:html={typesetText(member.thesis)} />
+				)}
+			</p>
+		)}
+		{nowLines.map((line, i) => (
+			<p class="text-pretty" set:html={typesetText(i === 0 ? `Now: ${line}` : line)} />
+		))}
 	</div>
 </li>

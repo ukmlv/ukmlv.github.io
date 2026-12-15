@@ -19,7 +19,11 @@ export function bindLastWordsHtml(html: string) {
 					let start = j;
 					while (start > 0 && /\s/.test(text[start - 1])) start--;
 					// Only bind when a word (possibly ending inside an earlier tag) precedes the space.
-					const before = parts.slice(0, i).filter((p) => !p.startsWith("<")).join("") + text.slice(0, start);
+					const before =
+						parts
+							.slice(0, i)
+							.filter((p) => !p.startsWith("<"))
+							.join("") + text.slice(0, start);
 					if (!/\S$/.test(before)) break;
 					parts[i] = text.slice(0, start) + NBSP + text.slice(j + 1);
 					return open + parts.join("") + close;
@@ -38,7 +42,9 @@ const DASH_COMPOUND = /[\p{L}\p{N}]+(?:–[\p{L}\p{N}]+)+/gu;
 export function keepDashCompounds(html: string) {
 	return html
 		.split(/(<[^>]*>)/)
-		.map((part) => (part.startsWith("<") ? part : part.replace(DASH_COMPOUND, '<span class="whitespace-nowrap">$&</span>')))
+		.map((part) =>
+			part.startsWith("<") ? part : part.replace(DASH_COMPOUND, '<span class="whitespace-nowrap">$&</span>'),
+		)
 		.join("");
 }
 

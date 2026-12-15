@@ -53,7 +53,13 @@ const cleanBibtex = (input: string) => {
 	const kept = fields
 		.map((f) => {
 			const eq = f.indexOf("=");
-			return { name: f.slice(0, eq).trim(), value: f.slice(eq + 1).trim().replace(/\s+/g, " ") };
+			return {
+				name: f.slice(0, eq).trim(),
+				value: f
+					.slice(eq + 1)
+					.trim()
+					.replace(/\s+/g, " "),
+			};
 		})
 		.filter((f) => !SITE_ONLY_FIELDS.has(f.name.toLowerCase()))
 		.map((f) => `  ${f.name}=${f.value}`);
@@ -96,7 +102,10 @@ export function bibtexLoader({ file, venuesFile }: { file: string; venuesFile: s
 				// read the award verbatim, escape bare %, and convert it to text on its own.
 				const raw = parse(text, { ...options, raw: true }).entries;
 				const awardText = (key: string, award: string) =>
-					parse(`@misc{${key}, award={${award.replace(/(?<!\\)%/g, "\\%")}}}`, options).entries[0]?.fields.award?.trim();
+					parse(
+						`@misc{${key}, award={${award.replace(/(?<!\\)%/g, "\\%")}}}`,
+						options,
+					).entries[0]?.fields.award?.trim();
 				// The parser only splits author/editor into names, so read the advisor as an author.
 				const advisorNames = (key: string, advisor: string) =>
 					(parse(`@misc{${key}, author={${advisor}}}`, options).entries[0]?.fields.author ?? []).map(formatName);

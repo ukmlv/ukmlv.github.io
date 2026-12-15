@@ -45,7 +45,11 @@ const venueOf = (p: Paper) => (p.abbr ? venues.get(p.abbr) : undefined);
 >
 	<h1 class="text-title font-medium">Publications</h1>
 	<p class="mt-2 text-muted">
-		For a complete list, see <a href={site.google_scholar} class="text-accent hover:text-accent-hover hover:underline">Google Scholar</a>.
+		For a complete list, see{" "}
+		<a href={site.google_scholar} class="text-accent hover:text-accent-hover hover:underline">
+			Google Scholar
+		</a>
+		.
 	</p>
 
 	<div class="mt-6 space-y-3">
@@ -84,18 +88,19 @@ const venueOf = (p: Paper) => (p.abbr ? venues.get(p.abbr) : undefined);
 		</div>
 
 		<div role="group" aria-label="Filter by type" class="flex flex-wrap gap-2">
-			{
-				filters.map(({ type, label, count }) => (
-					<button
-						type="button"
-						data-filter={type}
-						aria-pressed={type === "all" ? "true" : "false"}
-						class="group rounded-full border border-line-strong px-3 py-1 font-mono text-label hover:border-ink aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:font-medium aria-pressed:text-background"
-					>
-						{label} <span data-count class="text-muted group-aria-pressed:text-background">({count})</span>
-					</button>
-				))
-			}
+			{filters.map(({ type, label, count }) => (
+				<button
+					type="button"
+					data-filter={type}
+					aria-pressed={type === "all" ? "true" : "false"}
+					class="group rounded-full border border-line-strong px-3 py-1 font-mono text-label hover:border-ink aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:font-medium aria-pressed:text-background"
+				>
+					{label}{" "}
+					<span data-count class="text-muted group-aria-pressed:text-background">
+						({count})
+					</span>
+				</button>
+			))}
 		</div>
 
 		<p id="pub-status" class="text-muted" aria-live="polite">
@@ -103,53 +108,49 @@ const venueOf = (p: Paper) => (p.abbr ? venues.get(p.abbr) : undefined);
 		</p>
 	</div>
 
-	<p id="pub-empty" hidden class="mt-8 text-muted">No publications match your search.</p>
+	<p id="pub-empty" hidden class="mt-8 text-muted">
+		No publications match your search.
+	</p>
 
-	{
-		preprints.length > 0 && (
-			<section data-pub-group class="mt-10">
-				<h2 class="mb-4 text-heading font-medium">Preprints</h2>
-				<ul class="space-y-5">
-					{preprints.map(({ paper, category }) => (
-						<PaperEntry paper={paper} category={category} venue={venueOf(paper)} />
-					))}
-				</ul>
-			</section>
-		)
-	}
-
-	{
-		published.length > 0 && (
-			<section data-pub-group class="mt-10">
-				<h2 class="mb-4 text-heading font-medium">Published</h2>
-				{years.map((year) => (
-					<div data-pub-group class="mt-7 first-of-type:mt-0">
-						<h3 class="mb-3 font-medium text-muted">{year}</h3>
-						<ul class="space-y-5">
-							{published
-								.filter((e) => e.paper.year === year)
-								.map(({ paper, category }) => (
-									<PaperEntry paper={paper} category={category} venue={venueOf(paper)} />
-								))}
-						</ul>
-					</div>
+	{preprints.length > 0 && (
+		<section data-pub-group class="mt-10">
+			<h2 class="mb-4 text-heading font-medium">Preprints</h2>
+			<ul class="space-y-5">
+				{preprints.map(({ paper, category }) => (
+					<PaperEntry paper={paper} category={category} venue={venueOf(paper)} />
 				))}
-			</section>
-		)
-	}
+			</ul>
+		</section>
+	)}
 
-	{
-		theses.length > 0 && (
-			<section data-pub-group class="mt-10">
-				<h2 class="mb-4 text-heading font-medium">Theses</h2>
-				<ul class="space-y-5">
-					{theses.map(({ paper, category }) => (
-						<PaperEntry paper={paper} category={category} venue={venueOf(paper)} />
-					))}
-				</ul>
-			</section>
-		)
-	}
+	{published.length > 0 && (
+		<section data-pub-group class="mt-10">
+			<h2 class="mb-4 text-heading font-medium">Published</h2>
+			{years.map((year) => (
+				<div data-pub-group class="mt-7 first-of-type:mt-0">
+					<h3 class="mb-3 font-medium text-muted">{year}</h3>
+					<ul class="space-y-5">
+						{published
+							.filter((e) => e.paper.year === year)
+							.map(({ paper, category }) => (
+								<PaperEntry paper={paper} category={category} venue={venueOf(paper)} />
+							))}
+					</ul>
+				</div>
+			))}
+		</section>
+	)}
+
+	{theses.length > 0 && (
+		<section data-pub-group class="mt-10">
+			<h2 class="mb-4 text-heading font-medium">Theses</h2>
+			<ul class="space-y-5">
+				{theses.map(({ paper, category }) => (
+					<PaperEntry paper={paper} category={category} venue={venueOf(paper)} />
+				))}
+			</ul>
+		</section>
+	)}
 </BaseLayout>
 
 <script>
@@ -171,10 +172,7 @@ const venueOf = (p: Paper) => (p.abbr ? venues.get(p.abbr) : undefined);
 	// a quoted term ("CT", or a phrase such as "phase retrieval") only as whole words.
 	const WORD_START = "(?:^|[^\\p{L}\\p{N}])";
 	const termRegExp = (term: string, exact: boolean) =>
-		new RegExp(
-			WORD_START + escapeRegExp(term).replace(/\s+/g, "\\s+") + (exact ? "(?![\\p{L}\\p{N}])" : ""),
-			"u",
-		);
+		new RegExp(WORD_START + escapeRegExp(term).replace(/\s+/g, "\\s+") + (exact ? "(?![\\p{L}\\p{N}])" : ""), "u");
 	const parseQuery = (q: string) =>
 		normalize(q)
 			.split("|")

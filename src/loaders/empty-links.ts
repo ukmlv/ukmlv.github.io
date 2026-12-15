@@ -31,7 +31,8 @@ export function markdownWithLinkCheck(base: string, pattern = "**/*.md"): Loader
 			}
 
 			const onChange = (path: string) => {
-				const matches = pattern === "**/*.md" ? path.startsWith(dir) && path.endsWith(".md") : path === resolve(base, pattern);
+				const matches =
+					pattern === "**/*.md" ? path.startsWith(dir) && path.endsWith(".md") : path === resolve(base, pattern);
 				if (matches) check(path);
 			};
 			context.watcher?.on("change", onChange);

@@ -17,18 +17,16 @@ const body = full ? undefined : typeset(item.rendered?.html ?? "");
 	<time datetime={item.data.date.toISOString().slice(0, 10)} class="text-muted">
 		{formatNewsDate(item.data.date)}
 	</time>
-	{
-		full ? (
-			<a
-				href={newsUrl(item)}
-				class="text-left text-pretty text-accent hover:text-accent-hover hover:underline"
-				set:html={typesetText(item.data.title!)}
-			/>
-		) : (
-			<div
-				class="text-left text-pretty [&_a]:text-accent [&_a:hover]:text-accent-hover [&_a:hover]:underline [&_p+p]:mt-2"
-				set:html={body}
-			/>
-		)
-	}
+	{full ? (
+		<a
+			href={newsUrl(item)}
+			class="text-left text-pretty text-accent hover:text-accent-hover hover:underline"
+			set:html={typesetText(item.data.title!)}
+		/>
+	) : (
+		<div
+			class="text-left text-pretty [&_a]:text-accent [&_a:hover]:text-accent-hover [&_a:hover]:underline [&_p+p]:mt-2"
+			set:html={body}
+		/>
+	)}
 </li>

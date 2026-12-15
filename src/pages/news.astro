@@ -14,18 +14,16 @@ const years = [...new Set(items.map((item) => item.data.date.getUTCFullYear()))]
 >
 	<h1 class="text-title font-medium">News</h1>
 
-	{
-		years.map((year) => (
-			<section class="mt-8">
-				<h2 class="mb-3 font-medium text-muted">{year}</h2>
-				<ul class="space-y-2.5">
-					{items
-						.filter((item) => item.data.date.getUTCFullYear() === year)
-						.map((item) => (
-							<NewsItem item={item} />
-						))}
-				</ul>
-			</section>
-		))
-	}
+	{years.map((year) => (
+		<section class="mt-8">
+			<h2 class="mb-3 font-medium text-muted">{year}</h2>
+			<ul class="space-y-2.5">
+				{items
+					.filter((item) => item.data.date.getUTCFullYear() === year)
+					.map((item) => (
+						<NewsItem item={item} />
+					))}
+			</ul>
+		</section>
+	))}
 </BaseLayout>

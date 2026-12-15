@@ -34,7 +34,9 @@ const html = `<!doctype html>
 </style></head>
 <body>${diamondSvg(150)}<h1>${escape(site.name)}</h1><p>${escape(site.affiliation)}</p></body></html>`;
 
-const browser = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : { channel: "chrome" });
+const browser = await chromium.launch(
+	process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : { channel: "chrome" },
+);
 try {
 	const page = await browser.newPage({ viewport: { width: WIDTH, height: HEIGHT } });
 	await page.setContent(html);

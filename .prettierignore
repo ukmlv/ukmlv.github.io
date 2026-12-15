@@ -1,0 +1,14 @@
+# Files Prettier leaves alone (npm run format, and format-on-save in VS Code).
+
+# Generated or installed
+dist/
+.astro/
+node_modules/
+package-lock.json
+.screenshots/
+
+# Static files served as they are (PDFs, images, robots.txt)
+public/
+
+# BibTeX is not a format Prettier knows; keep papers.bib exactly as written.
+src/data/papers.bib

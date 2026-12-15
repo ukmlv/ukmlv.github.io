@@ -29,7 +29,9 @@ const modes = ["day", "night"];
 const origin = new URL(base).origin;
 
 mkdirSync(".screenshots", { recursive: true });
-const browser = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : { channel: "chrome" });
+const browser = await chromium.launch(
+	process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : { channel: "chrome" },
+);
 let problems = 0;
 try {
 	for (const mode of modes) {
@@ -55,7 +57,9 @@ try {
 						.map((el) => `${el.tagName.toLowerCase()} "${el.textContent.trim().slice(0, 40)}"`);
 					return {
 						mode: document.documentElement.dataset.mode,
-						font: document.fonts.check('16px "Newsreader Variable"') && [...document.fonts].some((f) => f.family.includes("Newsreader") && f.status === "loaded"),
+						font:
+							document.fonts.check('16px "Newsreader Variable"') &&
+							[...document.fonts].some((f) => f.family.includes("Newsreader") && f.status === "loaded"),
 						overflow: document.documentElement.scrollWidth > window.innerWidth,
 						heavy: heavy.slice(0, 5),
 						heavyCount: heavy.length,

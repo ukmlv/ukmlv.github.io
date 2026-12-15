@@ -10,7 +10,10 @@ const background = color("background");
 
 writeFileSync("public/favicon.svg", `${diamondSvg(32)}\n`);
 
-const png = (size) => sharp(Buffer.from(diamondSvg(size))).png().toBuffer();
+const png = (size) =>
+	sharp(Buffer.from(diamondSvg(size)))
+		.png()
+		.toBuffer();
 
 // An opaque square with the diamond centered at `scale` of the side.
 const padded = async (size, scale) => {
@@ -42,7 +45,10 @@ const ico = (images) => {
 };
 
 const sizes = [16, 32, 48];
-writeFileSync("public/favicon.ico", ico(await Promise.all(sizes.map(async (size) => ({ size, data: await png(size) })))));
+writeFileSync(
+	"public/favicon.ico",
+	ico(await Promise.all(sizes.map(async (size) => ({ size, data: await png(size) })))),
+);
 writeFileSync("public/apple-touch-icon.png", await padded(180, 0.72));
 writeFileSync("public/icon-512.png", await padded(512, 0.72));
 

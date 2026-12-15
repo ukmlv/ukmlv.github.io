@@ -26,17 +26,17 @@ Follow it for every visual change. If a request conflicts with it, ask before de
 
 ## Color tokens
 
-| Token        | Day       | Night     | Use                         |
-| ------------ | --------- | --------- | --------------------------- |
-| background   | `#FFFFFF` | `#14162A` | page                        |
-| ink          | `#20222F` | `#F1EADF` | text                        |
-| muted        | `#666672` | `#A9A6B8` | dates, authors, captions    |
-| accent       | `#B3263A` | `#F0768A` | links, current nav, focus   |
-| accent-hover | `#8E1D2D` | `#F7A3B1` | link hover                  |
-| line         | `#E6E6EA` | `#2B2E47` | hairlines, dividers         |
-| line-strong  | `#94949E` | `#626278` | outlines of controls (3:1)  |
-| surface      | `#F7F7F9` | `#0F1122` | rare panel backgrounds      |
-| gold         | `#8B6508` | `#E9B95A` | award text                  |
+| Token        | Day       | Night     | Use                        |
+| ------------ | --------- | --------- | -------------------------- |
+| background   | `#FFFFFF` | `#14162A` | page                       |
+| ink          | `#20222F` | `#F1EADF` | text                       |
+| muted        | `#666672` | `#A9A6B8` | dates, authors, captions   |
+| accent       | `#B3263A` | `#F0768A` | links, current nav, focus  |
+| accent-hover | `#8E1D2D` | `#F7A3B1` | link hover                 |
+| line         | `#E6E6EA` | `#2B2E47` | hairlines, dividers        |
+| line-strong  | `#94949E` | `#626278` | outlines of controls (3:1) |
+| surface      | `#F7F7F9` | `#0F1122` | rare panel backgrounds     |
+| gold         | `#8B6508` | `#E9B95A` | award text                 |
 
 - Night mode is a full theme, switched by `data-mode="night"` on `<html>`.
   Default to the system preference; the toggle overrides it and the choice is remembered.
@@ -69,8 +69,8 @@ Follow it for every visual change. If a request conflicts with it, ask before de
   - award labels;
   - link buttons on course pages (e.g. Canvas) and the 404 page's Search button;
   - BibTeX code (`pre`/`code`).
-  Not for prose, headings, nav links, links inside sentences, the search field's
-  text and placeholder, the "Showing X of Y" line, or "and N more authors".
+    Not for prose, headings, nav links, links inside sentences, the search field's
+    text and placeholder, the "Showing X of Y" line, or "and N more authors".
 
 ## Home page
 
@@ -112,9 +112,30 @@ Use it at 32px in the top bar and as the favicon.
 
 ```html
 <svg viewBox="0 0 80 80" aria-hidden="true">
-  <g fill="var(--color-accent)"><rect x="37" y="10" width="8" height="6"/><rect x="29" y="16" width="20" height="6"/><rect x="25" y="22" width="32" height="6"/><rect x="17" y="28" width="44" height="6"/><rect x="13" y="34" width="56" height="6"/><rect x="11" y="40" width="56" height="6"/><rect x="19" y="46" width="44" height="6"/><rect x="23" y="52" width="32" height="6"/><rect x="31" y="58" width="20" height="6"/><rect x="35" y="64" width="8" height="6"/></g>
-  <g fill="var(--color-ink)"><rect x="37" y="22" width="8" height="6"/><rect x="29" y="28" width="20" height="6"/><rect x="25" y="34" width="32" height="6"/><rect x="23" y="40" width="32" height="6"/><rect x="31" y="46" width="20" height="6"/><rect x="35" y="52" width="8" height="6"/></g>
-  <g fill="var(--color-background)"><rect x="37" y="34" width="8" height="6"/><rect x="35" y="40" width="8" height="6"/></g>
+  <g fill="var(--color-accent)">
+    <rect x="37" y="10" width="8" height="6" />
+    <rect x="29" y="16" width="20" height="6" />
+    <rect x="25" y="22" width="32" height="6" />
+    <rect x="17" y="28" width="44" height="6" />
+    <rect x="13" y="34" width="56" height="6" />
+    <rect x="11" y="40" width="56" height="6" />
+    <rect x="19" y="46" width="44" height="6" />
+    <rect x="23" y="52" width="32" height="6" />
+    <rect x="31" y="58" width="20" height="6" />
+    <rect x="35" y="64" width="8" height="6" />
+  </g>
+  <g fill="var(--color-ink)">
+    <rect x="37" y="22" width="8" height="6" />
+    <rect x="29" y="28" width="20" height="6" />
+    <rect x="25" y="34" width="32" height="6" />
+    <rect x="23" y="40" width="32" height="6" />
+    <rect x="31" y="46" width="20" height="6" />
+    <rect x="35" y="52" width="8" height="6" />
+  </g>
+  <g fill="var(--color-background)">
+    <rect x="37" y="34" width="8" height="6" />
+    <rect x="35" y="40" width="8" height="6" />
+  </g>
 </svg>
 ```
 

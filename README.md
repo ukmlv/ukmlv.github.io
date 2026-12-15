@@ -12,15 +12,15 @@ Requires Node 22 or later. Run `npm install` once, then:
 
 ## Where to edit
 
-| What | File |
-| --- | --- |
-| Name, description, profile links | `src/data/site.yml` |
-| Home page tagline, bio, number of news items | `src/content/about.md` |
-| News (al-folio format) | `src/content/news/*.md` |
-| Publications (al-folio BibTeX) | `src/data/papers.bib`, venue links and selective flags in `src/data/venues.yml` |
-| Courses (al-folio format) | `src/content/teaching/*.md` |
-| Team (PhD students and postdocs, current and former) | `src/data/team.yml`; photos in `src/assets/team/` |
-| PDFs and images at their old URLs | `public/assets/pdf/`, `public/assets/img/` |
+| What                                                 | File                                                                            |
+| ---------------------------------------------------- | ------------------------------------------------------------------------------- |
+| Name, description, profile links                     | `src/data/site.yml`                                                             |
+| Home page tagline, bio, number of news items         | `src/content/about.md`                                                          |
+| News (al-folio format)                               | `src/content/news/*.md`                                                         |
+| Publications (al-folio BibTeX)                       | `src/data/papers.bib`, venue links and selective flags in `src/data/venues.yml` |
+| Courses (al-folio format)                            | `src/content/teaching/*.md`                                                     |
+| Team (PhD students and postdocs, current and former) | `src/data/team.yml`; photos in `src/assets/team/`                               |
+| PDFs and images at their old URLs                    | `public/assets/pdf/`, `public/assets/img/`                                      |
 
 News files and `papers.bib` stay compatible with al-folio. In `papers.bib`, `pdf` may be a full URL or a bare filename in `public/assets/pdf/`.
 

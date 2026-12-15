@@ -107,48 +107,48 @@ const linkIcons: Record<string, string> = {
 		<meta name="twitter:card" content="summary_large_image" />
 		{twitterHandle && <meta name="twitter:site" content={twitterHandle} />}
 
-		{
-			isHome && (
-				<script type="application/ld+json" is:inline set:html={JSON.stringify(person).replace(/</g, "\\u003c")} />
-			)
-		}
+		{isHome && (
+			<script type="application/ld+json" is:inline set:html={JSON.stringify(person).replace(/</g, "\\u003c")} />
+		)}
 	</head>
 	<body class="flex min-h-screen flex-col bg-background text-ink">
 		<!-- DOM order: logo, nav, toggle. On phones the toggle moves up next to the logo and the nav wraps below. -->
 		<header class="mx-auto flex w-full max-w-column flex-wrap items-center gap-x-5 px-gutter pt-5">
-			<a href="/" class="order-1 -ml-1 inline-flex min-h-11 items-center gap-3 px-1" aria-label={isHome ? `${site.name}, home` : undefined}>
+			<a
+				href="/"
+				class="order-1 -ml-1 inline-flex min-h-11 items-center gap-3 px-1"
+				aria-label={isHome ? `${site.name}, home` : undefined}
+			>
 				<Logo class="size-8" />
 				{!isHome && <span class="font-medium">{site.name}</span>}
 			</a>
 
 			<nav aria-label="Main" class="order-3 w-full sm:order-2 sm:ml-auto sm:w-auto">
 				<ul class="flex flex-wrap gap-x-5">
-					{
-						navLinks.map(({ href, label }) => {
-							// Exact match is the current page; a page below a nav item (a course
-							// under /teaching/) marks that item as the current section.
-							const base = stripSlash(href);
-							const isPage = base === currentPath;
-							const isSection = !isPage && base !== "/" && currentPath.startsWith(`${base}/`);
-							const isCurrent = isPage || isSection;
-							return (
-								<li>
-									<a
-										href={href}
-										aria-current={isPage ? "page" : isSection ? "true" : undefined}
-										class:list={[
-											"inline-flex min-h-11 items-center",
-											isCurrent
-												? "text-ink underline decoration-accent decoration-1 underline-offset-[6px]"
-												: "text-muted hover:text-ink",
-										]}
-									>
-										{label}
-									</a>
-								</li>
-							);
-						})
-					}
+					{navLinks.map(({ href, label }) => {
+						// Exact match is the current page; a page below a nav item (a course
+						// under /teaching/) marks that item as the current section.
+						const base = stripSlash(href);
+						const isPage = base === currentPath;
+						const isSection = !isPage && base !== "/" && currentPath.startsWith(`${base}/`);
+						const isCurrent = isPage || isSection;
+						return (
+							<li>
+								<a
+									href={href}
+									aria-current={isPage ? "page" : isSection ? "true" : undefined}
+									class:list={[
+										"inline-flex min-h-11 items-center",
+										isCurrent
+											? "text-ink underline decoration-accent decoration-1 underline-offset-[6px]"
+											: "text-muted hover:text-ink",
+									]}
+								>
+									{label}
+								</a>
+							</li>
+						);
+					})}
 				</ul>
 			</nav>
 
@@ -172,23 +172,23 @@ const linkIcons: Record<string, string> = {
 		<footer class="mx-auto w-full max-w-column px-gutter">
 			<div class="border-t border-line py-6 text-center">
 				<ul class="flex flex-wrap justify-center gap-x-1">
-					{
-						site.links.map(({ key, label, url }) => (
-							<li>
-								<a
-									href={url}
-									aria-label={label}
-									title={label}
-									rel="me noopener"
-									class="inline-flex size-11 items-center justify-center rounded-full text-muted hover:text-accent"
-								>
-									<Icon name={linkIcons[key]} class="size-5" aria-hidden="true" />
-								</a>
-							</li>
-						))
-					}
+					{site.links.map(({ key, label, url }) => (
+						<li>
+							<a
+								href={url}
+								aria-label={label}
+								title={label}
+								rel="me noopener"
+								class="inline-flex size-11 items-center justify-center rounded-full text-muted hover:text-accent"
+							>
+								<Icon name={linkIcons[key]} class="size-5" aria-hidden="true" />
+							</a>
+						</li>
+					))}
 				</ul>
-				<p class="mt-2 text-sm text-muted">© {year} {site.name}</p>
+				<p class="mt-2 text-sm text-muted">
+					© {year} {site.name}
+				</p>
 			</div>
 		</footer>
 

@@ -113,7 +113,7 @@
 
 - name: Yu Sun
   type: phd # phd or postdoc
-  photo: yu-sun.jpg           # put in src/assets/team/
+  photo: yu-sun.jpg # put in src/assets/team/
   year: 2022
   thesis: Integrating Physical Models and Deep Priors for Computational Imaging
   thesis_url: https://repository.library.washu.edu/eng_etds/802/
@@ -122,7 +122,7 @@
 
 - name: Xiaojian Xu
   type: phd
-  photo: xiaojian-xu.jpg           
+  photo: xiaojian-xu.jpg
   year: 2022
   thesis: Model-based Deep Learning for Computational Imaging
   thesis_url: https://repository.library.washu.edu/eng_etds/921/
@@ -131,7 +131,7 @@
 
 - name: Jiaming Liu
   type: phd
-  photo: jiaming-liu.jpg           
+  photo: jiaming-liu.jpg
   year: 2024
   thesis: Learning-based Artifacts Removal Priors for Computational Imaging
   thesis_url: https://repository.library.washu.edu/eng_etds/1072/
@@ -140,7 +140,7 @@
 
 - name: Weijie Gan
   type: phd
-  photo: weijie-gan.jpg           
+  photo: weijie-gan.jpg
   year: 2025
   thesis: Computational Imaging under Incomplete Information
   thesis_url: https://repository.library.washu.edu/eng_etds/1284/
@@ -164,7 +164,6 @@
   current_role: Postdoctoral Fellow, MIT
   institution: WashU
   website: https://shirinsg.github.io/aboutme/
-
 #-----------------------
 # Postdoc alumnus
 #-----------------------

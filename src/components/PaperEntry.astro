@@ -76,103 +76,99 @@ const labelClass = `${linkClass} font-mono text-label`;
 	class="grid items-baseline gap-x-4 gap-y-1 leading-normal sm:grid-cols-[var(--spacing-label)_1fr]"
 >
 	<div>
-		{
-			tabLabel &&
-				(tabUrl ? (
-					<a href={tabUrl} class:list={[tabClass, "hover:underline"]}>
-						{tabLabel}
-					</a>
-				) : (
-					<span class={tabClass}>{tabLabel}</span>
-				))
-		}
+		{tabLabel &&
+			(tabUrl ? (
+				<a href={tabUrl} class:list={[tabClass, "hover:underline"]}>
+					{tabLabel}
+				</a>
+			) : (
+				<span class={tabClass}>{tabLabel}</span>
+			))}
 	</div>
 
 	<div class="min-w-0">
 		<p class="font-medium text-pretty">
 			<span set:html={typesetText(paper.title)} />
-			{
-				paper.award && (
-					<>
-						{" "}
-						<span role="img" aria-label="Award" title="Award" class="font-normal text-gold">
-							★
-						</span>
-					</>
-				)
-			}
+			{paper.award && (
+				<>
+					{" "}
+					<span role="img" aria-label="Award" title="Award" class="font-normal text-gold">
+						★
+					</span>
+				</>
+			)}
 		</p>
 
 		<p class="text-muted">
-			{
-				paper.authors.length > MAX_AUTHORS ? (
+			{paper.authors.length > MAX_AUTHORS ? (
+				<>
+					<span data-authors-short>
+						{paper.authors.slice(0, SHOWN_AUTHORS).map((name) => (
+							<>
+								{name === HIGHLIGHT ? <strong class="whitespace-nowrap text-ink">{name}</strong> : name}
+								{", "}
+							</>
+						))}
+						<button type="button" data-more-authors class={linkClass}>
+							and {paper.authors.length - SHOWN_AUTHORS} more authors
+						</button>
+					</span>
+					<span data-authors-full hidden>
+						{paper.authors.map((name, i, all) => (
+							<>
+								{name === HIGHLIGHT ? <strong class="whitespace-nowrap text-ink">{name}</strong> : name}
+								{separator(i, all.length)}
+							</>
+						))}
+					</span>
+				</>
+			) : (
+				paper.authors.map((name, i, all) => (
 					<>
-						<span data-authors-short>
-							{paper.authors.slice(0, SHOWN_AUTHORS).map((name) => (
-								<>
-									{name === HIGHLIGHT ? <strong class="whitespace-nowrap text-ink">{name}</strong> : name}
-									{", "}
-								</>
-							))}
-							<button type="button" data-more-authors class={linkClass}>
-								and {paper.authors.length - SHOWN_AUTHORS} more authors
-							</button>
-						</span>
-						<span data-authors-full hidden>
-							{paper.authors.map((name, i, all) => (
-								<>
-									{name === HIGHLIGHT ? <strong class="whitespace-nowrap text-ink">{name}</strong> : name}
-									{separator(i, all.length)}
-								</>
-							))}
-						</span>
+						{name === HIGHLIGHT ? <strong class="whitespace-nowrap text-ink">{name}</strong> : name}
+						{separator(i, all.length)}
 					</>
-				) : (
-					paper.authors.map((name, i, all) => (
-						<>
-							{name === HIGHLIGHT ? <strong class="whitespace-nowrap text-ink">{name}</strong> : name}
-							{separator(i, all.length)}
-						</>
-					))
-				)
-			}
+				))
+			)}
 		</p>
 
 		{venueLine && <p class="text-muted italic" set:html={typesetText(venueLine)} />}
 
-		{
-			paper.advisors && (
-				<p class="text-muted">
-					{paper.advisors.length > 1 ? "Advisors" : "Advisor"}:{" "}
-					{paper.advisors.map((name, i, all) => `${name}${separator(i, all.length)}`).join("")}
-				</p>
-			)
-		}
+		{paper.advisors && (
+			<p class="text-muted">
+				{paper.advisors.length > 1 ? "Advisors" : "Advisor"}:{" "}
+				{paper.advisors.map((name, i, all) => `${name}${separator(i, all.length)}`).join("")}
+			</p>
+		)}
 
-		{
-			paper.award && (
-				<p class="font-mono text-label text-gold">
-					<span aria-hidden="true">★</span> {paper.award}
-				</p>
-			)
-		}
+		{paper.award && (
+			<p class="font-mono text-label text-gold">
+				<span aria-hidden="true">★</span> {paper.award}
+			</p>
+		)}
 
 		<div class="mt-0.5 flex flex-wrap items-baseline gap-x-4">
-			{
-				links.map(({ label, href }) => (
-					<a href={href} class={labelClass}>
-						{label}
-					</a>
-				))
-			}
-			<button type="button" data-bib-toggle aria-expanded="false" aria-controls={bibId} class:list={[labelClass, "aria-expanded:underline"]}>
+			{links.map(({ label, href }) => (
+				<a href={href} class={labelClass}>
+					{label}
+				</a>
+			))}
+			<button
+				type="button"
+				data-bib-toggle
+				aria-expanded="false"
+				aria-controls={bibId}
+				class:list={[labelClass, "aria-expanded:underline"]}
+			>
 				Bib
 			</button>
 		</div>
 
 		<div id={bibId} hidden class="relative mt-2">
 			<pre class="overflow-x-auto rounded-md border border-line bg-surface p-3 pr-16 text-xs leading-relaxed"><code>{paper.bibtex}</code></pre>
-			<button type="button" data-bib-copy class:list={[labelClass, "absolute top-2 right-3"]}>Copy</button>
+			<button type="button" data-bib-copy class:list={[labelClass, "absolute top-2 right-3"]}>
+				Copy
+			</button>
 		</div>
 	</div>
 </li>

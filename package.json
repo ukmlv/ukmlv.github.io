@@ -10,7 +10,9 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "check": "astro check"
+    "check": "astro check",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
   },
   "dependencies": {
     "@astrojs/sitemap": "3.7.4",
@@ -30,6 +32,8 @@
     "@tailwindcss/typography": "^0.5.20",
     "@types/node": "^22.20.5",
     "playwright-core": "1.66.0",
+    "prettier": "3.10.3",
+    "prettier-plugin-astro": "1.1.2",
     "typescript": "^6.0.3"
   }
 }

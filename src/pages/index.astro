@@ -50,8 +50,14 @@ const news = await getRecentNews(news_count);
 	<section class="mt-12">
 		<h2 class="mb-4 text-heading font-medium">News</h2>
 		<ul class="space-y-2.5">
-			{news.map((item) => <NewsItem item={item} />)}
+			{news.map((item) => (
+				<NewsItem item={item} />
+			))}
 		</ul>
-		<p class="mt-5"><a href="/news/" class="text-accent hover:text-accent-hover hover:underline">All news →</a></p>
+		<p class="mt-5">
+			<a href="/news/" class="text-accent hover:text-accent-hover hover:underline">
+				All news →
+			</a>
+		</p>
 	</section>
 </BaseLayout>

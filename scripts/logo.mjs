@@ -19,7 +19,7 @@ const groups = [...logo.matchAll(/<g class="fill-(\w+)">([\s\S]*?)<\/g>/g)].map(
 	token,
 	rects: [...rects.matchAll(/<rect ([^>]*?)\s*\/>/g)].map((m) => `<rect ${m[1]}/>`).join(""),
 }));
-if (groups.length !== 3) throw new Error("src/components/Logo.astro: expected three <g class=\"fill-…\"> groups");
+if (groups.length !== 3) throw new Error('src/components/Logo.astro: expected three <g class="fill-…"> groups');
 
 // The diamond as SVG markup in day colors, in the 80×80 coordinate space of Logo.astro.
 export const diamond = groups.map(({ token, rects }) => `<g fill="${color(token)}">${rects}</g>`).join("");

@@ -24,5 +24,9 @@ const { item } = Astro.props;
 		<Prose html={item.rendered?.html ?? ""} class="mt-6" />
 	</article>
 
-	<p class="mt-10"><a href="/news/" class="text-accent hover:text-accent-hover hover:underline">← All news</a></p>
+	<p class="mt-10">
+		<a href="/news/" class="text-accent hover:text-accent-hover hover:underline">
+			← All news
+		</a>
+	</p>
 </BaseLayout>

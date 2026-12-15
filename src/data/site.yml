@@ -1,0 +1,61 @@
+#=======================================================================
+# Site-wide details, shown in the header and footer of every page. Read by
+# src/utils/site.ts; the build fails with an error naming the field if
+# a rule is broken.
+#
+# Fields:
+#   name:             group name, shown in the header and footer
+#                                                             [mandatory]
+#   short_name:       abbreviation, used in browser-tab titles
+#                     ("Team · UW–Madison CIG")               [mandatory]
+#   university:       full university name (header, footer)   [mandatory]
+#   university_short: short form (copyright line, tab titles) [mandatory]
+#   description:      one or two sentences about the group; the default
+#                     search-engine and link-preview description for
+#                     pages that don't set their own           [mandatory]
+#   address:          list of address lines ("Find us")       [mandatory]
+#   email:            contact address; shown as a mailto link [mandatory]
+#   google_scholar:   Google Scholar profile URL; shown in the footer and
+#                     linked from the Publications page       [mandatory]
+#   links:            other links under "Get in touch", each with a
+#                     `label` and a `url`; shown after the email and
+#                     before Google Scholar, opening in a new tab
+#                                                             [optional]
+#                     An X/Twitter link here also sets the twitter:site
+#                     handle in link previews (x.com/uwcig -> @uwcig).
+#   google_site_verification:
+#                     token from Google Search Console's "HTML tag"
+#                     method (the content="..." value)        [optional]
+#   goatcounter:      GoatCounter site code, e.g. uw-cig for
+#                     uw-cig.goatcounter.com; adds GoatCounter's
+#                     counting script to every page in production
+#                     builds (not in `npm run dev`). GoatCounter sets
+#                     no cookies. Omit to turn analytics off.
+#                                                             [optional]
+#
+# The group's structured data (JSON-LD) uses name, address, the links
+# and google_scholar; the last address line should look like
+# "Madison, WI 53715".
+#=======================================================================
+
+name: Computational Imaging Group
+short_name: CIG
+university: University of Wisconsin–Madison
+university_short: UW–Madison
+description: >-
+  The Computational Imaging Group (CIG) at UW–Madison develops the
+  mathematical and computational foundations of intelligent systems that
+  sense, reconstruct, and understand the physical world.
+
+address:
+  - Discovery Building
+  - 330 N. Orchard St
+  - Madison, WI 53715
+
+email: kamilov@wisc.edu
+google_scholar: https://scholar.google.com/citations?user=3qYUSDwAAAAJ&hl=en
+
+links:
+  - label: X / Twitter
+    url: https://x.com/uwcig
+

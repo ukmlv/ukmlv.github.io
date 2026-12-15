@@ -1,0 +1,187 @@
+#=======================================================================
+# Student research projects, shown as cards under "Student Researchers"
+# on /join/. Available projects come first, then by semester. Validated
+# by src/content.config.ts; the build fails with an error naming the
+# project if a rule is broken.
+#
+# Fields:
+#   title:        project title                               [mandatory]
+#   semester:     "Spring|Summer|Fall YYYY", e.g. Fall 2026   [mandatory]
+#   mentors:      list of names; each must match a `name` in
+#                 src/data/team.yml exactly; linked to their websites
+#                                                             [mandatory]
+#   description:  one to three sentences                      [mandatory]
+#   media:        filename in src/assets/projects/, shown as a square
+#                 on the left of the card; without it a plain
+#                 placeholder is shown                        [optional]
+#                 (`image` is accepted as an older name for this field)
+#                 Animations: .mp4 (preferred), .webm or .gif, served
+#                 as-is. Videos play muted on a loop while on screen.
+#                 Static: .png, .jpg, .webp or .avif, resized and
+#                 converted automatically.
+#                 Recommended: 600×600 px, a 2–5 s loop, GIFs under
+#                 about 2 MB. The build warns about GIFs over 3 MB and
+#                 videos over 5 MB.
+#   status:       available | reserved | completed            [mandatory]
+#                 completed projects are not shown
+#   student:      who took the project; linked if they are in
+#                 src/data/students.yml with a website        [mandatory if reserved]
+#   level:        list of BS and/or MS, shown as tags         [optional]
+#
+# Each semester: mark taken projects `reserved` with the `student`,
+# set finished ones to `completed` (or delete them), and add new ones.
+#=======================================================================
+
+# # PLACEHOLDER: replace or delete
+# - title: Placeholder Project on Diffusion Models for Imaging
+#   semester: Spring 2027
+#   mentors:
+#     - Chicago Park
+#     - Ulugbek S. Kamilov
+#   description: >-
+#     PLACEHOLDER. One to three sentences on the problem, what the student
+#     will build, and the skills they will learn.
+#   status: available
+#   media: cig-project-placeholder.mp4
+#   level:
+#     - BS
+#     - MS
+
+- title: Generative Models for Remote Sensing
+  semester: Spring 2027
+  mentors:
+    - Edward Chandler
+    - Ulugbek S. Kamilov
+  description: >-
+    Remote sensing provides critical observations of Earth's atmosphere, 
+    surface, and environment, but measurements are often incomplete, 
+    noisy, or limited in resolution. This project, in collaboration with the 
+    Space Science and Engineering Center (SSEC) at UW–Madison, will develop 
+    generative models to improve the reconstruction and analysis of remote sensing data.
+  status: available
+  media: gen-models-remote-sensing.mp4
+  level:
+    - BS
+    - MS
+
+- title: Neural Operators for Computational Microscopy
+  semester: Spring 2027
+  mentors:
+    - Harry Mellow
+    - Ulugbek S. Kamilov
+  description: >-
+    Multiple scattering of light makes high-resolution imaging of biological 
+    specimens computationally challenging. This project explores neural 
+    operators as efficient models of light propagation in complex media. 
+    By combining wave physics with machine learning, we aim to develop 
+    scalable reconstruction methods for three-dimensional optical microscopy.
+  status: available
+  media: neural-operators-computational-microscopy.mp4
+  level:
+    - BS
+    - MS
+
+- title: Generative Models as Priors for Ptychography
+  semester: Fall 2026
+  mentors:
+    - Edward Chandler
+    - Ulugbek S. Kamilov
+  description: >-
+    Ptychography reconstructs high-resolution images from overlapping 
+    diffraction measurements, but limited or noisy data can make reconstruction 
+    challenging. This project explores generative models as learned priors to 
+    guide reconstruction toward images consistent with both the measurements 
+    and the structure of the sample. By combining physical models of diffraction 
+    with generative modeling and optimization, we aim to improve reconstruction 
+    quality and reduce data acquisition requirements.
+  status: reserved
+  student: Yan Li
+  media: generative-ptychography.mp4
+  level:
+    - MS
+
+- title: Motion Correction in 3D Whole-Body MRI
+  semester: Fall 2026
+  mentors:
+    - Chicago Park
+    - Ulugbek S. Kamilov
+  description: >-
+    Patient motion during 3D whole-body MRI can blur images and obscure anatomical 
+    details. In collaboration with the UW School of Medicine, this project develops 
+    computational methods to estimate and correct motion during image reconstruction. 
+    By combining MRI physics with optimization and generative modeling, we aim to 
+    improve image quality and the reliability of whole-body imaging.
+  status: reserved
+  student: Joshua Wang
+  media: mri-motion-correction.mp4
+  level:
+    - BS
+
+- title: Reconstructing MRI Images with Diffusion Models
+  semester: Fall 2026
+  mentors:
+    - Xiao Shi
+    - Ulugbek S. Kamilov
+  description: >-
+    This project develops MRI reconstruction methods that use diffusion models as 
+    learned image priors. By combining generative modeling with MRI physics, we 
+    aim to recover high-quality images from undersampled measurements, enabling faster 
+    scans. The work is conducted in collaboration with the UW School of Medicine.
+  status: reserved
+  student: Tyler Seils
+  media: mri-diffusion-reconstruction.mp4
+  level:
+    - BS
+
+- title: Deep Parameter Interpolation for MRI Reconstruction
+  semester: Fall 2026
+  mentors:
+    - Chicago Park
+    - Ulugbek S. Kamilov
+  description: >-
+    Deep Parameter Interpolation (DPI) is a framework for efficiently 
+    adapting pretrained neural networks to new imaging conditions by interpolating 
+    their learned parameters. This project explores DPI for MRI reconstruction from 
+    undersampled measurements, where acquisition settings and sampling patterns can 
+    vary. By combining MRI physics with deep learning and efficient model adaptation, 
+    we aim to improve reconstruction quality and robustness while reducing the 
+    need for extensive retraining.
+  status: reserved
+  student: Alex Ryan
+  media: dpi-mri.mp4
+  level:
+    - BS
+
+- title: Estimating Quantitative MRI using Diffusion Models.
+  semester: Fall 2026
+  mentors:
+    - Xiao Shi
+    - Ulugbek S. Kamilov
+  description: >-
+    Quantitative MRI provides measurements of tissue properties that can 
+    help characterize anatomy and detect disease. In collaboration with the 
+    UW School of Medicine, this project develops diffusion models to estimate 
+    quantitative tissue maps from MRI measurements. By combining MRI physics 
+    with advanced generative modeling, we aim to 
+    improve the accuracy for clinical applications.
+  status: reserved
+  student: Sam Cook
+  media: qmri-pipeline.mp4
+  level:
+    - BS
+
+- title: Generative Models for Computed Tomography Reconstruction
+  semester: Fall 2026
+  mentors:
+    - Edward Chandler
+    - Ulugbek S. Kamilov
+  description: >-
+    Computed tomography (CT) reconstructs images of internal anatomy from X-ray 
+    measurements, often using incomplete or noisy data. This project develops 
+    flow-based generative models that combine learned image priors with CT 
+    physics to improve reconstruction quality.
+  status: reserved
+  student: Tirth Patel
+  media: ct-reconstruction-grid.mp4
+  level:
+    - BS

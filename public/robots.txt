@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://cig.ece.wisc.edu/sitemap-index.xml

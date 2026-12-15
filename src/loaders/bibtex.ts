@@ -1,3 +1,4 @@
+import { existsSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { parse, type Creator } from "@retorquere/bibtex-parser";
@@ -59,6 +60,10 @@ const cleanBibtex = (input: string) => {
 	return `${input.slice(0, open).trim()}{${key},\n${kept.join(",\n")}\n}`;
 };
 
+// al-folio convention: a `pdf` that is a bare filename is a file in public/assets/pdf/.
+const PDF_DIR = "public/assets/pdf";
+const isBareFilename = (value: string) => !/^[a-z][a-z0-9+.-]*:/i.test(value) && !value.includes("/");
+
 // Loads papers.bib; text between entries (e.g. "--- 2025") is ignored by the parser.
 export function bibtexLoader({ file, venuesFile }: { file: string; venuesFile: string }): Loader {
 	return {
@@ -69,6 +74,11 @@ export function bibtexLoader({ file, venuesFile }: { file: string; venuesFile: s
 			const sync = async () => {
 				const text = await readFile(path, "utf8");
 				const venues = new Set(Object.keys(parseYaml(await readFile(resolve(venuesFile), "utf8")) ?? {}));
+				const pdfLink = (key: string, pdf: string | undefined) => {
+					if (pdf === undefined || !isBareFilename(pdf)) return pdf;
+					if (!existsSync(resolve(PDF_DIR, pdf))) logger.warn(`${key}: pdf "${pdf}" is not in ${PDF_DIR}/`);
+					return `/assets/pdf/${pdf}`;
+				};
 				const options = {
 					english: false,
 					sentenceCase: false,
@@ -132,7 +142,7 @@ export function bibtexLoader({ file, venuesFile }: { file: string; venuesFile: s
 							year: f.year,
 							award: award || undefined,
 							arxiv: f.arxiv,
-							pdf: f.pdf,
+							pdf: pdfLink(entry.key, f.pdf),
 							html: f.html,
 							doi: f.doi,
 							code: f.code,

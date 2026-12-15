@@ -1,45 +1,44 @@
 ---
-import { readFileSync } from "node:fs";
-import { z } from "astro/zod";
-import { parse } from "yaml";
+import { getEntry, render } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
-import ResearchTabs from "../components/ResearchTabs.astro";
 import NewsItem from "../components/NewsItem.astro";
 import { getRecentNews } from "../utils/news";
+import { inlineMarkdown } from "../utils/inline-markdown";
+import { site } from "../utils/site";
 
-const HOME_FILE = "src/data/home.yml";
-const home = z.object({ mission: z.string().min(1), news_count: z.number().int().positive().default(5) }).safeParse(parse(readFileSync(HOME_FILE, "utf8")));
-if (!home.success) {
-	throw new Error(`${HOME_FILE}: ${home.error.issues.map((i) => `"${i.path.join(".")}" ${i.message}`).join("; ")}`);
-}
-const { mission, news_count } = home.data;
+const about = await getEntry("about", "about");
+if (!about) throw new Error("src/content/about.md is missing");
+const { Content: Bio } = await render(about);
+const { tagline, news_count } = about.data;
 
 const news = await getRecentNews(news_count);
 
-const headingClass = "mb-6 border-b border-line pb-2 text-sm font-semibold tracking-wide text-muted uppercase";
+const headingClass = "mb-6 border-b border-line pb-2 text-xl font-semibold";
 ---
 
-<BaseLayout title="Home">
-	<h1 class="sr-only">Computational Imaging Group</h1>
+<BaseLayout title="About">
+	<header class="flex flex-col-reverse gap-6 sm:flex-row sm:items-center sm:justify-between">
+		<div>
+			<h1 class="text-3xl font-semibold">{site.name}</h1>
+			<p class="mt-2 text-muted [&_a]:text-accent [&_a:hover]:underline" set:html={inlineMarkdown(tagline)} />
+		</div>
+		<img
+			src="/assets/img/kamilov.jpg"
+			alt={`Portrait of ${site.name}`}
+			width="250"
+			height="250"
+			class="size-26 shrink-0 rounded-full object-cover"
+		/>
+	</header>
 
-	<section>
-		<h2 class={headingClass}>Our mission</h2>
-		<p class="text-[19px] leading-relaxed">{mission}</p>
-	</section>
-
-	<section class="mt-14">
-		<h2 class={headingClass}>Research</h2>
-		<ResearchTabs />
+	<section class="mt-8 space-y-4 leading-relaxed [&_a]:text-accent [&_a:hover]:underline" aria-label="Biography">
+		<Bio />
 	</section>
 
 	<section class="mt-14">
 		<h2 class={headingClass}>News</h2>
 		<ul class="space-y-3">
-			{
-				news.map((item) => (
-					<NewsItem item={item} />
-				))
-			}
+			{news.map((item) => <NewsItem item={item} />)}
 		</ul>
 		<a href="/news/" class="mt-6 inline-block text-accent hover:underline">All news →</a>
 	</section>

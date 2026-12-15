@@ -1,61 +1,45 @@
 #=======================================================================
-# Site-wide details, shown in the header and footer of every page. Read by
+# Site-wide details, used in the header, footer, tab titles, meta tags
+# and the homepage structured data (JSON-LD) of every page. Read by
 # src/utils/site.ts; the build fails with an error naming the field if
 # a rule is broken.
 #
 # Fields:
-#   name:             group name, shown in the header and footer
-#                                                             [mandatory]
-#   short_name:       abbreviation, used in browser-tab titles
-#                     ("Team · UW–Madison CIG")               [mandatory]
-#   university:       full university name (header, footer)   [mandatory]
-#   university_short: short form (copyright line, tab titles) [mandatory]
-#   description:      one or two sentences about the group; the default
-#                     search-engine and link-preview description for
-#                     pages that don't set their own           [mandatory]
-#   address:          list of address lines ("Find us")       [mandatory]
-#   email:            contact address; shown as a mailto link [mandatory]
-#   google_scholar:   Google Scholar profile URL; shown in the footer and
-#                     linked from the Publications page       [mandatory]
-#   links:            other links under "Get in touch", each with a
-#                     `label` and a `url`; shown after the email and
-#                     before Google Scholar, opening in a new tab
-#                                                             [optional]
-#                     An X/Twitter link here also sets the twitter:site
-#                     handle in link previews (x.com/uwcig -> @uwcig).
+#   name:         full name; the home page h1, the header, tab titles
+#                 ("Teaching · Ulugbek S. Kamilov")          [mandatory]
+#   affiliation:  university, for the link-preview image and the
+#                 structured data                           [mandatory]
+#   description:  one or two sentences; the default search-engine and
+#                 link-preview description for pages that don't set
+#                 their own                                 [mandatory]
+#   social:       profile IDs and links, shown in the footer in this
+#                 order: Telegram, ORCID, Google Scholar, X, Threads,
+#                 lab site. Each is optional; omit one to hide it.
+#     telegram:        Telegram username (t.me/<username>)
+#     orcid:           ORCID iD, e.g. 0000-0001-6770-3278
+#     google_scholar:  Google Scholar user ID (the user=... value);
+#                      also linked from the Publications page [mandatory]
+#     x:               X handle without @; also sets the twitter:site
+#                      handle in link previews
+#     threads:         Threads handle without @
+#     lab:             lab website URL
 #   google_site_verification:
-#                     token from Google Search Console's "HTML tag"
-#                     method (the content="..." value)        [optional]
-#   goatcounter:      GoatCounter site code, e.g. uw-cig for
-#                     uw-cig.goatcounter.com; adds GoatCounter's
-#                     counting script to every page in production
-#                     builds (not in `npm run dev`). GoatCounter sets
-#                     no cookies. Omit to turn analytics off.
-#                                                             [optional]
+#                 token from Google Search Console's "HTML tag" method.
+#                 Add only at launch (see DESIGN.md).       [optional]
 #
-# The group's structured data (JSON-LD) uses name, address, the links
-# and google_scholar; the last address line should look like
-# "Madison, WI 53715".
+# Home page text (tagline and bio) is in src/content/about.md.
 #=======================================================================
 
-name: Computational Imaging Group
-short_name: CIG
-university: University of Wisconsin–Madison
-university_short: UW–Madison
+name: Ulugbek S. Kamilov
+affiliation: University of Wisconsin–Madison
 description: >-
-  The Computational Imaging Group (CIG) at UW–Madison develops the
-  mathematical and computational foundations of intelligent systems that
-  sense, reconstruct, and understand the physical world.
+  Ulugbek S. Kamilov is a Professor of Computational Imaging at UW–Madison,
+  working on inverse problems, plug-and-play priors, and deep learning for imaging.
 
-address:
-  - Discovery Building
-  - 330 N. Orchard St
-  - Madison, WI 53715
-
-email: kamilov@wisc.edu
-google_scholar: https://scholar.google.com/citations?user=3qYUSDwAAAAJ&hl=en
-
-links:
-  - label: X / Twitter
-    url: https://x.com/uwcig
-
+social:
+  telegram: prof_kamilov
+  orcid: 0000-0001-6770-3278
+  google_scholar: 3qYUSDwAAAAJ
+  x: prof_kamilov
+  threads: prof_kamilov
+  lab: https://cig.ece.wisc.edu/

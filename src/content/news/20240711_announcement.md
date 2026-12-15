@@ -5,4 +5,4 @@ inline: true
 related_posts: false
 ---
 
- [Ulugbek Kamilov](https://kamilov.io/) completed a sabbatical at the [&Eacute;cole Normale Sup&eacute;rieure](https://www.ens.psl.eu/en) in Paris, France. Many thanks to the hosts, [Sylvain Gigan](https://www.lkb.upmc.fr/opticalimaging/sylvain-gigan/) and [Giulio Biroli](https://www.lpens.ens.psl.eu/giulio-biroli/), as well as to [Gabriel Peyré](https://www.gpeyre.com/).
+I finished my sabbatical at the [&Eacute;cole Normale Sup&eacute;rieure](https://www.ens.psl.eu/en) in Paris, France. Big thanks to my hosts [Sylvain Gigan](https://www.lkb.upmc.fr/opticalimaging/sylvain-gigan/) and [Giulio Biroli](https://www.lpens.ens.psl.eu/giulio-biroli/), as well as [Gabriel Peyre](https://www.gpeyre.com/).

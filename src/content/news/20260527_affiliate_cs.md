@@ -5,4 +5,4 @@ inline: true
 related_posts: false
 ---
 
-[Ulugbek Kamilov](https://kamilov.io/) has been appointed an Affiliate Professor of [Computer Sciences](https://www.cs.wisc.edu/) at UW–Madison.
+I have been appointed an Affiliate Professor of [Computer Sciences](https://www.cs.wisc.edu/) at UW–Madison.

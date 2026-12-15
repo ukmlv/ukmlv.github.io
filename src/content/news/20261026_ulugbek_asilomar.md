@@ -5,4 +5,4 @@ inline: true
 related_posts: false
 ---
 
- [Ulugbek Kamilov](https://kamilov.io) is attending [Asilomar Conference](https://www.asilomarsscconf.org/).
+I am attending [Asilomar Conference](https://www.asilomarsscconf.org/).

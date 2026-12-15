@@ -2,11 +2,11 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 
 const links = [
-	{ href: "/", label: "Home" },
-	{ href: "/team/", label: "Team" },
+	{ href: "/", label: "About" },
 	{ href: "/publications/", label: "Publications" },
+	{ href: "/team/", label: "Team" },
+	{ href: "/teaching/", label: "Teaching" },
 	{ href: "/news/", label: "News" },
-	{ href: "/join/", label: "Join" },
 ];
 ---
 
@@ -29,7 +29,7 @@ const links = [
 	</nav>
 
 	<form action="/publications/" method="get" role="search" class="mt-10 max-w-md">
-		<label for="notfound-search" class="mb-2 block text-sm text-muted">Looking for a paper? Search our publications:</label>
+		<label for="notfound-search" class="mb-2 block text-sm text-muted">Looking for a paper? Search publications:</label>
 		<div class="flex gap-2">
 			<input
 				id="notfound-search"

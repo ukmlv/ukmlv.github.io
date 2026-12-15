@@ -5,10 +5,11 @@ import { glob, type Loader } from "astro/loaders";
 // [text]() or [text](<>); the text may span lines and contain [brackets].
 const EMPTY_LINK = /\[((?:[^[\]]|\[[^\]]*\])*)\]\(\s*(?:<\s*>)?\s*\)/g;
 
-// The glob loader for the Markdown files in `base`, plus a warning for each link
-// with an empty URL, naming the file and line. Checks a file again when it changes in dev.
-export function markdownWithLinkCheck(base: string): Loader {
-	const loader = glob({ base, pattern: "**/*.md" });
+// The glob loader for the Markdown files in `base` (matching `pattern`), plus a warning
+// for each link with an empty URL, naming the file and line. Checks a file again when it
+// changes in dev.
+export function markdownWithLinkCheck(base: string, pattern = "**/*.md"): Loader {
+	const loader = glob({ base, pattern });
 	const dir = resolve(base) + sep;
 	return {
 		...loader,
@@ -30,7 +31,8 @@ export function markdownWithLinkCheck(base: string): Loader {
 			}
 
 			const onChange = (path: string) => {
-				if (path.startsWith(dir) && path.endsWith(".md")) check(path);
+				const matches = pattern === "**/*.md" ? path.startsWith(dir) && path.endsWith(".md") : path === resolve(base, pattern);
+				if (matches) check(path);
 			};
 			context.watcher?.on("change", onChange);
 			context.watcher?.on("add", onChange);

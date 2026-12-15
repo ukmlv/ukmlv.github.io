@@ -33,7 +33,7 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${WIDTH}" height="${
 	</g>
 	<text x="${WIDTH / 2}" y="412" text-anchor="middle" font-family="${font}" font-size="64" font-weight="600" fill="${ink}">${escape(site.name)}</text>
 	<rect x="${WIDTH / 2 - 40}" y="448" width="80" height="4" fill="${accent}"/>
-	<text x="${WIDTH / 2}" y="512" text-anchor="middle" font-family="${font}" font-size="34" fill="${muted}">${escape(site.university)}</text>
+	<text x="${WIDTH / 2}" y="512" text-anchor="middle" font-family="${font}" font-size="34" fill="${muted}">${escape(site.affiliation)}</text>
 </svg>`;
 
 await sharp(Buffer.from(svg)).flatten({ background }).png().toFile("public/og-default.png");

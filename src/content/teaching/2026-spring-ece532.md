@@ -16,8 +16,6 @@ description: Undergraduate course on matrix methods and their applications in ma
 **Teaching Assistants:** [Gokcan Tatli](https://gokcantatli.github.io/), [Karan Rupashree](https://scholar.google.com/citations?user=GGpTnKAAAAAJ&hl=en), [Guruprasad Ramesh](https://guruprasad68.github.io/)  
 **Location:** Tuesday and Thursday, 4–5:15pm, Biochem 1120
 
-
-
 ## Course Description
 
 This course introduces the linear-algebraic foundations of machine learning, with an emphasis on real-world applications of matrix methods in classification, clustering, denoising, and data analysis. Mathematical topics include systems of linear equations, least-squares regression, regularization, the singular value decomposition, and iterative algorithms. Machine learning topics include the lasso, support vector machines, kernel methods, clustering, dictionary learning, neural networks, and deep learning.

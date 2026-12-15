@@ -1,0 +1,55 @@
+# Builds the site and publishes it with GitHub Pages, using Astro's official action
+# (withastro/action: installs with npm, runs `npm run build`, uploads dist/).
+#
+# It runs only in the public repository ukmlv/ukmlv.github.io, on pushes to `master`
+# (or when started by hand from the Actions tab). In any other copy of this code, such
+# as the private kamilov-site repository, both jobs are skipped, so nothing is built or
+# published. The switch-over is described in LAUNCH.md.
+#
+# Pages must be set to "GitHub Actions" (Settings → Pages → Build and deployment →
+# Source) in ukmlv/ukmlv.github.io for the deploy job to succeed.
+
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+# Only what Pages needs: read the code, write the Pages site, and prove the
+# deployment comes from this workflow.
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# One deployment at a time; a newer push waits rather than cancelling one in progress.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.repository == 'ukmlv/ukmlv.github.io'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v7
+      - name: Install, build and upload the site
+        uses: withastro/action@v6
+        with:
+          # Same as .nvmrc.
+          node-version: 24
+          package-manager: npm
+
+  deploy:
+    if: github.repository == 'ukmlv/ukmlv.github.io'
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

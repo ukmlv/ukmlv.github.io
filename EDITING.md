@@ -479,6 +479,18 @@ Journal article:
 - The key (`Doe.etal2027`) must be unique in the file. If the build warns about a duplicate key, add `b`, `c`, ….
 - Authors are written `Last, F. M.` and joined with `and`. Your name is shown darker when it matches
   `highlight_author` in `src/data/site.yml` (`U. S. Kamilov`).
+- **Which field makes which link** (shown in this order under the paper; the field names are al-folio's, only the
+  labels on the site differ):
+
+  | Field               | Link label | What it points to                                           |
+  | ------------------- | ---------- | ----------------------------------------------------------- |
+  | `website`           | Project    | Our project page for the paper                              |
+  | `arxiv`             | arXiv      | The arXiv abstract page (write just the number)             |
+  | `pdf`               | PDF        | A PDF, as a full URL or a file name in `public/assets/pdf/` |
+  | `code`              | Code       | The code repository                                         |
+  | `html` (else `doi`) | Publisher  | The official version at the publisher (IEEE Xplore, …)      |
+  | (always)            | Bib        | Shows the BibTeX entry                                      |
+
 - **When a preprint is published:** change `@article`/`journal` or `@inproceedings`/`booktitle` and `abbr` to the
   venue, then move the entry from `--- Preprints` to the top of its year.
 - How entries are grouped (journal, selective conference, conference, preprint), with every field explained:

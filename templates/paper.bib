@@ -56,8 +56,8 @@
 %   address      Conference location, e.g. {Seoul, South Korea} (see the
 %                conference example below).
 %   year         Required. Decides the year heading.
-%   doi          Without https://doi.org/. Makes the "HTML" link when html
-%                is not given.
+%   doi          Without https://doi.org/. Makes the "Publisher" link when
+%                html is not given.
 %   abbr         Venue tab label. Must match an entry in
 %                src/data/venues.yml for the tab to link anywhere.
 %                (site only)
@@ -66,12 +66,19 @@
 %   arxiv        arXiv number; makes the "arXiv" link. (site only)
 %   pdf          A full URL, or the file name of a PDF you put in
 %                public/assets/pdf/ (the build warns if it is missing).
-%   html         Publisher page; makes the "HTML" link. (site only)
+%   html         The official version at the publisher (IEEE Xplore,
+%                OpenReview, ...); makes the "Publisher" link. (site only)
 %   code         Code URL; makes the "Code" link. (site only)
-%   website      Project page URL; makes the "Website" link. (site only)
+%   website      Our project page for the paper; makes the "Project" link.
+%                (site only)
 %   category     Only to override the automatic grouping above: journal,
 %                selective or conference. (site only)
 %   selected     al-folio flag, not used here. (site only)
+%
+% The links under a paper appear in this order, each only when its field
+% is there: Project (website), arXiv (arxiv), PDF (pdf), Code (code),
+% Publisher (html, else doi), Bib. The field names are al-folio's and
+% stay as they are; only the labels on the site differ.
 
 % --- Conference paper ----------------------------------------------------
 @inproceedings{Doe.etal2027b,

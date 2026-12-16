@@ -56,9 +56,8 @@ Palette "Cobalt with pomegranate".
 - Night mode is a full theme, switched by `data-mode="night"` on `<html>`.
   Default to the system preference; the toggle overrides it and the choice is remembered.
 - Links: accent color, no underline; underline on hover.
-  Exception: thesis titles on the Team page are in ink italics (linked or not), without an
-  underline. A linked title is followed by a small muted "↗" (hidden from screen readers),
-  and turns accent with an underline on hover or focus. Names stay in accent.
+  Thesis titles on the Team page are italic: a linked title is an ordinary link (accent,
+  underline on hover, no arrow or other marker); an unlinked title is in ink.
 - Body text and link text must keep a contrast ratio of at least 4.5:1 in both modes.
 
 ## Typography

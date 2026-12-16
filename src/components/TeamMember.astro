@@ -31,15 +31,10 @@ const roleLines = member.current
 	? (member.current_role ?? [`${roleLabels[member.type]}, ${member.institution}`])
 	: [`${alumniLabels[member.type]}, ${member.year}`];
 const nowLines = member.current ? [] : (member.current_role ?? []);
-// Thesis titles are quieter than names (DESIGN.md exception): ink italics, no underline.
-// A linked title is marked by a small muted "↗" after it, and turns accent with an
-// underline on hover or keyboard focus. The underline sits on the title text only, so
-// the arrow never gets one.
+// Thesis titles are italic. A linked title (thesis_url) is an ordinary link: accent,
+// underlined on hover; an unlinked one is in ink (DESIGN.md, "Links").
 const thesisClass = "text-ink italic";
-const thesisLinkClass = `${thesisClass} group hover:text-accent focus-visible:text-accent`;
-const thesisTitleClass = "underline-offset-[3px] group-hover:underline group-focus-visible:underline";
-// Upright and muted; hidden from screen readers, which already announce a link.
-const thesisArrowClass = "text-[0.8em] text-muted not-italic";
+const thesisLinkClass = "link italic";
 
 // The photo links to the same page as the name, but is hidden from keyboard
 // and screen readers since the name link already covers it.
@@ -86,14 +81,7 @@ const photoLinkProps = member.website
 			<p class="text-pretty text-muted">
 				Thesis:{" "}
 				{member.thesis_url ? (
-					<a href={member.thesis_url} class={thesisLinkClass}>
-						<span class={thesisTitleClass} set:html={typesetText(member.thesis)} />
-						{/* A no-break space keeps the arrow on the same line as the last word. */}
-						{"\u00a0"}
-						<span aria-hidden="true" class={thesisArrowClass}>
-							↗
-						</span>
-					</a>
+					<a href={member.thesis_url} class={thesisLinkClass} set:html={typesetText(member.thesis)} />
 				) : (
 					<span class={thesisClass} set:html={typesetText(member.thesis)} />
 				)}

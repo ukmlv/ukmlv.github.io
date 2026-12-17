@@ -311,6 +311,8 @@ Use `##` for section headings.
 ```
 
 - Titles of news items with their own page are written without a final period.
+- The news lists (home page and /news/) add " →" after the title of every item with its own page automatically; don't
+  type it into the title.
 - Images in posts are not supported yet.
 - Commented version: `templates/news-post.md`.
 

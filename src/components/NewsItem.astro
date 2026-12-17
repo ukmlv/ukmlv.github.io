@@ -1,7 +1,8 @@
 ---
 // One row of a news list, on the home page and /news/: the date, then the title
-// linking to the post (full posts) or the whole text (one-line items). Two columns
-// from the sm breakpoint (label-row in global.css); stacked on phones. The date is
+// linking to the post (full posts, with " →" added here, not in the files) or the
+// whole text (one-line items). Two columns from the sm breakpoint (label-row in
+// global.css); stacked on phones. The date is
 // data-pagefind-ignore, so search excerpts of /news/ read as sentences. The row's id
 // is the news id: old al-folio addresses of one-line items redirect to /news/#<id>
 // (src/redirects.mjs).
@@ -15,6 +16,9 @@ interface Props {
 const { item } = Astro.props;
 const full = isFullPost(item);
 const body = full ? undefined : typeset(item.rendered?.html ?? "");
+// Written as one HTML string so no template whitespace can come between the
+// non-breaking space and the title.
+const ARROW = '&nbsp;<span aria-hidden="true" data-pagefind-ignore>→</span>';
 ---
 
 <li id={item.id} class="label-row">
@@ -22,7 +26,13 @@ const body = full ? undefined : typeset(item.rendered?.html ?? "");
 		{formatNewsDate(item.data.date)}
 	</time>
 	{full ? (
-		<a href={newsUrl(item)} class="link text-left text-pretty" set:html={typesetText(item.data.title!)} />
+		<a href={newsUrl(item)} class="link text-left text-pretty">
+			<Fragment set:html={typesetText(item.data.title!)} />
+			{/* The arrow (as in "All news →") marks rows that open a page. It is joined to the
+			    title with a non-breaking space so it never wraps alone, skipped by screen
+			    readers, and kept out of the search index, so titles elsewhere stay plain. */}
+			<Fragment set:html={ARROW} />
+		</a>
 	) : (
 		<div class="inline-links text-left text-pretty [&_p+p]:mt-2" set:html={body} />
 	)}

@@ -1,7 +1,7 @@
 ---
 layout: post
 date: 2026-12-16 08:00:00-0400
-title: Chicago Park receives the 2026–2027 Qualcomm Graduate Student Award
+title: Chicago Park receives the 2026–2027 Qualcomm Graduate Student Award.
 inline: false
 related_posts: false
 ---

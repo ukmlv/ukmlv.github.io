@@ -1,6 +1,6 @@
 ---
 layout: post
-title: I am the recipient of 2024 IEEE SPS Pierre-Simon Laplace Early Career Technical Achievement Award.
+title: I am the recipient of 2024 IEEE SPS Pierre-Simon Laplace Early Career Technical Achievement Award
 date: 2024-12-16 08:00:00-0400
 inline: false
 related_posts: false

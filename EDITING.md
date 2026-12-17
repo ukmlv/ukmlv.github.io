@@ -310,6 +310,7 @@ More paragraphs, separated by blank lines.
 Use `##` for section headings.
 ```
 
+- Titles of news items with their own page are written without a final period.
 - Images in posts are not supported yet.
 - Commented version: `templates/news-post.md`.
 

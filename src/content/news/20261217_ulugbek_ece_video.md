@@ -1,7 +1,7 @@
 ---
 layout: post
 date: 2026-12-17 08:00:00-0400
-title: "I was featured in a new video for UW–Madison ECE."
+title: "I was featured in a new video for UW–Madison ECE"
 inline: false
 related_posts: false
 ---

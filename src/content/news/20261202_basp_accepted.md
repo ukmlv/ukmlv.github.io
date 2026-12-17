@@ -1,7 +1,7 @@
 ---
 layout: post
 date: 2026-12-02 08:00:00-0400
-title: Four CIG members will attend BASP 2027 in January 2027.
+title: Four CIG members will attend BASP 2027 in January 2027
 inline: false
 related_posts: false
 ---

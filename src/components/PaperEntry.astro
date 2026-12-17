@@ -1,6 +1,6 @@
 ---
 // One publication on /publications/: the venue tab in the label column, then title,
-// authors, venue line, award, and the links (arXiv, PDF, ..., Bib). The data-*
+// authors, venue line, award, and the links (Project, arXiv, ..., Bib). The data-*
 // attributes on the <li> are read by the search and filter script in publications.astro.
 import type { CollectionEntry } from "astro:content";
 import { escapeHtml } from "../utils/html";
@@ -63,13 +63,23 @@ const details = paper.thesis
 		].filter(Boolean);
 const venueLine = [paper.venue, ...details].filter(Boolean).join(", ");
 
+// The links under each paper, in this order. The BibTeX field names stay as in al-folio
+// (`website`, `html`); only the labels readers see are clearer: `website` is our project
+// page ("Project"), `html` (or the DOI) the official version at the publisher ("Publisher").
+// `description` names the paper too, for screen readers (aria-label) and as a hover
+// tooltip (title); it starts with the visible label so voice control still finds it.
 const links = [
-	{ label: "arXiv", href: paper.arxiv && `https://arxiv.org/abs/${paper.arxiv}` },
-	{ label: "PDF", href: paper.pdf },
-	{ label: "HTML", href: paper.html ?? (paper.doi && `https://doi.org/${paper.doi}`) },
-	{ label: "Code", href: paper.code },
-	{ label: "Website", href: paper.website },
+	{ label: "Project", description: "Project page for", href: paper.website },
+	{ label: "arXiv", description: "arXiv page for", href: paper.arxiv && `https://arxiv.org/abs/${paper.arxiv}` },
+	{ label: "PDF", description: "PDF of", href: paper.pdf },
+	{ label: "Code", description: "Code for", href: paper.code },
+	{
+		label: "Publisher",
+		description: "Publisher's version of",
+		href: paper.html ?? (paper.doi && `https://doi.org/${paper.doi}`),
+	},
 ].filter((l) => l.href);
+const bibDescription = `BibTeX entry for ${paper.title}`;
 
 // Lowercased, accent-free text that the search box matches against.
 const searchText = [paper.title, ...paper.authors, paper.venue, paper.abbr, paper.school, paper.year]
@@ -147,14 +157,21 @@ const labelClass = "link font-mono text-label";
 		)}
 
 		<div class="mt-0.5 flex flex-wrap items-baseline gap-x-4">
-			{links.map(({ label, href }) => (
-				<a href={href} class={labelClass}>
+			{links.map(({ label, description, href }) => (
+				<a
+					href={href}
+					class={labelClass}
+					aria-label={`${description} ${paper.title}`}
+					title={`${description} ${paper.title}`}
+				>
 					{label}
 				</a>
 			))}
 			<button
 				type="button"
 				data-bib-toggle
+				aria-label={bibDescription}
+				title={bibDescription}
 				aria-expanded="false"
 				aria-controls={bibId}
 				class:list={[labelClass, "aria-expanded:underline"]}

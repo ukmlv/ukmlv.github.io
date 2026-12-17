@@ -56,9 +56,8 @@ Palette "Cobalt with pomegranate".
 - Night mode is a full theme, switched by `data-mode="night"` on `<html>`.
   Default to the system preference; the toggle overrides it and the choice is remembered.
 - Links: accent color, no underline; underline on hover.
-  Exception: thesis titles on the Team page are in ink italics (linked or not), without an
-  underline. A linked title is followed by a small muted "↗" (hidden from screen readers),
-  and turns accent with an underline on hover or focus. Names stay in accent.
+  Thesis titles on the Team page are italic: a linked title is an ordinary link (accent,
+  underline on hover, no arrow or other marker); an unlinked title is in ink.
 - Body text and link text must keep a contrast ratio of at least 4.5:1 in both modes.
 
 ## Typography
@@ -81,7 +80,7 @@ Palette "Cobalt with pomegranate".
   selected filter pill, 400 otherwise. Used for:
   - venue tabs on Publications (including the thesis tabs);
   - filter pills and their counts;
-  - per-paper link labels (arXiv, PDF, HTML, Code, Website, Bib) and the Bib panel's Copy;
+  - per-paper link labels (Project, arXiv, PDF, Code, Publisher, Bib) and the Bib panel's Copy;
   - the keyboard hint in the publications search box;
   - the kind label (Paper, News, Course, Team, Blog, Page) on site search results;
   - award labels;
@@ -117,7 +116,11 @@ Palette "Cobalt with pomegranate".
   may wrap.
 - Entries: venue tab in the left column (same 104px column as news dates). At the right:
   title (weight 500), authors (muted, the highlighted author from site.yml, "U. S. Kamilov", in ink, weight 500), venue line
-  (muted), then plain text links in accent (arXiv, PDF, HTML, Code, Website, Bib).
+  (muted), then plain text links in accent, in this order: Project (our project page),
+  arXiv, PDF, Code, Publisher (the official version at the publisher), Bib. Each link and
+  the Bib button has an `aria-label` and a matching `title` tooltip that starts with the
+  visible label and names the paper ("Project page for <title>", "Publisher's version of
+  <title>").
 - Venue tabs: soft tinted background with darker text, radius 6px, weight 500, slightly
   smaller than body. Colored by family, not per venue: gray for unpublished work, cool
   colors for regular venues, pomegranate (highlight) for the standout venues.

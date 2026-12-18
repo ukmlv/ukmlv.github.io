@@ -8,6 +8,7 @@ import Analytics from "../components/Analytics.astro";
 import Logo from "../components/Logo.astro";
 import SiteSearch from "../components/SiteSearch.astro";
 import { blogIsVisible } from "../utils/blog";
+import { LOCALES, type Language } from "../utils/languages";
 import { site } from "../utils/site";
 
 interface Props {
@@ -27,6 +28,10 @@ interface Props {
 	searchKind?: "Page" | "News" | "Course" | "Team" | "Blog";
 	// Keeps the page out of search results (e.g. the 404 page).
 	noindex?: boolean;
+	// Language of the page's main text (blog posts with `lang`). Goes on <html>, for
+	// browsers, search engines and the site search; the top bar and footer stay
+	// marked as English.
+	lang?: Language;
 }
 
 const {
@@ -39,7 +44,10 @@ const {
 	stylesheets = [],
 	searchable = !noindex,
 	searchKind = "Page",
+	lang = "en",
 } = Astro.props;
+// English pages carry no extra attributes, so they are as before languages were added.
+const chromeLang = lang === "en" ? undefined : "en";
 
 if (!Astro.site) throw new Error("astro.config.mjs: `site` must be set for canonical and link-preview URLs");
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
@@ -92,7 +100,7 @@ const linkIcons: Record<string, string> = {
 };
 ---
 
-<html lang="en">
+<html lang={lang}>
 	<head>
 		<meta charset="utf-8" />
 		<script is:inline>
@@ -133,6 +141,7 @@ const linkIcons: Record<string, string> = {
 		<meta property="og:image:alt" content={imageAlt} />
 		<meta property="og:type" content={type} />
 		<meta property="og:site_name" content={site.name} />
+		{lang !== "en" && <meta property="og:locale" content={LOCALES[lang]} />}
 		<meta name="twitter:card" content="summary_large_image" />
 		{twitterHandle && <meta name="twitter:site" content={twitterHandle} />}
 
@@ -142,7 +151,7 @@ const linkIcons: Record<string, string> = {
 	</head>
 	<body class="flex min-h-screen flex-col bg-background text-ink">
 		<!-- DOM order: logo, nav, toggle. On phones the toggle moves up next to the logo and the nav wraps below. -->
-		<header class="mx-auto flex w-full max-w-column flex-wrap items-center gap-x-5 px-gutter pt-5">
+		<header lang={chromeLang} class="mx-auto flex w-full max-w-column flex-wrap items-center gap-x-5 px-gutter pt-5">
 			<a
 				href="/"
 				class="order-1 -ml-1 inline-flex min-h-11 items-center gap-3 px-1"
@@ -206,7 +215,7 @@ const linkIcons: Record<string, string> = {
 			<slot />
 		</main>
 
-		<footer class="mx-auto w-full max-w-column px-gutter">
+		<footer lang={chromeLang} class="mx-auto w-full max-w-column px-gutter">
 			<div class="border-t border-line py-6 text-center">
 				<ul class="flex flex-wrap justify-center gap-x-1">
 					{site.links.map(({ key, label, url }) => (

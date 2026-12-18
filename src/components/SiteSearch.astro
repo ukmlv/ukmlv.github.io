@@ -10,6 +10,10 @@
 // their `details` metadata (authors, venue, year) instead of Pagefind's excerpt, which
 // would start with the title again.
 //
+// Pages in other languages (blog posts with `lang`, which sets <html lang>) are found
+// from every page: Pagefind keeps one index per language and by default searches only
+// the one matching the current page, so the others are merged in (loadPagefind).
+//
 // Keyboard: Cmd+K (Mac) or Ctrl+K anywhere opens it; arrow keys move through the
 // results, Enter opens one, Escape closes and returns focus to the button.
 import { Icon } from "astro-icon/components";
@@ -90,6 +94,7 @@ const PAGE_SIZE = 10;
 	}
 	interface Pagefind {
 		options(options: Record<string, unknown>): Promise<void>;
+		mergeIndex(url: string, options: Record<string, unknown>): Promise<void>;
 		debouncedSearch(
 			query: string,
 			options?: Record<string, unknown>,
@@ -123,10 +128,24 @@ const PAGE_SIZE = 10;
 	// Loaded on first use only, so nothing of Pagefind is part of the first page load.
 	function loadPagefind() {
 		pagefind ??= import(/* @vite-ignore */ PAGEFIND_URL).then(async (module: Pagefind) => {
-			await module.options({ excerptLength: 24 });
+			const options = { excerptLength: 24 };
+			await module.options(options);
+			await mergeOtherLanguages(module, options);
 			return module;
 		});
 		return pagefind;
+	}
+
+	// Adds the index of every other language in the bundle (listed in its
+	// pagefind-entry.json). The address is absolute because Pagefind skips merging a
+	// path that its own index path starts with, taking it for the same index.
+	async function mergeOtherLanguages(module: Pagefind, options: Record<string, unknown>) {
+		const base = new URL("/pagefind/", location.href).href;
+		const entry = await fetch(`${base}pagefind-entry.json`).then((r) => r.json());
+		const current = (document.documentElement.lang || "unknown").toLowerCase();
+		for (const language of Object.keys(entry.languages ?? {})) {
+			if (language !== current) await module.mergeIndex(base, { ...options, language });
+		}
 	}
 
 	const setStatus = (text: string) => (status.textContent = text);

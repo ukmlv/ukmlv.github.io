@@ -1,17 +1,17 @@
 ---
 // /blog/: every blog post (src/content/blog/*.md), newest first, in the news-list
 // rows: the date in the label column, then the title and its one-sentence description.
-// Built only when the blog is on and has posts (src/utils/blog.ts); the rest
-// parameter lets getStaticPaths return no page at all when it is off.
+// Built only when the blog is visible (on and with posts, src/utils/blog.ts), not
+// when only the posts are published; the rest parameter lets getStaticPaths return
+// no page at all otherwise.
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { getPosts, postUrl, type Post } from "../../utils/blog";
+import { blogIsVisible, getPosts, postUrl, type Post } from "../../utils/blog";
 import { formatNewsDate, isoDate } from "../../utils/news";
 import { site } from "../../utils/site";
 import { typesetText } from "../../utils/typography";
 
 export async function getStaticPaths() {
-	const posts = await getPosts();
-	return posts.length > 0 ? [{ params: { index: undefined }, props: { posts } }] : [];
+	return (await blogIsVisible()) ? [{ params: { index: undefined }, props: { posts: await getPosts() } }] : [];
 }
 
 interface Props {

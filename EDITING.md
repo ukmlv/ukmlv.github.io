@@ -320,18 +320,24 @@ Use `##` for section headings.
 
 ## Turn the blog on or off
 
-One line in `src/data/site.yml` switches the whole blog on or off:
+Two lines in `src/data/site.yml` decide what of the blog is on the site:
 
 ```yaml
 blog:
   enabled: false
+  publish_posts: true
 ```
 
-- **`enabled: false`** (as shipped): no "Blog" menu item, no /blog/ pages, no feed. Post files in
-  `src/content/blog/` are kept and still checked for mistakes, but nothing of them is on the site.
 - **`enabled: true`**: the "Blog" menu item (between Teaching and CV), the list at /blog/, a page for each post and the
-  feed at /feed.xml are built. If every post is still a draft, the menu item stays hidden and `npm run build` prints
-  `[blog] blog.enabled is true in src/data/site.yml, but there are no published posts …`.
+  feed at /feed.xml are built (`publish_posts` doesn't matter). If every post is still a draft, the menu item stays
+  hidden and `npm run build` prints `[blog] blog.enabled is true in src/data/site.yml, but there are no published posts …`.
+- **`enabled: false`, `publish_posts: true`** (as shipped): each published post (not a draft) gets its page at
+  `/blog/<year>/<name>/`, is in the sitemap, can be found by search engines and by the site's search, but nothing on the
+  site links to it: no menu item, no /blog/ list, no feed, and no "← All posts" link on the post. Share a post by its
+  address.
+- **`enabled: false`, `publish_posts: false`** (or the line left out): no "Blog" menu item, no /blog/ pages, no feed,
+  no posts. Post files in `src/content/blog/` are kept and still checked for mistakes, but nothing of them is on the
+  site.
 
 After changing the line, restart `npm run dev` (Ctrl+C, then run it again).
 
@@ -339,8 +345,8 @@ After changing the line, restart `npm run dev` (Ctrl+C, then run it again).
 
 ## Write a blog post
 
-Posts are listed on /blog/, newest first, and each has its own page at `/blog/<year>/<name>/`. The blog must be on
-(see [Turn the blog on or off](#turn-the-blog-on-or-off)).
+Posts are listed on /blog/, newest first, and each has its own page at `/blog/<year>/<name>/`. The blog must be on,
+or `publish_posts` set for pages without the list (see [Turn the blog on or off](#turn-the-blog-on-or-off)).
 
 1. Create a file in `src/content/blog/` named after the date and a few words, e.g.
    `src/content/blog/2027-01-15-plug-and-play.md`. The page will be `/blog/2027/plug-and-play/`: the date at the start
@@ -371,6 +377,13 @@ $$
 
 - **`description`** is one sentence. It appears under the title on /blog/, in link previews and in the feed.
 - **`updated: 2027-01-20`** (optional) adds "Updated Jan 20, 2027" next to the date. It can't be before `date`.
+- **`lang: ru`** (optional, default `en`) for a post written in Russian. It tells browsers, search engines and the
+  site search the page's language and sets the link preview's locale; the menu, footer and date stay in English. The
+  allowed values are in `src/utils/languages.ts`. Cyrillic text is shown in the site's font (Source Serif 4); its
+  Cyrillic letters are downloaded only by pages that use them.
+- **`image: /assets/img/blog/name.jpg`** and **`image_alt: "What it shows"`** (optional, together) set the picture of
+  the post's link preview (when shared on social media or in messengers). The file must be in `public/`. Without
+  them the site's default preview image is used. A 2:1 picture about 1200 px wide or more works best.
 - **Math** is written in LaTeX and turned into typeset math when the site is built (with KaTeX; no script runs in the
   reader's browser):
   - `$...$` for math inside a sentence; `$$` on a line of its own before and after for a displayed equation.
@@ -391,7 +404,8 @@ $$
   backticks after. Colors follow day and night mode.
 - **Images**: copy the file to `public/assets/img/blog/` and write
   `![What the image shows](/assets/img/blog/name.png "Caption below the image")`. The text in quotes becomes the
-  caption; leave it out for an image without a caption.
+  caption; leave it out for an image without a caption. Images fill the text column with rounded corners; keep
+  photos under about 250 KB (a JPEG 1280–1600 px wide at quality 75–80).
 - **Footnotes**: `text[^1]` in the sentence and `[^1]: The note.` anywhere in the file. Notes are listed at the end.
 - **Tables**: rows of `|`-separated cells, with a `| --- | --- |` line under the header row (`---:` aligns a column
   right).

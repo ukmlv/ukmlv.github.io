@@ -3,11 +3,14 @@
 // (and "Updated" date), then the post through Prose, with src/styles/blog.css.
 // KaTeX's stylesheet (and the fonts it names) is linked only when the post contains
 // math; src/integrations/blog-assets.mjs serves it. The dates and the back link are
-// data-pagefind-ignore, so search excerpts read as sentences.
+// data-pagefind-ignore, so search excerpts read as sentences. A post in another
+// language (`lang`) marks the page with it, but its date line stays English. The
+// "All posts" link is left out when only the posts are published (blog.publish_posts),
+// since /blog/ does not exist then.
 import "../../../styles/blog.css";
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import Prose from "../../../components/Prose.astro";
-import { getPosts, postSlug, postYear, type Post } from "../../../utils/blog";
+import { blogIsVisible, getPosts, postSlug, postYear, type Post } from "../../../utils/blog";
 import { formatNewsDate, isoDate } from "../../../utils/news";
 import { KATEX_CSS_URL } from "../../../integrations/blog-assets.mjs";
 
@@ -23,7 +26,9 @@ interface Props {
 }
 
 const { post } = Astro.props;
-const { title, description, date, updated, draft } = post.data;
+const { title, description, date, updated, draft, lang, image, image_alt } = post.data;
+const showAllPosts = await blogIsVisible();
+const dateLang = lang === "en" ? undefined : "en";
 const html = post.rendered?.html ?? "";
 // Every formula rendered by src/markdown/plugins.mjs has this class.
 const hasMath = html.includes('class="katex');
@@ -36,10 +41,13 @@ const hasMath = html.includes('class="katex');
 	type="article"
 	stylesheets={hasMath ? [KATEX_CSS_URL] : []}
 	noindex={draft}
+	{lang}
+	{image}
+	imageAlt={image_alt}
 >
 	<article>
 		<h1 class="page-title text-pretty">{title}</h1>
-		<p class="mt-2 text-muted" data-pagefind-ignore>
+		<p class="mt-2 text-muted" lang={dateLang} data-pagefind-ignore>
 			<time datetime={isoDate(date)}>{formatNewsDate(date)}</time>
 			{updated && (
 				<>
@@ -51,9 +59,11 @@ const hasMath = html.includes('class="katex');
 		<Prose {html} class="mt-6" />
 	</article>
 
-	<p class="mt-10" data-pagefind-ignore>
-		<a href="/blog/" class="link">
-			← All posts
-		</a>
-	</p>
+	{showAllPosts && (
+		<p class="mt-10" data-pagefind-ignore>
+			<a href="/blog/" class="link">
+				← All posts
+			</a>
+		</p>
+	)}
 </BaseLayout>

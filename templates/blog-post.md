@@ -1,7 +1,9 @@
 ---
 # Blog post: listed on /blog/ and in the feed (/feed.xml), with its own page at
-# /blog/<year>/<name>/. The blog must be switched on in src/data/site.yml
-# (blog: enabled: true), or nothing of it is built.
+# /blog/<year>/<name>/. In src/data/site.yml, blog: enabled: true builds all of
+# that; enabled: false with publish_posts: true builds only the post pages,
+# which nothing on the site links to (share them by address); both false
+# build nothing of the blog.
 #
 # Copy this file to src/content/blog/ and name it after the date plus a few
 # words, al-folio style: src/content/blog/2027-01-15-plug-and-play.md
@@ -30,6 +32,18 @@ draft: true
 # Date of a later revision, as YYYY-MM-DD: shown as "Updated Jan 20, 2027"
 # next to the date. Must not be before `date`. Optional.
 # updated: 2027-01-20
+
+# Language of the post: en (the default) or ru (allowed values in
+# src/utils/languages.ts). Sets the page language for browsers, search engines
+# and the site search, and the link preview's locale; the menu, footer and date
+# stay in English. Cyrillic text is shown in the site's font. Optional.
+# lang: ru
+
+# Link-preview picture (social media, messengers): a file in public/, written
+# as its address, plus a short description of it. Both or neither; without them
+# the site's default preview image is used. A 2:1 picture works best. Optional.
+# image: /assets/img/blog/plug-and-play.jpg
+# image_alt: "Diagram of the plug-and-play iteration"
 ---
 
 Write the post in Markdown: paragraphs separated by blank lines, **bold**, _italics_, [links](https://example.com) and lists.
@@ -71,7 +85,7 @@ Inline code goes between single backticks: `npm run dev`.
 
 ## Images
 
-Copy the image to public/assets/img/blog/ and link it with a path starting with /assets/. Text in quotes after the path becomes the caption below the image; the text in brackets describes the image for screen readers.
+Copy the image to public/assets/img/blog/ and link it with a path starting with /assets/. Images fill the text column with rounded corners; keep photos under about 250 KB. Text in quotes after the path becomes the caption below the image; the text in brackets describes the image for screen readers.
 
 ![A cosine that decays inside two dashed envelopes](/assets/img/blog/damped-cosine.svg "A damped cosine between its two envelopes.")
 

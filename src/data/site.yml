@@ -53,15 +53,25 @@
 #       Example: authors_shown: 3
 #
 #   blog                [required]
-#     The on/off switch for the whole blog (src/content/blog/).
+#     The on/off switches for the blog (src/content/blog/).
 #     enabled               [required]
 #       true: the "Blog" menu item, /blog/, the posts and the feed
 #       (/feed.xml) are built. If there are no published posts yet, the
 #       menu item stays hidden and the build prints a note.
-#       false: nothing of the blog is built, even if post files exist;
-#       the site is exactly as without a blog.
+#       false: no menu item, no /blog/ and no feed. Whether the posts
+#       themselves are built depends on publish_posts.
 #       Restart "npm run dev" after changing it.
 #       Example: enabled: false
+#     publish_posts         [optional, default false]
+#       Only matters when enabled is false.
+#       true: every published post (not draft) still gets its page at
+#       /blog/<year>/<name>/, in the sitemap, findable by search engines
+#       and by the site search, but nothing on the site links to it: no
+#       menu item, no /blog/ list, no feed, no "All posts" link. Share
+#       the post by its address.
+#       false: nothing of the blog is built, even if post files exist;
+#       the site is exactly as without a blog.
+#       Example: publish_posts: true
 #
 #   social              [required]
 #     Profile links, shown as icons in the footer in this order. Each
@@ -114,6 +124,7 @@ publications:
 
 blog:
   enabled: false
+  publish_posts: true
 
 social:
   telegram: prof_kamilov

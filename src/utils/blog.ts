@@ -2,9 +2,13 @@
 // whether the blog appears at all. Used by the /blog/ pages, the feed
 // (src/pages/[feed].xml.ts), and the nav and feed link in BaseLayout.astro and 404.astro.
 //
-// The blog is built only when `blog: enabled: true` in src/data/site.yml and there
-// is at least one post to show. Otherwise getPosts() returns nothing, so the blog
-// routes build no pages and the nav has no Blog item: the site is as without a blog.
+// Two switches in src/data/site.yml decide what is built:
+// - blog.enabled: true: the posts, /blog/, the feed and the Blog menu item (the
+//   last three only once there is a post to show: blogIsVisible()).
+// - blog.enabled: false, blog.publish_posts: true: only the post pages, which
+//   nothing links to (no /blog/, feed, menu item or "All posts" link).
+// - both false: getPosts() returns nothing, so the blog routes build no pages and
+//   the nav has no Blog item: the site is as without a blog.
 import { getCollection, type CollectionEntry } from "astro:content";
 import { site } from "./site";
 
@@ -24,9 +28,12 @@ const isShown = (post: Post) => !post.data.draft || !import.meta.env.PROD;
 
 let noteShown = false;
 
-// Every post to show, newest first; none when the blog is switched off.
+// Whether post pages are built at all.
+const postsAreBuilt = site.blog.enabled || site.blog.publish_posts;
+
+// Every post that gets a page, newest first; none when nothing of the blog is built.
 export async function getPosts() {
-	if (!site.blog.enabled) return [];
+	if (!postsAreBuilt) return [];
 	const posts = (await getCollection("blog", isShown)).sort(
 		(a, b) => b.data.date.getTime() - a.data.date.getTime() || b.id.localeCompare(a.id),
 	);
@@ -37,7 +44,7 @@ export async function getPosts() {
 		if (other) throw new Error(`src/content/blog: "${other}" and "${post.id}" both make ${postUrl(post)}; rename one`);
 		seen.set(postUrl(post), post.id);
 	}
-	if (posts.length === 0 && !noteShown) {
+	if (site.blog.enabled && posts.length === 0 && !noteShown) {
 		noteShown = true;
 		console.log(
 			"[blog] blog.enabled is true in src/data/site.yml, but there are no published posts " +
@@ -47,5 +54,7 @@ export async function getPosts() {
 	return posts;
 }
 
-// Whether the Blog nav item and the feed link are shown.
-export const blogIsVisible = async () => (await getPosts()).length > 0;
+// Whether the blog is visible: the Blog nav item, /blog/, the feed and its link,
+// and the "All posts" link on post pages. Never with blog.enabled: false, even
+// when publish_posts builds the posts.
+export const blogIsVisible = async () => site.blog.enabled && (await getPosts()).length > 0;

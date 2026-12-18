@@ -2,12 +2,14 @@
 // contain. A file that breaks a rule stops the build with a message naming the file,
 // the entry and the field. The fields are documented for editors in the header of
 // each data file and in templates/.
+import { existsSync } from "node:fs";
 import { defineCollection } from "astro:content";
 import { glob } from "astro/loaders";
 import { z } from "astro/zod";
 import { bibtexLoader } from "./loaders/bibtex";
 import { checkedMarkdown } from "./loaders/checked-markdown";
 import { yamlFileLoader } from "./loaders/yaml-file";
+import { LANGUAGES } from "./utils/languages";
 import { NEWS_DATE_HELP, parseNewsDate } from "./utils/news-date";
 import { SEASONS, termKey } from "./utils/terms";
 
@@ -150,8 +152,8 @@ const news = defineCollection({
 	}),
 });
 
-// Blog posts (src/content/blog/*.md), shown only when blog.enabled is true in
-// src/data/site.yml (see src/utils/blog.ts). Other front-matter fields (layout,
+// Blog posts (src/content/blog/*.md), built only when blog.enabled or
+// blog.publish_posts is true in src/data/site.yml (see src/utils/blog.ts). Other front-matter fields (layout,
 // tags, ...) are ignored, so al-folio posts can be copied in.
 const blog = defineCollection({
 	loader: checkedMarkdown("src/content/blog", { checkDates: ["date", "updated"] }),
@@ -164,8 +166,28 @@ const blog = defineCollection({
 			// draft: true shows the post in "npm run dev" only, never on the built site.
 			draft: z.boolean().default(false),
 			updated: dateField("updated").optional(),
+			// Language of the post's text, for browsers, search engines and the site
+			// search (src/utils/languages.ts). The menu, footer and dates stay in English.
+			lang: z.enum(LANGUAGES, { error: `"lang" must be one of: ${LANGUAGES.join(", ")}` }).default("en"),
+			// Link-preview image (og:image and the Twitter card): a file in public/,
+			// written as its address, e.g. /assets/img/blog/my-post.jpg. Without it the
+			// site's default preview image (public/og-default.png) is used.
+			image: z
+				.string()
+				.regex(/^\/\S+$/, 'must be an address starting with "/", e.g. /assets/img/blog/my-post.jpg')
+				.refine((path) => existsSync(`public${path}`), { message: "is not a file in public/" })
+				.optional(),
+			// Describes `image` for screen readers in link previews; required with it.
+			image_alt: z.string().min(1).optional(),
 		})
 		.superRefine((post, ctx) => {
+			if (post.image && !post.image_alt) {
+				ctx.addIssue({
+					code: "custom",
+					path: ["image_alt"],
+					message: `"${post.title}": "image_alt" (a short description of the image) is required with "image"`,
+				});
+			}
 			if (post.updated && post.updated < post.date) {
 				ctx.addIssue({
 					code: "custom",

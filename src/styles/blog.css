@@ -66,6 +66,14 @@
 	padding-block: 0.25em;
 }
 
+/* Images fill the text column, with the rounded corners of the site's other boxes
+   (code blocks, the BibTeX panel). */
+.prose img {
+	width: 100%;
+	height: auto;
+	border-radius: var(--radius-md);
+}
+
 /* Figure captions: muted (--tw-prose-captions above), a little below the image. */
 .prose figcaption {
 	margin-top: calc(var(--spacing) * 2);

@@ -35,7 +35,7 @@ const schema = z.object({
 		.refine((p) => p.authors_shown < p.authors_max, {
 			message: "authors_shown must be smaller than authors_max",
 		}),
-	blog: z.object({ enabled: z.boolean() }),
+	blog: z.object({ enabled: z.boolean(), publish_posts: z.boolean().default(false) }),
 	social: z.object({
 		telegram: handle("prof_kamilov").optional(),
 		orcid: z

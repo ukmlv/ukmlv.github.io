@@ -319,8 +319,10 @@ Use `##` for section headings.
   without its date, with hyphens (`20261218_qist_award.md` → `public/assets/img/news/qist-award/`), as for blog images.
   Keep a photo under about 200 KB. Put it between paragraphs as one line of HTML, centered, at most 400 px wide (full
   width on a phone), with rounded corners; copy the line from `src/content/news/20261218_qist_award.md` and change
-  `src`, `alt` (what the image shows, for screen readers), `width` and `height` (the file's size in pixels). News
-  pages always use the site's default link-preview image.
+  `src`, `alt` (what the image shows, for screen readers), `width` and `height` (the file's size in pixels). For a
+  tall image or one with a caption (small, muted, under the image), copy the `<figure>` line from
+  `src/content/news/20261218_sciadv_published.md` instead (300 px wide). News pages always use the site's default
+  link-preview image.
 - Commented version: `templates/news-post.md`.
 
 ---

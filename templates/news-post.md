@@ -32,4 +32,6 @@ Write the rest as ordinary Markdown: paragraphs separated by blank lines, **bold
 
 ## A section heading
 
-Use ## for section headings (shown at 21px). Images are not supported in posts yet.
+Use ## for section headings (shown at 21px).
+
+An image goes in public/assets/img/news/<name>/ (the file name without the date, with hyphens) and between paragraphs as one line of HTML, centered and at most 400 px wide; see "Add a full news post" in EDITING.md and src/content/news/20261218_qist_award.md.

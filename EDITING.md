@@ -315,7 +315,12 @@ Use `##` for section headings.
 - Titles of news items with their own page are written without a final period.
 - The news lists (home page and /news/) add " →" after the title of every item with its own page automatically; don't
   type it into the title.
-- Images in posts are not supported yet.
+- **Images**: each item's images go in a folder of their own, `public/assets/img/news/<name>/`, named after the file
+  without its date, with hyphens (`20261218_qist_award.md` → `public/assets/img/news/qist-award/`), as for blog images.
+  Keep a photo under about 200 KB. Put it between paragraphs as one line of HTML, centered, at most 400 px wide (full
+  width on a phone), with rounded corners; copy the line from `src/content/news/20261218_qist_award.md` and change
+  `src`, `alt` (what the image shows, for screen readers), `width` and `height` (the file's size in pixels). News
+  pages always use the site's default link-preview image.
 - Commented version: `templates/news-post.md`.
 
 ---

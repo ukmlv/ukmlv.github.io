@@ -460,8 +460,11 @@ Publications are in `src/data/papers.bib` (BibTeX, in the same format as the al-
 
 1. Open `src/data/papers.bib`. Lines such as `--- 2026` and `--- selective conference` divide it into sections. They
    are only signposts: the site ignores them.
-2. Paste the entry at the top of its year: within a year, papers appear on the site in the order they have in the
-   file. A preprint goes under `--- Preprints`.
+2. Paste the entry in its year, in the section that matches its type, at the top of that section. Each year has up to
+   three sections, in this order: `--- selective conference` (`@inproceedings` at a venue with `selective: true` in
+   `src/data/venues.yml`), `--- journal` (`@article`) and `--- conference` (other `@inproceedings`). If the year
+   doesn't have that section yet, add its signpost line in the right place. Within a year, papers appear on the site
+   in the order they have in the file. A preprint goes under `--- Preprints`.
 3. Make sure the `abbr` (the venue tab, e.g. `ICML`) exists in `src/data/venues.yml`. If it doesn't, the tab has no
    link and the build prints a warning. See [Add a venue](#add-a-venue).
 4. For a PDF on this site, put the file in `public/assets/pdf/` and write just its name: `pdf={doe_2027_tci.pdf}`. A
@@ -518,7 +521,9 @@ Journal article:
   | (always)            | Bib        | Shows the BibTeX entry                                      |
 
 - **When a preprint is published:** change `@article`/`journal` or `@inproceedings`/`booktitle` and `abbr` to the
-  venue, then move the entry from `--- Preprints` to the top of its year.
+  venue, then move the entry from `--- Preprints` to its year, in the section that matches its type (selective conference,
+  journal, conference, in that order), at the top of that section; add the signpost line if the year doesn't have
+  that section yet.
 - How entries are grouped (journal, selective conference, conference, preprint), with every field explained:
   `templates/paper.bib`.
 

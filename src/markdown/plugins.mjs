@@ -7,7 +7,7 @@
 //   into KaTeX HTML at build time, so pages need no script. The KaTeX CSS is
 //   added only to pages that contain math (see src/pages/blog/[year]/[slug].astro).
 // - figureCaptions: an image alone in its paragraph with a title,
-//   ![alt](/assets/img/blog/x.png "Caption"), becomes <figure> with <figcaption>.
+//   ![alt](/assets/img/blog/my-post/x.png "Caption"), becomes <figure> with <figcaption>.
 //
 // Shared math shortcuts (\prox, \norm{...}, ...) are in math-macros.mjs.
 //

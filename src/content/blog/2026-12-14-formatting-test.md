@@ -48,7 +48,7 @@ def pgm(A, y, prox, step, iters=100):
 
 ## Figure
 
-![A cosine that decays inside two dashed envelopes](/assets/img/blog/damped-cosine.svg "A damped cosine between its two envelopes.")
+![A cosine that decays inside two dashed envelopes](/assets/img/blog/formatting-test/damped-cosine.svg "A damped cosine between its two envelopes.")
 
 ## Footnotes and tables
 

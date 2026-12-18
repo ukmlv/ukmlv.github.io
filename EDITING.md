@@ -381,7 +381,7 @@ $$
   site search the page's language and sets the link preview's locale; the menu, footer and date stay in English. The
   allowed values are in `src/utils/languages.ts`. Cyrillic text is shown in the site's font (Source Serif 4); its
   Cyrillic letters are downloaded only by pages that use them.
-- **`image: /assets/img/blog/name.jpg`** and **`image_alt: "What it shows"`** (optional, together) set the picture of
+- **`image: /assets/img/blog/<name>/preview.jpg`** and **`image_alt: "What it shows"`** (optional, together) set the picture of
   the post's link preview (when shared on social media or in messengers). The file must be in `public/`. Without
   them the site's default preview image is used. A 2:1 picture about 1200 px wide or more works best.
 - **Math** is written in LaTeX and turned into typeset math when the site is built (with KaTeX; no script runs in the
@@ -402,9 +402,11 @@ $$
     `\norm{x}`, `\abs{x}`, `\inner{x}{y}`, `A^\T`, and KaTeX's own `\argmin`, `\argmax`, `\R`, `\N`, `\Z`.
 - **Code**: three backticks and the language name (`python`, `js`, `bash`, `matlab`, …) on the line before, three
   backticks after. Colors follow day and night mode.
-- **Images**: copy the file to `public/assets/img/blog/` and write
-  `![What the image shows](/assets/img/blog/name.png "Caption below the image")`. The text in quotes becomes the
-  caption; leave it out for an image without a caption. Images fill the text column with rounded corners; keep
+- **Images**: each post's images go in a folder of their own, `public/assets/img/blog/<name>/`, named like the post's
+  address without the date (for `2027-01-15-plug-and-play.md`: `public/assets/img/blog/plug-and-play/`). Copy the file
+  there and write `![What the image shows](/assets/img/blog/plug-and-play/name.png "Caption below the image")`. A
+  folder whose post isn't on the site (a draft, or the blog switched off) is left out of the build. The text in quotes
+  becomes the caption; leave it out for an image without a caption. Images fill the text column with rounded corners; keep
   photos under about 250 KB (a JPEG 1280–1600 px wide at quality 75–80).
 - **Footnotes**: `text[^1]` in the sentence and `[^1]: The note.` anywhere in the file. Notes are listed at the end.
 - **Tables**: rows of `|`-separated cells, with a `| --- | --- |` line under the header row (`---:` aligns a column

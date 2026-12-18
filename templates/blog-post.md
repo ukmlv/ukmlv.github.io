@@ -42,7 +42,7 @@ draft: true
 # Link-preview picture (social media, messengers): a file in public/, written
 # as its address, plus a short description of it. Both or neither; without them
 # the site's default preview image is used. A 2:1 picture works best. Optional.
-# image: /assets/img/blog/plug-and-play.jpg
+# image: /assets/img/blog/plug-and-play/preview.jpg
 # image_alt: "Diagram of the plug-and-play iteration"
 ---
 
@@ -85,9 +85,9 @@ Inline code goes between single backticks: `npm run dev`.
 
 ## Images
 
-Copy the image to public/assets/img/blog/ and link it with a path starting with /assets/. Images fill the text column with rounded corners; keep photos under about 250 KB. Text in quotes after the path becomes the caption below the image; the text in brackets describes the image for screen readers.
+Each post's images go in their own folder, public/assets/img/blog/<name>/, named like the post's address without the date (for this example post: public/assets/img/blog/plug-and-play/). Copy the image there and link it with a path starting with /assets/. Images fill the text column with rounded corners; keep photos under about 250 KB. Text in quotes after the path becomes the caption below the image; the text in brackets describes the image for screen readers.
 
-![A cosine that decays inside two dashed envelopes](/assets/img/blog/damped-cosine.svg "A damped cosine between its two envelopes.")
+![A cosine that decays inside two dashed envelopes](/assets/img/blog/plug-and-play/damped-cosine.svg "A damped cosine between its two envelopes.")
 
 ## Footnotes and tables
 

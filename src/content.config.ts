@@ -170,11 +170,11 @@ const blog = defineCollection({
 			// search (src/utils/languages.ts). The menu, footer and dates stay in English.
 			lang: z.enum(LANGUAGES, { error: `"lang" must be one of: ${LANGUAGES.join(", ")}` }).default("en"),
 			// Link-preview image (og:image and the Twitter card): a file in public/,
-			// written as its address, e.g. /assets/img/blog/my-post.jpg. Without it the
+			// written as its address, e.g. /assets/img/blog/my-post/preview.jpg. Without it the
 			// site's default preview image (public/og-default.png) is used.
 			image: z
 				.string()
-				.regex(/^\/\S+$/, 'must be an address starting with "/", e.g. /assets/img/blog/my-post.jpg')
+				.regex(/^\/\S+$/, 'must be an address starting with "/", e.g. /assets/img/blog/my-post/preview.jpg')
 				.refine((path) => existsSync(`public${path}`), { message: "is not a file in public/" })
 				.optional(),
 			// Describes `image` for screen readers in link previews; required with it.

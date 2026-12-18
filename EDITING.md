@@ -109,6 +109,8 @@ way is the GitHub command-line tool.
    git config --global user.name "Your Name"
    git config --global user.email "you@example.com"
    ```
+   Commits must not carry a "Co-Authored-By" line; `.claude/settings.json` in the repository turns it off for Claude
+   Code.
 
 ### 3. First run
 
